@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SuperEllipsoid equation</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">SuperEllipsoid equation</p>
+<pre class="in"><code>x = ox + dx*t;</code></pre>
+<pre class="in"><code>y = oy + dy*t;</code></pre>
+<pre class="in"><code>z = oz + dz*t;</code></pre>
+<pre class="in"><code>superellipsoid = Power[Power[x/a1, 2/e2] + Power[y/a2, 2/e2],e2/e1] + Power[z/a3, 2/e1] - 1.0</code></pre>
+<pre class="out">                 2/e1               2/e2              2/e2
+      (oz + dz t)        (ox + dx t)       (oy + dy t)     e2/e1
+-1. + --------------- + (--------------- + ---------------)
+            2/e1               2/e2              2/e2
+          a3                 a1                a2</pre>
+<pre class="in"><code>dsuperellipsoid = D[superellipsoid, t]</code></pre>
+<pre class="out">                                                -1 + 2/e2                   -1 + 2/e2              2/e2              2/e2
+                                2 dx (ox + dx t)            2 dy (oy + dy t)            (ox + dx t)       (oy + dy t)     -1 + e2/e1
+                            e2 (------------------------- + -------------------------) (--------------- + ---------------)
+                -1 + 2/e1                 2/e2                        2/e2                    2/e2              2/e2
+2 dz (oz + dz t)                        a1     e2                   a2     e2               a1                a2
+------------------------- + --------------------------------------------------------------------------------------------------------
+          2/e1                                                                 e1
+        a3     e1</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

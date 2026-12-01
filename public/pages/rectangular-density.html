@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>rectangular density</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">rectangular density</p>
+<p class="subtitle">The limits of integration are listed in curly braces {}.  They are listed from outer to inner, left to right. p and t correspond to phi and theta in spherical coordinates.</p>
+<p class="subtitle">We now compute the probability distribution function (P).  For a rectangle area =  width*height. So we integrate dx*dy/area:</p>
+<pre class="in"><code>P = Integrate[1/(width*height), {x,0,xx}, {y,0,yy}]</code></pre>
+<pre class="out">   xx yy
+------------
+height width</pre>
+<p class="subtitle">We then compute the marginal density Pb(PI).  This is P at the limits of integration of one of the integrands, in this case <br>x = width:</p>
+<pre class="in"><code>Pb = Integrate[1/(width*height), {x,0,width}, {y,0,yy}]</code></pre>
+<pre class="out">  yy
+------
+height</pre>
+<p class="subtitle">We are now ready to find the mapping between two random variables in the rectangular 0 to 1 space (z1, z2) and two random variables in the spherical distribution space (phi, theta)</p>
+<p class="subtitle">We invert Pb to get the mapping for z2:</p>
+<pre class="in"><code>Solve[Pb == z2, yy]</code></pre>
+<pre class="out">{{yy -&gt; height z2}}</pre>
+<p class="subtitle">We get the mapping for z1 by dividing P by Pb:</p>
+<pre class="in"><code>P/Pb</code></pre>
+<pre class="out"> xx
+-----
+width</pre>
+<pre class="in"><code>Solve[P/Pb == z2, xx]</code></pre>
+<pre class="out">{{xx -&gt; width z2}}</pre>
+<p class="subtitle">The final results are:<br>x = width * z1<br>y = height * z2</p>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

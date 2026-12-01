@@ -1,0 +1,607 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[     18670,        598]
+NotebookOptionsPosition[     15267,        478]
+NotebookOutlinePosition[     16527,        523]
+CellTagsIndexPosition[     16484,        520]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\<\
+The limits of integration are listed in curly braces {}.  They are listed \
+from outer to inner, left to right. p and t correspond to phi and theta in \
+spherical coordinates.  We first compute the surface area of a sphere of some \
+radius.\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+SurfaceArea = Integrate[radius * radius * Sin[t], {p, 0, 2Pi}, {t, 0, Pi}]\
+\>", "Input",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ AspectRatioFixed->False,
+ FontSize->14],
+
+Cell[BoxData[
+ RowBox[{"4", " ", "\[Pi]", " ", 
+  SuperscriptBox["radius", "2"]}]], "Output",
+ CellChangeTimes->{3.635417000521205*^9}]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Invert the surface area to get the density.  The probability density function \
+(PDF) is 
+Integral[ ... ]/SurfaceArea).\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+PDF = Integrate[radius * radius * Sin[t]/SurfaceArea, {p, 0, pp}, {t, 0, tt}]\
+\
+\>", "Input",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ AspectRatioFixed->False,
+ FontSize->14],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"Set", "::", "wrsym"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Symbol \[NoBreak]\\!\\(PDF\\)\[NoBreak] is Protected. \
+\\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\"Link\\\", \
+ButtonFrame->None, ButtonData:>\\\"paclet:ref/message/General/wrsym\\\", \
+ButtonNote -> \\\"Set::wrsym\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.63541700094697*^9}],
+
+Cell[BoxData[
+ RowBox[{"-", 
+  FractionBox[
+   RowBox[{"pp", " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", "1"}], "+", 
+      RowBox[{"Cos", "[", "tt", "]"}]}], ")"}]}], 
+   RowBox[{"4", " ", "\[Pi]"}]]}]], "Output",
+ CellChangeTimes->{3.635417000948372*^9}]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+We then compute the marginal density Pb(Pi).  This is the PDF at the limits \
+of integration of one of the integrands, in this case Pi for theta, since \
+theta ranges from 0 to Pi.\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Pb = Integrate[radius * radius * Sin[t]/SurfaceArea, {p, 0,pp}, {t, 0, Pi}]\
+\>", "Input",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ AspectRatioFixed->False,
+ FontSize->14],
+
+Cell[BoxData[
+ FractionBox["pp", 
+  RowBox[{"2", " ", "\[Pi]"}]]], "Output",
+ CellChangeTimes->{3.635417001000832*^9}]
+}, Open  ]]
+}, Open  ]],
+
+Cell["\<\
+We are now ready to find the mapping between two random variables in the \
+rectangular 0 to 1 space (z1, z2) and two random variables in the spherical \
+distribution space (phi, theta).\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["We first invert Pb to get the mapping for z1:", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["Solve[Pb == z1, pp]", "Input",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ AspectRatioFixed->False,
+ FontSize->14],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"pp", "\[Rule]", 
+    RowBox[{"2", " ", "\[Pi]", " ", "z1"}]}], "}"}], "}"}]], "Output",
+ CellChangeTimes->{3.6354170010412817`*^9}]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["We get the mapping for z2 by dividing the PDF by Pb:", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["PDF/Pb", "Input",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ AspectRatioFixed->True,
+ FontSize->14],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{"2", " ", "PDF", " ", "\[Pi]"}], "pp"]], "Output",
+ CellChangeTimes->{3.635417001080597*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Solve[PDF/Pb == z2, tt]", "Input",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ AspectRatioFixed->False,
+ FontSize->14],
+
+Cell[BoxData[
+ RowBox[{"{", "}"}]], "Output",
+ CellChangeTimes->{3.6354170011993113`*^9}]
+}, Open  ]]
+}, Open  ]],
+
+Cell["\<\
+Thus:
+
+phi       =  2 * Pi * z1
+theta   =  ArcCos[1 - 2 * z2]\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Area comparisions on different regions of the surface of the sphere will \
+confirm that we
+are indeed creating equal areas regardless of where on the surface of the \
+sphere we
+compute the area\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell["\<\
+z1 = 0.; z2 = 0.; span = .85; step = 10; Z1Extent = .125; Z2Extent = \
+(.85)*.125;\
+\>", "Input",
+ AspectRatioFixed->True],
+
+Cell["Z1Samples = Range[z1, z1 + span, span/step];", "Input"],
+
+Cell["Z2Samples = Range[z2, z2 + span, span/step];", "Input"],
+
+Cell["PhiLowSamples = Table[2*Pi*z1, {z1, 0., span, span/step}];", "Input"],
+
+Cell["\<\
+PhiHighSamples = Table[2*Pi*(z1 + Z1Extent), {z1, 0., span, span/step}];\
+\>", "Input"],
+
+Cell["\<\
+ThetaLowSamples = Table[ArcCos[1. - 2.* z2], {z2, 0., span, span/step}];\
+\>", "Input"],
+
+Cell["\<\
+ThetaHighSamples = Table[ArcCos[1. - 2.* (z2 + Z2Extent)], {z2, 0., span, \
+span/step}];\
+\>", "Input"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ThetaDeltas", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{"0.", ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"z2", ",", " ", "0.", ",", " ", "span", ",", " ", 
+       RowBox[{"span", "/", "step"}]}], "}"}]}], "]"}]}], ";"}]], "Input"],
+
+Cell["\<\
+Do[ ThetaDeltas[[i]] = (ThetaHighSamples[[i]] - ThetaLowSamples[[i]]), {i, 1, \
+Length[ThetaLowSamples]} ]\
+\>", "Input"],
+
+Cell["NiceTable = Array[a, {Length[PhiLowSamples], 3}];", "Input"],
+
+Cell["\<\
+Do[ NiceTable[[ i, 1]] = PhiLowSamples[[i]]/Degree,  {i, \
+Length[PhiLowSamples]}  ]\
+\>", "Input"],
+
+Cell["\<\
+Do[ NiceTable[[ i, 2]] = ThetaLowSamples[[i]]/Degree,  {i, \
+Length[PhiLowSamples]}  ]\
+\>", "Input"],
+
+Cell["\<\
+Do[ NiceTable[[ i, 3]] = ThetaDeltas[[i]]/Degree,  {i, Length[PhiLowSamples]} \
+ ]\
+\>", "Input"],
+
+Cell[CellGroupData[{
+
+Cell["TableForm[NiceTable]", "Input"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {"0.`", "0.`", "38.04750745361986`"},
+    {"30.600000000000005`", "33.901261996866275`", "17.964937818730295`"},
+    {"61.20000000000001`", "48.70012720829414`", "14.716473465795978`"},
+    {"91.8`", "60.65941842497627`", "13.229528171945896`"},
+    {"122.40000000000002`", "71.33707511505752`", "12.491703406627964`"},
+    {"153.00000000000003`", "81.37307344132137`", "12.210248257150612`"},
+    {"183.6`", "91.14599199838858`", "12.29831001412606`"},
+    {"214.20000000000005`", "100.95278419889114`", "12.781774664119306`"},
+    {"244.80000000000004`", "111.10019602409302`", "13.824546971630694`"},
+    {"275.40000000000003`", "122.00545482776425`", "15.939360080026562`"},
+    {"306.00000000000006`", "134.4270040008057`", "21.42614800269192`"}
+   },
+   GridBoxAlignment->{
+    "Columns" -> {{Left}}, "ColumnsIndexed" -> {}, "Rows" -> {{Baseline}}, 
+     "RowsIndexed" -> {}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "ColumnsIndexed" -> {}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}, "RowsIndexed" -> {}}],
+  Function[BoxForm`e$, 
+   TableForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{3.6354170017735023`*^9}]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Areas", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"-", "1"}], ",", " ", 
+     RowBox[{"{", " ", 
+      RowBox[{"step", " ", "+", " ", "1"}], "}"}], ",", " ", 
+     RowBox[{"{", " ", 
+      RowBox[{"step", " ", "+", " ", "1"}], "}"}]}], "]"}]}], ";"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"Do", "[", " ", "\n", "\t\t ", 
+  RowBox[{
+   RowBox[{"Do", "[", " ", "\n", "\t\t ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Areas", "[", 
+       RowBox[{"[", " ", 
+        RowBox[{"i", ",", "j"}], "]"}], "]"}], " ", "=", "\n", "\t\t\t", 
+      RowBox[{"Integrate", "[", " ", 
+       RowBox[{
+        RowBox[{"Sin", "[", "t", "]"}], ",", " ", "\n", "\t\t\t\t", 
+        RowBox[{"{", " ", 
+         RowBox[{"p", ",", 
+          RowBox[{"PhiLowSamples", "[", 
+           RowBox[{"[", "i", "]"}], "]"}], ",", 
+          RowBox[{"PhiHighSamples", "[", 
+           RowBox[{"[", "i", "]"}], "]"}]}], " ", "}"}], ",", "  ", "\n", 
+        "\t\t\t\t", 
+        RowBox[{"{", " ", 
+         RowBox[{"t", ",", 
+          RowBox[{"ThetaLowSamples", "[", 
+           RowBox[{"[", "j", "]"}], "]"}], ",", 
+          RowBox[{"ThetaHighSamples", "[", 
+           RowBox[{"[", "j", "]"}], "]"}]}], " ", "}"}]}], " ", "]"}]}], ",", 
+     "  ", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", " ", 
+       RowBox[{"step", " ", "+", " ", "1"}]}], "}"}]}], "  ", "]"}], ",", 
+   "  ", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", " ", 
+     RowBox[{"step", " ", "+", " ", "1"}]}], "}"}]}], "  ", "]"}]], "Input"],
+
+Cell["As expected, all areas are identical.", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["MatrixForm[Areas]", "Input"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"0.1668971094005207`", "0.16689710939090271`", "0.16689710939000055`", 
+      "0.16689710938964772`", "0.16689710938948685`", "0.1668971093894277`", 
+      "0.16689710938944596`", "0.1668971093895491`", "0.1668971093897844`", 
+      "0.16689710939031877`", "0.16689710939206254`"},
+     {"0.1668971094005207`", "0.16689710939090271`", "0.16689710939000055`", 
+      "0.16689710938964772`", "0.16689710938948685`", "0.1668971093894277`", 
+      "0.16689710938944596`", "0.1668971093895491`", "0.1668971093897844`", 
+      "0.16689710939031877`", "0.16689710939206254`"},
+     {"0.1668971094005207`", "0.16689710939090271`", "0.16689710939000055`", 
+      "0.16689710938964772`", "0.16689710938948685`", "0.1668971093894277`", 
+      "0.16689710938944596`", "0.1668971093895491`", "0.1668971093897844`", 
+      "0.16689710939031877`", "0.16689710939206254`"},
+     {"0.16689710940052066`", "0.1668971093909027`", "0.1668971093900005`", 
+      "0.16689710938964766`", "0.1668971093894868`", "0.16689710938942767`", 
+      "0.1668971093894459`", "0.16689710938954905`", "0.16689710938978433`", 
+      "0.16689710939031874`", "0.16689710939206248`"},
+     {"0.1668971094005207`", "0.16689710939090271`", "0.16689710939000055`", 
+      "0.16689710938964772`", "0.16689710938948685`", "0.1668971093894277`", 
+      "0.16689710938944596`", "0.1668971093895491`", "0.1668971093897844`", 
+      "0.16689710939031877`", "0.16689710939206254`"},
+     {"0.1668971094005207`", "0.16689710939090271`", "0.16689710939000055`", 
+      "0.16689710938964772`", "0.16689710938948685`", "0.1668971093894277`", 
+      "0.16689710938944596`", "0.1668971093895491`", "0.1668971093897844`", 
+      "0.16689710939031877`", "0.16689710939206254`"},
+     {"0.1668971094005207`", "0.16689710939090271`", "0.16689710939000055`", 
+      "0.16689710938964772`", "0.16689710938948685`", "0.1668971093894277`", 
+      "0.16689710938944596`", "0.1668971093895491`", "0.1668971093897844`", 
+      "0.16689710939031877`", "0.16689710939206254`"},
+     {"0.1668971094005206`", "0.16689710939090263`", "0.16689710939000046`", 
+      "0.1668971093896476`", "0.16689710938948676`", "0.16689710938942762`", 
+      "0.16689710938944585`", "0.16689710938954902`", "0.1668971093897843`", 
+      "0.16689710939031868`", "0.16689710939206243`"},
+     {"0.1668971094005207`", "0.16689710939090271`", "0.16689710939000055`", 
+      "0.16689710938964772`", "0.16689710938948685`", "0.1668971093894277`", 
+      "0.16689710938944596`", "0.1668971093895491`", "0.1668971093897844`", 
+      "0.16689710939031877`", "0.16689710939206254`"},
+     {"0.1668971094005207`", "0.16689710939090271`", "0.16689710939000055`", 
+      "0.16689710938964772`", "0.16689710938948685`", "0.1668971093894277`", 
+      "0.16689710938944596`", "0.1668971093895491`", "0.1668971093897844`", 
+      "0.16689710939031877`", "0.16689710939206254`"},
+     {"0.1668971094005207`", "0.16689710939090271`", "0.16689710939000055`", 
+      "0.16689710938964772`", "0.16689710938948685`", "0.1668971093894277`", 
+      "0.16689710938944596`", "0.1668971093895491`", "0.1668971093897844`", 
+      "0.16689710939031877`", "0.16689710939206254`"}
+    },
+    GridBoxAlignment->{
+     "Columns" -> {{Center}}, "ColumnsIndexed" -> {}, "Rows" -> {{Baseline}}, 
+      "RowsIndexed" -> {}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "ColumnsIndexed" -> {}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}, "RowsIndexed" -> {}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{3.6354170065053387`*^9}]
+}, Open  ]]
+}, Open  ]]
+},
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{1440, 851},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+PrintingCopies->1,
+PrintingPageRange->{1, Automatic},
+PageHeaders->{{
+   Cell[
+    TextData[{
+      CounterBox["Page"]}], "PageNumber"], Inherited, 
+   Cell[
+    TextData[{
+      ValueBox["FileName"]}], "Header"]}, {
+   Cell[
+    TextData[{
+      ValueBox["FileName"]}], "Header"], Inherited, 
+   Cell[
+    TextData[{
+      CounterBox["Page"]}], "PageNumber"]}},
+PrintingOptions->{"PaperOrientation"->"Portrait",
+"PaperSize"->{600, 780}},
+PrivateNotebookOptions->{"ColorPalette"->{RGBColor, 128}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+CharacterEncoding->"MacintoshAutomaticEncoding",
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit, 64-bit Kernel) (February 23, \
+2011)",
+StyleDefinitions->"Default.nb",
+MacintoshSystemPageSetup -> \
+"00<0004/0B`000002c/>f_mYoel;g0ml0fD5:0?l0080004/0B`000000]P2:001\n\
+0000D00000400`<300000BL?00400@PLa;000000000006P801T1T00000000000\n\
+00000000004000000000000000000000"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[579, 22, 531, 15, 120, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[1135, 41, 190, 5, 58, "Input"],
+Cell[1328, 48, 135, 3, 59, "Output"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1512, 57, 410, 14, 120, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[1947, 75, 195, 6, 58, "Input"],
+Cell[2145, 83, 427, 9, 42, "Message"],
+Cell[2575, 94, 269, 9, 80, "Output"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2893, 109, 471, 14, 120, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[3389, 127, 191, 5, 58, "Input"],
+Cell[3583, 134, 118, 3, 76, "Output"]
+}, Open  ]]
+}, Open  ]],
+Cell[3728, 141, 476, 14, 120, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[4229, 159, 328, 10, 52, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[4582, 173, 127, 3, 58, "Input"],
+Cell[4712, 178, 188, 5, 54, "Output"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4949, 189, 335, 10, 52, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[5309, 203, 113, 3, 58, "Input"],
+Cell[5425, 208, 130, 3, 85, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5592, 216, 131, 3, 58, "Input"],
+Cell[5726, 221, 89, 2, 54, "Output"]
+}, Open  ]]
+}, Open  ]],
+Cell[5842, 227, 352, 15, 154, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[6219, 246, 484, 16, 188, "Subsubtitle",
+ Evaluatable->False],
+Cell[6706, 264, 132, 4, 54, "Input"],
+Cell[6841, 270, 61, 0, 54, "Input"],
+Cell[6905, 272, 61, 0, 54, "Input"],
+Cell[6969, 274, 75, 0, 54, "Input"],
+Cell[7047, 276, 97, 2, 54, "Input"],
+Cell[7147, 280, 97, 2, 54, "Input"],
+Cell[7247, 284, 113, 3, 54, "Input"],
+Cell[7363, 289, 278, 7, 54, "Input"],
+Cell[7644, 298, 131, 3, 54, "Input"],
+Cell[7778, 303, 66, 0, 54, "Input"],
+Cell[7847, 305, 109, 3, 54, "Input"],
+Cell[7959, 310, 111, 3, 54, "Input"],
+Cell[8073, 315, 107, 3, 54, "Input"],
+Cell[CellGroupData[{
+Cell[8205, 322, 37, 0, 54, "Input"],
+Cell[8245, 324, 1302, 26, 385, "Output"]
+}, Open  ]],
+Cell[9562, 353, 317, 9, 54, "Input"],
+Cell[9882, 364, 1208, 32, 235, "Input"],
+Cell[11093, 398, 320, 10, 52, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[11438, 412, 34, 0, 54, "Input"],
+Cell[11475, 414, 3764, 60, 385, "Output"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FunHouseMirror.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">FunHouseMirror.nb</p>
+<pre class="in"><code>PosBias[p_, b_] := p/((1./b - 2.)*(1. - p) + 1.)</code></pre>
+<pre class="in"><code>PosGain[p_, g_] := 
+If[p &lt; .5, 
+Return[p/((1./g - 2.)*(1. - 2.*p) + 1.)], 
+Return[((1./g - 2.)*(1. - 2.*p) - p)/((1./g - 2.)*(1. - 2.*p) - 1.)]
+]</code></pre>
+<pre class="in"><code>Bias[t_, b_] := Module[{in}, in = (1. + t)/2.;Return[2. PosBias[in, b] - 1.]]</code></pre>
+<pre class="in"><code>Gain[t_, g_] := Module[{in}, in = (1. + t)/2.;Return[2. PosGain[in, g] - 1.]]</code></pre>
+<pre class="in"><code>funHouseMirrorSinusoidFunc[a_Real, b_Real, c_Real] := 
+Module[{xx}, xx = 0.;
+  		xx = x + Sin[2 Pi * a * b] / c;
+  		If[xx &lt; 0., Return[ xx = -xx ]];
+  		If[xx &gt; 1., Return[ xx = 1 - (xx - 1) ]];
+  		Return[ xx ]
+]</code></pre>
+<pre class="in"><code>funHouseMirrorCosineFunc[a_Real, b_Real, c_Real] := 
+Module[{xx}, xx = 0.;
+  		xx = x + Cos[2 Pi * a * b] / c;
+  		If[xx &lt; 0., Return[ xx = -xx ]];
+  		If[xx &gt; 1., Return[ xx = 1 - (xx - 1) ]];
+  		Return[ xx ]
+]</code></pre>
+<pre class="in"><code>low = 0;</code></pre>
+<pre class="in"><code>high = 1;</code></pre>
+<pre class="in"><code>yHigh = 1;</code></pre>
+<pre class="in"><code>yLow = -yHigh;</code></pre>
+<pre class="in"><code>linear = Plot[x, {x, low, high}, PlotStyle -&gt; {{Thickness[.004], RGBColor[1, 0, 0]}}, PlotRange -&gt; {{0, high}, {yLow, yHigh}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;x&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>sinusoid = Plot[Sin[2 Pi * x], {x, low, high}, PlotStyle -&gt; {{Thickness[.004], RGBColor[.5, .5, .5]}}, PlotRange -&gt; {{0, high}, {yLow, yHigh}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Sin[x]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>cosine = Plot[Cos[2 Pi * x], {x, low, high}, PlotStyle -&gt; {{Thickness[.004], RGBColor[.5, .5, .5]}}, PlotRange -&gt; {{0, high}, {yLow, yHigh}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Cos[x]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>lowBias = Plot[Bias[sinusoid[x], .15], {x, low, high}, PlotStyle -&gt; {{Thickness[.001], RGBColor[0.0980, 0.0980, 0.4392]}}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Bias(.15)&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>highBias = Plot[Bias[sinusoid[x], .85], {x, low, high}, PlotStyle -&gt; {{Thickness[.001], RGBColor[0.0980, 0.0980, 0.4392]}}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Bias(.85)]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>lowGain = Plot[Gain[sinusoid[x], .15], {x, low, high}, PlotStyle -&gt; {{Thickness[.001], RGBColor[0.8900, 0.1800, 0.1900]}}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Gain(.15)&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>highGain = Plot[Gain[sinusoid[x], .85], {x, low, high}, PlotStyle -&gt; {{Thickness[.001], RGBColor[0.8900, 0.1800, 0.1900]}}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Gain(.85)&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<p class="subtitle">Bias plots in blue. Gain plots in red. Original signal in green.</p>
+<pre class="in"><code>Show[sinusoid, lowBias, highBias, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f01"><img src="../figures/funhousemirror-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>Show[sinusoid, lowGain, highGain, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f02"><img src="../figures/funhousemirror-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>funHouseMirrorSinusoid = Plot[funHouseMirrorSinusoidFunc[x, 1, 1], {x, low, high}, PlotStyle -&gt; {{Thickness[.004], RGBColor[0, 1, 0]}}, PlotRange -&gt; {{0, high}, {yLow, yHigh}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;FunHouseMirrorSin[x]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>funHouseMirrorCosine = Plot[ funHouseMirrorCosineFunc[x, 1, 1], {x, low, high}, PlotStyle -&gt; {{Thickness[.004], RGBColor[0, 0, 1]}}, PlotRange -&gt; {{0, high}, {yLow, yHigh}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;FunHouseMirrorCos[x]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<p class="subtitle">x + cos(b * x)/c. x. x + sin(x * b)/c.</p>
+<pre class="in"><code>Show[linear, funHouseMirrorSinusoid, funHouseMirrorCosine, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f03"><img src="../figures/funhousemirror-03.svg" alt="Figure 3"></figure>
+
+<p class="also">The same figures appear in <a href="sinusoid.html">Sinusoid.nb</a>.</p></main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>location &amp; orientation</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">location &amp; orientation</p>
+<pre class="in"><code>Off[General::spell]</code></pre>
+<pre class="in"><code>xa = 0.0; ya = Sqrt[2.0]/2.0;</code></pre>
+<pre class="in"><code>xb =-Sqrt[2.0]/2.0; yb = 0.0;</code></pre>
+<pre class="in"><code>xc = 0.0; yc =-Sqrt[2.0]/2.0;</code></pre>
+<pre class="in"><code>fov = 1.0;</code></pre>
+<pre class="in"><code>XA = 16.0; YA = 16.0; ZA =-16.0;</code></pre>
+<pre class="in"><code>XB =-16.0; YB = 16.0; ZB =-16.0;</code></pre>
+<pre class="in"><code>XC =-16.0; YC =-16.0; ZC =-16.0;</code></pre>
+<pre class="in"><code>La = Sqrt[xa*xa + ya*ya + fov*fov];</code></pre>
+<pre class="in"><code>Lb = Sqrt[xb*xb + yb*yb + fov*fov];</code></pre>
+<pre class="in"><code>Lc = Sqrt[xc*xc + yc*yc + fov*fov];</code></pre>
+<pre class="in"><code>cosaLb = (xa*xb + ya*yb + fov*fov)/(La*Lb);</code></pre>
+<pre class="in"><code>cosbLc = (xb*xc + yb*yc + fov*fov)/(Lb*Lc);</code></pre>
+<pre class="in"><code>coscLa = (xc*xa + yc*ya + fov*fov)/(Lc*La);</code></pre>
+<pre class="in"><code>dxa = X-XA; dya = Y-YA; dza = Z-ZA;</code></pre>
+<pre class="in"><code>dxb = X-XB; dyb = Y-YB; dzb = Z-ZB;</code></pre>
+<pre class="in"><code>dxc = X-XC; dyc = Y-YC; dzc = Z-ZC;</code></pre>
+<pre class="in"><code>fAB = (dxa*dxb + dya*dyb + dza*dzb)/(Sqrt[dxa*dxa + dya*dya + dza*dza]*Sqrt[dxb*dxb + dyb*dyb + dzb*dzb]);</code></pre>
+<pre class="in"><code>fBC = (dxb*dxc + dyb*dyc + dzb*dzc)/(Sqrt[dxb*dxb + dyb*dyb + dzb*dzb]*Sqrt[dxc*dxc + dyc*dyc + dzc*dzc]);</code></pre>
+<pre class="in"><code>fCA = (dxc*dxa + dyc*dya + dzc*dza)/(Sqrt[dxc*dxc + dyc*dyc + dzc*dzc]*Sqrt[dxa*dxa + dya*dya + dza*dza]);</code></pre>
+<pre class="in"><code>m00 = D[fAB, X]; m01 = D[fAB, Y]; m02 = D[fAB, Z];</code></pre>
+<pre class="in"><code>m10 = D[fBC, X]; m11 = D[fBC, Y]; m12 = D[fBC, Z];</code></pre>
+<pre class="in"><code>m20 = D[fCA, X]; m21 = D[fCA, Y]; m22 = D[fCA, Z];</code></pre>
+<pre class="in"><code>X = 2.0 + (-1.167585910155294505) + (-0.7853489889274876608) + (-0.04709403564436927843);</code></pre>
+<pre class="in"><code>Y =-2.0 + (1.167585910155294505) + (0.7853489889274876609) + (0.04709403564436927844);</code></pre>
+<pre class="in"><code>Z = 10.0 + (5.270774434895686333) + (0.7365322060653406569) + (-0.007238781873249346347);</code></pre>
+<pre class="in"><code>e0 = cosaLb - fAB;</code></pre>
+<pre class="in"><code>e1 = cosbLc - fBC;</code></pre>
+<pre class="in"><code>e2 = coscLa - fCA;</code></pre>
+<pre class="in"><code>Solve[{m00*dX + m01*dY + m02*dZ == e0, m10*dX + m11*dY + m12*dZ == e1, m20*dX + m21*dY + m22*dZ == e2}, {dX, dY, dZ}]</code></pre>
+<pre class="out">{{dX -&gt; 0.0000289349, dY -&gt; -0.0000289349, dZ -&gt; -0.0000678592}}</pre>
+<pre class="in"><code>X</code></pre>
+<pre class="out">-0.0000289347</pre>
+<pre class="in"><code>Y</code></pre>
+<pre class="out">0.0000289347</pre>
+<pre class="in"><code>Z</code></pre>
+<pre class="out">16.0001</pre>
+<pre class="in"><code>maL = -xa/La; naL = -ya/La; kaL = fov/La;</code></pre>
+<pre class="in"><code>mbL = -xb/Lb; nbL = -yb/Lb; kbL = fov/Lb;</code></pre>
+<pre class="in"><code>mcL = -xc/Lc; ncL = -yc/Lc; kcL = fov/Lc;</code></pre>
+<pre class="in"><code>LA = Sqrt[(X-XA)*(X-XA) + (Y-YA)*(Y-YA) + (Z-ZA)*(Z-ZA)];</code></pre>
+<pre class="in"><code>LB = Sqrt[(X-XB)*(X-XB) + (Y-YB)*(Y-YB) + (Z-ZB)*(Z-ZB)];</code></pre>
+<pre class="in"><code>LC = Sqrt[(X-XC)*(X-XC) + (Y-YC)*(Y-YC) + (Z-ZC)*(Z-ZC)];</code></pre>
+<pre class="in"><code>MAL = (X-XA)/LA; NAL = (Y-YA)/LA; KAL = (Z-ZA)/LA;</code></pre>
+<pre class="in"><code>MBL = (X-XB)/LB; NBL = (Y-YB)/LB; KBL = (Z-ZB)/LB;</code></pre>
+<pre class="in"><code>MCL = (X-XC)/LC; NCL = (Y-YC)/LC; KCL = (Z-ZC)/LC;</code></pre>
+<pre class="in"><code>eq0 = MAL == maL*mX + naL*nX + kaL*kX;</code></pre>
+<pre class="in"><code>eq1 = MBL == mbL*mX + nbL*nX + kbL*kX;</code></pre>
+<pre class="in"><code>eq2 = MCL == mcL*mX + ncL*nX + kcL*kX;</code></pre>
+<pre class="in"><code>eq3 = NAL == maL*mY + naL*nY + kaL*kY;</code></pre>
+<pre class="in"><code>eq4 = NBL == mbL*mY + nbL*nY + kbL*kY;</code></pre>
+<pre class="in"><code>eq5 = NCL == mcL*mY + ncL*nY + kcL*kY;</code></pre>
+<pre class="in"><code>eq6 = KAL == maL*mZ + naL*nZ + kaL*kZ;</code></pre>
+<pre class="in"><code>eq7 = KBL == mbL*mZ + nbL*nZ + kbL*kZ;</code></pre>
+<pre class="in"><code>eq8 = KCL == mcL*mZ + ncL*nZ + kcL*kZ;</code></pre>
+<pre class="in"><code>Solve[{eq0, eq1, eq2, eq3, eq4, eq5, eq6, eq7, eq8 }, {mX, mY, mZ, nX, nY, nZ, kX, kY, kZ}]</code></pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

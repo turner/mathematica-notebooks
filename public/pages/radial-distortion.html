@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>radial-distortion.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">radial-distortion.nb</p>
+<pre class="in"><code>PosBias[p_, b_] := p/((1./b - 2.)*(1. - p) + 1.)</code></pre>
+<pre class="in"><code>PosGain[p_, g_] := 
+If[p &lt; .5, 
+Return[p/((1./g - 2.)*(1. - 2.*p) + 1.)], 
+Return[((1./g - 2.)*(1. - 2.*p) - p)/((1./g - 2.)*(1. - 2.*p) - 1.)]
+]</code></pre>
+<pre class="in"><code>Bias[t_, b_] := Module[{in}, in = (1. + t)/2.;Return[2. PosBias[in, b] - 1.]]</code></pre>
+<pre class="in"><code>Gain[t_, g_] := Module[{in}, in = (1. + t)/2.;Return[2. PosGain[in, g] - 1.]]</code></pre>
+<pre class="in"><code>low = 0;</code></pre>
+<pre class="in"><code>high = 1;</code></pre>
+<pre class="in"><code>yHigh = 1;</code></pre>
+<pre class="in"><code>yLow = -yHigh;</code></pre>
+<pre class="in"><code>sinusoid = Plot[Sin[2 Pi * x], {x, low, high}, PlotStyle -&gt; {{Thickness[.004], RGBColor[.5, .5, .5]}}, PlotRange -&gt; {{0, high}, {yLow, yHigh}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Sin[x]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>biasedUp = Plot[Bias[Sin[2 Pi * x] * Sin[2 Pi * x], .5], {x, low, high}, PlotStyle -&gt; {{Thickness[.004], RGBColor[.85, .85, .85]}}, PlotRange -&gt; {{0, high}, {yLow, yHigh}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Bias[Sin[2Pi*x]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[biasedUp, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f01"><img src="../figures/radial-distortion-01.svg" alt="Figure 1"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

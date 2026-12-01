@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>solving for u and v</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">solving for u and v</p>
+<pre class="in"><code>phimin = ArcSin[zmin/radius]
+;[o]
+                 zmin
+phimin = ArcSin[------]
+                radius</code></pre>
+<pre class="out">        zmin
+ArcSin[------]
+       radius</pre>
+<pre class="in"><code>phimax = ArcSin[zmax/radius]
+;[o]
+                 zmax
+phimax = ArcSin[------]
+                radius</code></pre>
+<pre class="out">        zmax
+ArcSin[------]
+       radius</pre>
+<pre class="in"><code>phi = phimin + v * (phimax - phimin)
+;[o]
+phi = phimin + v (phimax - phimin)</code></pre>
+<pre class="out">           zmax             zmin              zmin
+v (ArcSin[------] - ArcSin[------]) + ArcSin[------]
+          radius           radius            radius</pre>
+<pre class="in"><code>theta = u * thetamax
+;[o]
+theta = u thetamax</code></pre>
+<pre class="out">thetamax u</pre>
+<pre class="in"><code>x = radius * Cos[theta] * Cos[phi]
+;[o]
+x = radius Cos[theta] Cos[phi]</code></pre>
+<pre class="out">                                      zmax             zmin              zmin
+radius Cos[thetamax u] Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]
+                                     radius           radius            radius</pre>
+<pre class="in"><code>y = radius * Sin[theta] * Cos[phi] 
+;[o]
+y = radius Sin[theta] Cos[phi]</code></pre>
+<pre class="out">                      zmax             zmin              zmin
+radius Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]] Sin[thetamax u]
+                     radius           radius            radius</pre>
+<pre class="in"><code>z = radius * Sin[phi]
+;[o]
+z = radius Sin[phi]</code></pre>
+<pre class="out">                      zmax             zmin              zmin
+radius Sin[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]
+                     radius           radius            radius</pre>
+<pre class="in"><code>P = { x, y, z }
+;[o]
+P = {x, y, z}</code></pre>
+<pre class="out">                                       zmax             zmin              zmin
+{radius Cos[thetamax u] Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]], 
+                                      radius           radius            radius
+ 
+                        zmax             zmin              zmin
+  radius Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]] Sin[thetamax u], 
+                       radius           radius            radius
+ 
+                        zmax             zmin              zmin
+  radius Sin[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]}
+                       radius           radius            radius</pre>
+<pre class="in"><code>y/x</code></pre>
+<pre class="in"><code>zmin=-10</code></pre>
+<pre class="out">-10</pre>
+<pre class="in"><code>zmax=10</code></pre>
+<pre class="out">10</pre>
+<pre class="in"><code>radius=10</code></pre>
+<pre class="out">10</pre>
+<pre class="in"><code>thetamax=2Pi</code></pre>
+<pre class="out">2 Pi</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f01"><img src="../figures/solving-for-u-and-v-01.svg" alt="Figure 1"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

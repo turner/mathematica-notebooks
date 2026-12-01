@@ -1,0 +1,6 @@
+# Files kept out of the public archive and site, one regular expression per line, matched against the end of the original path.
+\.ps
+SphericalCoordinates\.nb
+EquirectangularProjection\.nb
+LoopNoise\.c
+collinearity\.svd\.c

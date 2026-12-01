@@ -1,0 +1,6420 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[    115733,       6411]
+NotebookOptionsPosition[    114007,       6357]
+NotebookOutlinePosition[    114569,       6378]
+CellTagsIndexPosition[    114526,       6375]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"NormalGaussian", "[", "n_Real", "]"}], ":=", 
+  RowBox[{
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"-", "n"}], "*", 
+     RowBox[{"n", "/", "2"}]}], "]"}], "/", 
+   RowBox[{"Sqrt", "[", 
+    RowBox[{"2", "*", "Pi"}], "]"}]}]}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"GeneralGaussian", "[", 
+   RowBox[{"mean_Real", ",", "sigma_Real", ",", "g_Real"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"NormalGaussian", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"g", " ", "-", " ", "mean"}], ")"}], "/", "sigma"}], "]"}], "/",
+    "sigma"}]}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"halfRange", " ", "=", " ", "32."}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"theCenter", " ", "=", " ", "0."}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[
+  RowBox[{"Plot", "[", 
+    RowBox[{
+      FractionBox[
+       RowBox[{"GeneralGaussian", "[", 
+         RowBox[{"theCenter", ",", 
+           FractionBox["halfRange", "3.75`"], ",", "y"}], "]"}], 
+       RowBox[{"GeneralGaussian", "[", 
+         RowBox[{"0.`", ",", 
+           FractionBox["halfRange", "3.75`"], ",", "0.`"}], "]"}]], ",", 
+      RowBox[{"{", 
+        RowBox[{"y", ",", 
+          RowBox[{
+            RowBox[{"-", "halfRange"}], "+", "theCenter"}], ",", 
+          RowBox[{"halfRange", "+", "theCenter"}]}], "}"}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", 
+        RowBox[{"{", 
+          RowBox[{"{", 
+            RowBox[{
+              RowBox[{"Thickness", "[", "0.006`", "]"}], ",", 
+              RowBox[{"RGBColor", "[", 
+                RowBox[{"0", ",", "0", ",", "1"}], "]"}]}], "}"}], "}"}]}], 
+      ",", 
+      RowBox[{"AxesOrigin", "\[Rule]", 
+        RowBox[{"{", 
+          RowBox[{"0.`", ",", "0.`"}], "}"}]}], ",", 
+      RowBox[{"Axes", "\[Rule]", 
+        RowBox[{"{", 
+          RowBox[{"True", ",", "False"}], "}"}]}], ",", 
+      RowBox[{"AspectRatio", "\[Rule]", "1"}], ",", 
+      RowBox[{"GridLines", "\[Rule]", 
+        RowBox[{"{", 
+          RowBox[{
+            RowBox[{"{", 
+              RowBox[{
+                RowBox[{"-", "halfRange"}], ",", "halfRange"}], "}"}], ",", 
+            RowBox[{"{", "}"}]}], "}"}]}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", 
+        RowBox[{"{", 
+          RowBox[{
+            RowBox[{"{", 
+              RowBox[{
+                RowBox[{"-", 
+                  FractionBox["halfRange", "0.95`"]}], ",", 
+                FractionBox["halfRange", "0.95`"]}], "}"}], ",", 
+            RowBox[{"{", 
+              RowBox[{"0.`", ",", 
+                FractionBox["1.`", "0.95`"]}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+      RowBox[{"FrameLabel", "\[Rule]", 
+        RowBox[{"{", 
+          
+          RowBox[{"\"\"", ",", "\"\"", ",", 
+            "\"GeneralGaussian[mean, sigma, \
+x]/GeneralGaussian[0.0,halfRange/3.75, 0.0]\"", ",", "\"\""}], "}"}]}]}], 
+    "]"}], "Null"]], "Input",
+ FontSize->18],
+
+Cell[GraphicsData["PostScript", "\<\
+%!
+%%Creator: Mathematica
+%%AspectRatio: 1 
+MathPictureStart
+/Mabs {
+Mgmatrix idtransform
+Mtmatrix dtransform
+} bind def
+/Mabsadd { Mabs
+3 -1 roll add
+3 1 roll add
+exch } bind def
+%% Graphics
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+0.5 0.0148438 0 0.95 [
+[.05469 -0.0125 -9 -9 ]
+[.05469 -0.0125 9 0 ]
+[.20313 -0.0125 -9 -9 ]
+[.20313 -0.0125 9 0 ]
+[.35156 -0.0125 -9 -9 ]
+[.35156 -0.0125 9 0 ]
+[.5 -0.0125 -3 -9 ]
+[.5 -0.0125 3 0 ]
+[.64844 -0.0125 -6 -9 ]
+[.64844 -0.0125 6 0 ]
+[.79688 -0.0125 -6 -9 ]
+[.79688 -0.0125 6 0 ]
+[.94531 -0.0125 -6 -9 ]
+[.94531 -0.0125 6 0 ]
+[ 0 0 -0.125 0 ]
+[-0.0125 .19 -18 -4.5 ]
+[-0.0125 .19 0 4.5 ]
+[-0.0125 .38 -18 -4.5 ]
+[-0.0125 .38 0 4.5 ]
+[-0.0125 .57 -18 -4.5 ]
+[-0.0125 .57 0 4.5 ]
+[-0.0125 .76 -18 -4.5 ]
+[-0.0125 .76 0 4.5 ]
+[-0.0125 .95 -6 -4.5 ]
+[-0.0125 .95 0 4.5 ]
+[ 0 0 -0.125 0 ]
+[ 0 1 .125 0 ]
+[.5 1.0125 -218 0 ]
+[.5 1.0125 218 15 ]
+[ 1 0 .125 0 ]
+[ 0 0 0 0 ]
+[ 1 1 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 0 .5 r
+.25 Mabswid
+.025 0 m
+.025 1 L
+s
+.975 0 m
+.975 1 L
+s
+0 g
+.05469 0 m
+.05469 .00625 L
+s
+[(-30)] .05469 -0.0125 0 1 Mshowa
+.20313 0 m
+.20313 .00625 L
+s
+[(-20)] .20313 -0.0125 0 1 Mshowa
+.35156 0 m
+.35156 .00625 L
+s
+[(-10)] .35156 -0.0125 0 1 Mshowa
+.5 0 m
+.5 .00625 L
+s
+[(0)] .5 -0.0125 0 1 Mshowa
+.64844 0 m
+.64844 .00625 L
+s
+[(10)] .64844 -0.0125 0 1 Mshowa
+.79688 0 m
+.79688 .00625 L
+s
+[(20)] .79688 -0.0125 0 1 Mshowa
+.94531 0 m
+.94531 .00625 L
+s
+[(30)] .94531 -0.0125 0 1 Mshowa
+.125 Mabswid
+.08437 0 m
+.08437 .00375 L
+s
+.11406 0 m
+.11406 .00375 L
+s
+.14375 0 m
+.14375 .00375 L
+s
+.17344 0 m
+.17344 .00375 L
+s
+.23281 0 m
+.23281 .00375 L
+s
+.2625 0 m
+.2625 .00375 L
+s
+.29219 0 m
+.29219 .00375 L
+s
+.32188 0 m
+.32188 .00375 L
+s
+.38125 0 m
+.38125 .00375 L
+s
+.41094 0 m
+.41094 .00375 L
+s
+.44063 0 m
+.44063 .00375 L
+s
+.47031 0 m
+.47031 .00375 L
+s
+.52969 0 m
+.52969 .00375 L
+s
+.55937 0 m
+.55937 .00375 L
+s
+.58906 0 m
+.58906 .00375 L
+s
+.61875 0 m
+.61875 .00375 L
+s
+.67813 0 m
+.67813 .00375 L
+s
+.70781 0 m
+.70781 .00375 L
+s
+.7375 0 m
+.7375 .00375 L
+s
+.76719 0 m
+.76719 .00375 L
+s
+.82656 0 m
+.82656 .00375 L
+s
+.85625 0 m
+.85625 .00375 L
+s
+.88594 0 m
+.88594 .00375 L
+s
+.91563 0 m
+.91563 .00375 L
+s
+.025 0 m
+.025 .00375 L
+s
+.975 0 m
+.975 .00375 L
+s
+.25 Mabswid
+0 0 m
+1 0 L
+s
+0 .19 m
+.00625 .19 L
+s
+[(0.2)] -0.0125 .19 1 0 Mshowa
+0 .38 m
+.00625 .38 L
+s
+[(0.4)] -0.0125 .38 1 0 Mshowa
+0 .57 m
+.00625 .57 L
+s
+[(0.6)] -0.0125 .57 1 0 Mshowa
+0 .76 m
+.00625 .76 L
+s
+[(0.8)] -0.0125 .76 1 0 Mshowa
+0 .95 m
+.00625 .95 L
+s
+[(1)] -0.0125 .95 1 0 Mshowa
+.125 Mabswid
+0 .0475 m
+.00375 .0475 L
+s
+0 .095 m
+.00375 .095 L
+s
+0 .1425 m
+.00375 .1425 L
+s
+0 .2375 m
+.00375 .2375 L
+s
+0 .285 m
+.00375 .285 L
+s
+0 .3325 m
+.00375 .3325 L
+s
+0 .4275 m
+.00375 .4275 L
+s
+0 .475 m
+.00375 .475 L
+s
+0 .5225 m
+.00375 .5225 L
+s
+0 .6175 m
+.00375 .6175 L
+s
+0 .665 m
+.00375 .665 L
+s
+0 .7125 m
+.00375 .7125 L
+s
+0 .8075 m
+.00375 .8075 L
+s
+0 .855 m
+.00375 .855 L
+s
+0 .9025 m
+.00375 .9025 L
+s
+0 .9975 m
+.00375 .9975 L
+s
+.25 Mabswid
+0 0 m
+0 1 L
+s
+.05469 .99375 m
+.05469 1 L
+s
+.20313 .99375 m
+.20313 1 L
+s
+.35156 .99375 m
+.35156 1 L
+s
+.5 .99375 m
+.5 1 L
+s
+.64844 .99375 m
+.64844 1 L
+s
+.79688 .99375 m
+.79688 1 L
+s
+.94531 .99375 m
+.94531 1 L
+s
+.125 Mabswid
+.08437 .99625 m
+.08437 1 L
+s
+.11406 .99625 m
+.11406 1 L
+s
+.14375 .99625 m
+.14375 1 L
+s
+.17344 .99625 m
+.17344 1 L
+s
+.23281 .99625 m
+.23281 1 L
+s
+.2625 .99625 m
+.2625 1 L
+s
+.29219 .99625 m
+.29219 1 L
+s
+.32188 .99625 m
+.32188 1 L
+s
+.38125 .99625 m
+.38125 1 L
+s
+.41094 .99625 m
+.41094 1 L
+s
+.44063 .99625 m
+.44063 1 L
+s
+.47031 .99625 m
+.47031 1 L
+s
+.52969 .99625 m
+.52969 1 L
+s
+.55937 .99625 m
+.55937 1 L
+s
+.58906 .99625 m
+.58906 1 L
+s
+.61875 .99625 m
+.61875 1 L
+s
+.67813 .99625 m
+.67813 1 L
+s
+.70781 .99625 m
+.70781 1 L
+s
+.7375 .99625 m
+.7375 1 L
+s
+.76719 .99625 m
+.76719 1 L
+s
+.82656 .99625 m
+.82656 1 L
+s
+.85625 .99625 m
+.85625 1 L
+s
+.88594 .99625 m
+.88594 1 L
+s
+.91563 .99625 m
+.91563 1 L
+s
+.025 .99625 m
+.025 1 L
+s
+.975 .99625 m
+.975 1 L
+s
+.25 Mabswid
+0 1 m
+1 1 L
+s
+gsave
+.5 1.0125 -279 -4 Mabsadd m
+1 1 Mabs scale
+currentpoint translate
+0 23 translate 1 -1 scale
+63.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+0.000000 0.000000 rmoveto
+63.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(GeneralGaussian) show
+%%IncludeResource: font Math2Mono
+%%IncludeFont: Math2Mono
+/Math2Mono findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+153.000000 14.625000 moveto
+(@) show
+159.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(mean) show
+183.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(,) show
+195.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(sigma) show
+225.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(,) show
+237.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(x) show
+%%IncludeResource: font Math2Mono
+%%IncludeFont: Math2Mono
+/Math2Mono findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+243.000000 14.625000 moveto
+(D) show
+249.000000 14.625000 moveto
+(\\220) show
+255.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(GeneralGaussian) show
+%%IncludeResource: font Math2Mono
+%%IncludeFont: Math2Mono
+/Math2Mono findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+345.000000 14.625000 moveto
+(@) show
+351.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(0.0) show
+369.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(,) show
+375.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(halfRange) show
+%%IncludeResource: font Math2Mono
+%%IncludeFont: Math2Mono
+/Math2Mono findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+429.000000 14.625000 moveto
+(\\220) show
+435.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(3.75) show
+459.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(,) show
+471.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+(0.0) show
+%%IncludeResource: font Math2Mono
+%%IncludeFont: Math2Mono
+/Math2Mono findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+489.000000 14.625000 moveto
+(D) show
+495.000000 14.625000 moveto
+%%IncludeResource: font Courier
+%%IncludeFont: Courier
+/Courier findfont 10.000000 scalefont
+[1 0 0 -1 0 0 ] makefont setfont
+0.000000 0.000000 0.000000 setrgbcolor
+0.000000 0.000000 rmoveto
+1.000000 setlinewidth
+%%DocumentNeededResources: font Math2Mono
+%%DocumentNeededResources: + font Courier
+%%DocumentNeededFonts: Math2Mono
+%%DocumentNeededFont: + Courier
+%%DocumentFonts: font Math2Mono
+%%DocumentFonts: + font Courier
+grestore
+.99375 0 m
+1 0 L
+s
+.99375 .19 m
+1 .19 L
+s
+.99375 .38 m
+1 .38 L
+s
+.99375 .57 m
+1 .57 L
+s
+.99375 .76 m
+1 .76 L
+s
+.99375 .95 m
+1 .95 L
+s
+.125 Mabswid
+.99625 .0475 m
+1 .0475 L
+s
+.99625 .095 m
+1 .095 L
+s
+.99625 .1425 m
+1 .1425 L
+s
+.99625 .2375 m
+1 .2375 L
+s
+.99625 .285 m
+1 .285 L
+s
+.99625 .3325 m
+1 .3325 L
+s
+.99625 .4275 m
+1 .4275 L
+s
+.99625 .475 m
+1 .475 L
+s
+.99625 .5225 m
+1 .5225 L
+s
+.99625 .6175 m
+1 .6175 L
+s
+.99625 .665 m
+1 .665 L
+s
+.99625 .7125 m
+1 .7125 L
+s
+.99625 .8075 m
+1 .8075 L
+s
+.99625 .855 m
+1 .855 L
+s
+.99625 .9025 m
+1 .9025 L
+s
+.99625 .9975 m
+1 .9975 L
+s
+.25 Mabswid
+1 0 m
+1 1 L
+s
+0 0 m
+1 0 L
+s
+0 0 m
+1 0 L
+1 1 L
+0 1 L
+closepath
+clip
+newpath
+0 0 1 r
+.006 w
+.025 .00084 m
+.03395 .00109 L
+.04376 .00145 L
+.054 .00193 L
+.06354 .00251 L
+.07417 .00334 L
+.08385 .0043 L
+.09501 .00573 L
+.10557 .00745 L
+.11524 .00942 L
+.12549 .01201 L
+.14389 .01825 L
+.15327 .02242 L
+.16337 .0278 L
+.18163 .04035 L
+.20271 .06047 L
+.22275 .08657 L
+.2425 .12033 L
+.26085 .15982 L
+.29988 .27271 L
+.34136 .43361 L
+.38132 .6125 L
+.41978 .77736 L
+.43927 .84687 L
+.4496 .87771 L
+.46068 .90531 L
+.47133 .92598 L
+.48105 .93943 L
+.48573 .94399 L
+.48819 .94588 L
+.49081 .94751 L
+.4931 .94859 L
+.4944 .94907 L
+.49562 .94943 L
+.49674 .94968 L
+.49776 .94985 L
+.49888 .94996 L
+.50007 .95 L
+.5013 .94995 L
+.50199 .94988 L
+.50263 .94979 L
+.50381 .94957 L
+.50505 .94924 L
+.50721 .94846 L
+.50959 .94728 L
+.51212 .94566 L
+.51484 .9435 L
+.51976 .93851 L
+.52933 .92487 L
+.53808 .90803 L
+Mistroke
+.55705 .85835 L
+.57774 .78692 L
+.61834 .61404 L
+.65742 .43887 L
+.69895 .27671 L
+.71981 .21078 L
+.73897 .16027 L
+.7589 .11764 L
+.77748 .08624 L
+.79629 .0616 L
+.81692 .04153 L
+.83726 .02744 L
+.85578 .01839 L
+.86569 .01472 L
+.87485 .01191 L
+.88555 .00924 L
+.89558 .00724 L
+.91423 .00452 L
+.92414 .00349 L
+.9348 .00262 L
+.94416 .00203 L
+.95439 .00153 L
+.96508 .00112 L
+.975 .00084 L
+Mfstroke
+% End of Graphics
+MathPictureEnd
+\
+\>"], "Graphics",
+ ImageSize->{234.375, 234.375},
+ ImageMargins->{{43, 0}, {0, 0}},
+ ImageRegion->{{0, 1}, {0, 1}},
+ FontSize->18,
+ ImageCache->GraphicsData["CompressedBitmap", "\<\
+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
+nbL9spNoo+1/6oS+eA==\
+\>"],
+ ImageRangeCache->{{{0, 233.375}, {233.375, 0}} -> {-38.4842, -0.0595424, \
+0.329806, 0.00515323}}]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Ux", " ", "=", " ", ".152"}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Uy", " ", "=", " ", "0.0"}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Vx", " ", "=", " ", ".0145"}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Vy", " ", "=", " ", ".137"}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"AA", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"Vx", " ", "*", " ", "Vx"}], " ", "+", " ", 
+    RowBox[{"Vy", "*", "Vy"}]}]}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"BB", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"-", "2."}], " ", "*", " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Ux", " ", "*", " ", "Vx"}], " ", "+", " ", 
+      RowBox[{"Uy", " ", "*", "  ", "Vy"}]}], ")"}]}]}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"CC", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"Ux", " ", "*", " ", "Ux"}], " ", "+", " ", 
+    RowBox[{"Uy", " ", "*", " ", "Uy"}]}]}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"FF", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Ux", " ", "*", " ", "Vy"}], " ", "-", " ", 
+      RowBox[{"Uy", " ", "*", "  ", "Vx"}]}], ")"}], "*", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Ux", " ", "*", " ", "Vy"}], " ", "-", " ", 
+      RowBox[{"Uy", " ", "*", "  ", "Vx"}]}], ")"}]}]}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"Q", "[", 
+    RowBox[{"u_Real", ",", "v_Real"}], "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{"AA", " ", "*", " ", "u", " ", "*", " ", "u"}], " ", "+", " ", 
+    RowBox[{"BB", " ", "*", " ", "u", " ", "*", " ", "v"}], " ", "+", " ", 
+    RowBox[{"CC", " ", "*", " ", "v", " ", "*", " ", "v"}]}]}], 
+  ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"exe", "[", "t_Real", "]"}], "  ", ":=", " ", 
+   RowBox[{
+    RowBox[{"Ux", " ", "*", " ", 
+     RowBox[{"Cos", "[", "t", "]"}]}], "+", 
+    RowBox[{"Uy", "  ", "*", " ", 
+     RowBox[{"Sin", "[", "t", "]"}]}]}]}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"wye", "[", "t_Real", "]"}], "  ", ":=", " ", 
+   RowBox[{
+    RowBox[{"Vx", " ", "*", " ", 
+     RowBox[{"Cos", "[", "t", "]"}]}], "+", 
+    RowBox[{"Vy", "  ", "*", " ", 
+     RowBox[{"Sin", "[", "t", "]"}]}]}]}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"x0", " ", "=", " ", 
+   RowBox[{"-", ".152"}]}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"x1", " ", "=", " ", ".152"}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"y0", " ", "=", " ", 
+   RowBox[{"-", ".137"}]}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"y1", " ", "=", " ", ".137"}], ";"}]], "Input",
+ FontSize->18],
+
+Cell["\<\
+myParametricPlot = ParametricPlot[{exe[theta], wye[theta]}, 
+{theta, 0.0, 2.0 * Pi},
+AxesOrigin\[Rule]{0.,0.},
+Axes\[Rule]{False,False},
+AspectRatio->Automatic,
+Frame->True,
+Ticks->False,
+GridLines\[Rule]{{x0, x1},{y0, y1}},
+PlotRange\[Rule]{{x0/.9, x1/.9},{y0/.9, y1/.9}},
+PlotStyle\[Rule]{Thickness[.01], RGBColor[1, 0, 0]},
+DisplayFunction\[Rule]Identity];\
+\>", "Input",
+ AspectRatioFixed->True,
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Show", "[", 
+  RowBox[{"myParametricPlot", ",", 
+   RowBox[{"DisplayFunction", "\[RuleDelayed]", "$DisplayFunction"}]}], 
+  "]"}]], "Input",
+ FontSize->18],
+
+Cell[GraphicsData["PostScript", "\<\
+%!
+%%Creator: Mathematica
+%%AspectRatio: .90132 
+MathPictureStart
+/Mabs {
+Mgmatrix idtransform
+Mtmatrix dtransform
+} bind def
+/Mabsadd { Mabs
+3 -1 roll add
+3 1 roll add
+exch } bind def
+%% Graphics
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+0.5 2.96053 0.450658 2.96053 [
+[.05592 -0.0125 -15 -9 ]
+[.05592 -0.0125 15 0 ]
+[.20395 -0.0125 -12 -9 ]
+[.20395 -0.0125 12 0 ]
+[.35197 -0.0125 -15 -9 ]
+[.35197 -0.0125 15 0 ]
+[.5 -0.0125 -3 -9 ]
+[.5 -0.0125 3 0 ]
+[.64803 -0.0125 -12 -9 ]
+[.64803 -0.0125 12 0 ]
+[.79605 -0.0125 -9 -9 ]
+[.79605 -0.0125 9 0 ]
+[.94408 -0.0125 -12 -9 ]
+[.94408 -0.0125 12 0 ]
+[ 0 0 -0.125 0 ]
+[-0.0125 .00658 -30 -4.5 ]
+[-0.0125 .00658 0 4.5 ]
+[-0.0125 .15461 -24 -4.5 ]
+[-0.0125 .15461 0 4.5 ]
+[-0.0125 .30263 -30 -4.5 ]
+[-0.0125 .30263 0 4.5 ]
+[-0.0125 .45066 -6 -4.5 ]
+[-0.0125 .45066 0 4.5 ]
+[-0.0125 .59868 -24 -4.5 ]
+[-0.0125 .59868 0 4.5 ]
+[-0.0125 .74671 -18 -4.5 ]
+[-0.0125 .74671 0 4.5 ]
+[-0.0125 .89474 -24 -4.5 ]
+[-0.0125 .89474 0 4.5 ]
+[ 0 0 -0.125 0 ]
+[ 0 .90132 .125 0 ]
+[ 1 0 .125 0 ]
+[ 0 0 0 0 ]
+[ 1 .90132 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 0 .5 r
+.25 Mabswid
+.05 0 m
+.05 .90132 L
+s
+.95 0 m
+.95 .90132 L
+s
+0 .04507 m
+1 .04507 L
+s
+0 .85625 m
+1 .85625 L
+s
+0 g
+.05592 0 m
+.05592 .00625 L
+s
+[(-0.15)] .05592 -0.0125 0 1 Mshowa
+.20395 0 m
+.20395 .00625 L
+s
+[(-0.1)] .20395 -0.0125 0 1 Mshowa
+.35197 0 m
+.35197 .00625 L
+s
+[(-0.05)] .35197 -0.0125 0 1 Mshowa
+.5 0 m
+.5 .00625 L
+s
+[(0)] .5 -0.0125 0 1 Mshowa
+.64803 0 m
+.64803 .00625 L
+s
+[(0.05)] .64803 -0.0125 0 1 Mshowa
+.79605 0 m
+.79605 .00625 L
+s
+[(0.1)] .79605 -0.0125 0 1 Mshowa
+.94408 0 m
+.94408 .00625 L
+s
+[(0.15)] .94408 -0.0125 0 1 Mshowa
+.125 Mabswid
+.08553 0 m
+.08553 .00375 L
+s
+.11513 0 m
+.11513 .00375 L
+s
+.14474 0 m
+.14474 .00375 L
+s
+.17434 0 m
+.17434 .00375 L
+s
+.23355 0 m
+.23355 .00375 L
+s
+.26316 0 m
+.26316 .00375 L
+s
+.29276 0 m
+.29276 .00375 L
+s
+.32237 0 m
+.32237 .00375 L
+s
+.38158 0 m
+.38158 .00375 L
+s
+.41118 0 m
+.41118 .00375 L
+s
+.44079 0 m
+.44079 .00375 L
+s
+.47039 0 m
+.47039 .00375 L
+s
+.52961 0 m
+.52961 .00375 L
+s
+.55921 0 m
+.55921 .00375 L
+s
+.58882 0 m
+.58882 .00375 L
+s
+.61842 0 m
+.61842 .00375 L
+s
+.67763 0 m
+.67763 .00375 L
+s
+.70724 0 m
+.70724 .00375 L
+s
+.73684 0 m
+.73684 .00375 L
+s
+.76645 0 m
+.76645 .00375 L
+s
+.82566 0 m
+.82566 .00375 L
+s
+.85526 0 m
+.85526 .00375 L
+s
+.88487 0 m
+.88487 .00375 L
+s
+.91447 0 m
+.91447 .00375 L
+s
+.02632 0 m
+.02632 .00375 L
+s
+.97368 0 m
+.97368 .00375 L
+s
+.25 Mabswid
+0 0 m
+1 0 L
+s
+0 .00658 m
+.00625 .00658 L
+s
+[(-0.15)] -0.0125 .00658 1 0 Mshowa
+0 .15461 m
+.00625 .15461 L
+s
+[(-0.1)] -0.0125 .15461 1 0 Mshowa
+0 .30263 m
+.00625 .30263 L
+s
+[(-0.05)] -0.0125 .30263 1 0 Mshowa
+0 .45066 m
+.00625 .45066 L
+s
+[(0)] -0.0125 .45066 1 0 Mshowa
+0 .59868 m
+.00625 .59868 L
+s
+[(0.05)] -0.0125 .59868 1 0 Mshowa
+0 .74671 m
+.00625 .74671 L
+s
+[(0.1)] -0.0125 .74671 1 0 Mshowa
+0 .89474 m
+.00625 .89474 L
+s
+[(0.15)] -0.0125 .89474 1 0 Mshowa
+.125 Mabswid
+0 .03618 m
+.00375 .03618 L
+s
+0 .06579 m
+.00375 .06579 L
+s
+0 .09539 m
+.00375 .09539 L
+s
+0 .125 m
+.00375 .125 L
+s
+0 .18421 m
+.00375 .18421 L
+s
+0 .21382 m
+.00375 .21382 L
+s
+0 .24342 m
+.00375 .24342 L
+s
+0 .27303 m
+.00375 .27303 L
+s
+0 .33224 m
+.00375 .33224 L
+s
+0 .36184 m
+.00375 .36184 L
+s
+0 .39145 m
+.00375 .39145 L
+s
+0 .42105 m
+.00375 .42105 L
+s
+0 .48026 m
+.00375 .48026 L
+s
+0 .50987 m
+.00375 .50987 L
+s
+0 .53947 m
+.00375 .53947 L
+s
+0 .56908 m
+.00375 .56908 L
+s
+0 .62829 m
+.00375 .62829 L
+s
+0 .65789 m
+.00375 .65789 L
+s
+0 .6875 m
+.00375 .6875 L
+s
+0 .71711 m
+.00375 .71711 L
+s
+0 .77632 m
+.00375 .77632 L
+s
+0 .80592 m
+.00375 .80592 L
+s
+0 .83553 m
+.00375 .83553 L
+s
+0 .86513 m
+.00375 .86513 L
+s
+.25 Mabswid
+0 0 m
+0 .90132 L
+s
+.05592 .89507 m
+.05592 .90132 L
+s
+.20395 .89507 m
+.20395 .90132 L
+s
+.35197 .89507 m
+.35197 .90132 L
+s
+.5 .89507 m
+.5 .90132 L
+s
+.64803 .89507 m
+.64803 .90132 L
+s
+.79605 .89507 m
+.79605 .90132 L
+s
+.94408 .89507 m
+.94408 .90132 L
+s
+.125 Mabswid
+.08553 .89757 m
+.08553 .90132 L
+s
+.11513 .89757 m
+.11513 .90132 L
+s
+.14474 .89757 m
+.14474 .90132 L
+s
+.17434 .89757 m
+.17434 .90132 L
+s
+.23355 .89757 m
+.23355 .90132 L
+s
+.26316 .89757 m
+.26316 .90132 L
+s
+.29276 .89757 m
+.29276 .90132 L
+s
+.32237 .89757 m
+.32237 .90132 L
+s
+.38158 .89757 m
+.38158 .90132 L
+s
+.41118 .89757 m
+.41118 .90132 L
+s
+.44079 .89757 m
+.44079 .90132 L
+s
+.47039 .89757 m
+.47039 .90132 L
+s
+.52961 .89757 m
+.52961 .90132 L
+s
+.55921 .89757 m
+.55921 .90132 L
+s
+.58882 .89757 m
+.58882 .90132 L
+s
+.61842 .89757 m
+.61842 .90132 L
+s
+.67763 .89757 m
+.67763 .90132 L
+s
+.70724 .89757 m
+.70724 .90132 L
+s
+.73684 .89757 m
+.73684 .90132 L
+s
+.76645 .89757 m
+.76645 .90132 L
+s
+.82566 .89757 m
+.82566 .90132 L
+s
+.85526 .89757 m
+.85526 .90132 L
+s
+.88487 .89757 m
+.88487 .90132 L
+s
+.91447 .89757 m
+.91447 .90132 L
+s
+.02632 .89757 m
+.02632 .90132 L
+s
+.97368 .89757 m
+.97368 .90132 L
+s
+.25 Mabswid
+0 .90132 m
+1 .90132 L
+s
+.99375 .00658 m
+1 .00658 L
+s
+.99375 .15461 m
+1 .15461 L
+s
+.99375 .30263 m
+1 .30263 L
+s
+.99375 .45066 m
+1 .45066 L
+s
+.99375 .59868 m
+1 .59868 L
+s
+.99375 .74671 m
+1 .74671 L
+s
+.99375 .89474 m
+1 .89474 L
+s
+.125 Mabswid
+.99625 .03618 m
+1 .03618 L
+s
+.99625 .06579 m
+1 .06579 L
+s
+.99625 .09539 m
+1 .09539 L
+s
+.99625 .125 m
+1 .125 L
+s
+.99625 .18421 m
+1 .18421 L
+s
+.99625 .21382 m
+1 .21382 L
+s
+.99625 .24342 m
+1 .24342 L
+s
+.99625 .27303 m
+1 .27303 L
+s
+.99625 .33224 m
+1 .33224 L
+s
+.99625 .36184 m
+1 .36184 L
+s
+.99625 .39145 m
+1 .39145 L
+s
+.99625 .42105 m
+1 .42105 L
+s
+.99625 .48026 m
+1 .48026 L
+s
+.99625 .50987 m
+1 .50987 L
+s
+.99625 .53947 m
+1 .53947 L
+s
+.99625 .56908 m
+1 .56908 L
+s
+.99625 .62829 m
+1 .62829 L
+s
+.99625 .65789 m
+1 .65789 L
+s
+.99625 .6875 m
+1 .6875 L
+s
+.99625 .71711 m
+1 .71711 L
+s
+.99625 .77632 m
+1 .77632 L
+s
+.99625 .80592 m
+1 .80592 L
+s
+.99625 .83553 m
+1 .83553 L
+s
+.99625 .86513 m
+1 .86513 L
+s
+.25 Mabswid
+1 0 m
+1 .90132 L
+s
+0 0 m
+1 0 L
+1 .90132 L
+0 .90132 L
+closepath
+clip
+newpath
+1 0 0 r
+.01 w
+.95 .49359 m
+.94999 .49673 L
+.94995 .49959 L
+.94988 .50288 L
+.94979 .506 L
+.94956 .51153 L
+.94921 .51751 L
+.94872 .52409 L
+.94806 .53104 L
+.94654 .54345 L
+.94452 .55617 L
+.94221 .56798 L
+.93546 .59446 L
+.92647 .62078 L
+.91641 .64414 L
+.88761 .69368 L
+.85601 .73269 L
+.81518 .77022 L
+.77096 .80033 L
+.71882 .82594 L
+.69165 .83591 L
+.66128 .84469 L
+.64703 .84802 L
+.6318 .85104 L
+.61737 .85341 L
+.60411 .85518 L
+.59 .85664 L
+.57655 .85764 L
+.56914 .85803 L
+.56228 .85829 L
+.55869 .85838 L
+.55662 .85843 L
+.55472 .85846 L
+.55273 .85849 L
+.55057 .8585 L
+.54668 .85851 L
+.54352 .8585 L
+.54015 .85846 L
+.53696 .85841 L
+.53407 .85834 L
+.52696 .85809 L
+.52024 .85777 L
+.50685 .85686 L
+.49233 .85546 L
+.47782 .85364 L
+.46427 .85156 L
+.43357 .84547 L
+.40395 .83774 L
+.37262 .82751 L
+.31376 .80212 L
+Mistroke
+.26123 .77167 L
+.21348 .73607 L
+.17357 .69869 L
+.13467 .65263 L
+.10523 .60769 L
+.08102 .55866 L
+.07034 .53023 L
+.06247 .50375 L
+.05941 .49115 L
+.05661 .47762 L
+.05458 .4659 L
+.0528 .45315 L
+.05192 .44537 L
+.05126 .43819 L
+.05076 .43132 L
+.05055 .42782 L
+.05036 .42405 L
+.05023 .42066 L
+.05013 .41755 L
+.05006 .41459 L
+.05002 .41147 L
+.05 .40805 L
+.05001 .40487 L
+.05006 .40138 L
+.05009 .39943 L
+.05014 .39766 L
+.05024 .39447 L
+.05036 .39148 L
+.05073 .38471 L
+.05121 .37813 L
+.05186 .37109 L
+.05338 .35842 L
+.05517 .34694 L
+.06106 .31942 L
+.06866 .29393 L
+.07768 .27032 L
+.08914 .24602 L
+.11441 .20477 L
+.14726 .16516 L
+.18342 .13221 L
+.22863 .10123 L
+.27434 .07822 L
+.2982 .06889 L
+.32451 .06044 L
+.35422 .05303 L
+.38254 .04792 L
+.39785 .04591 L
+.41209 .04449 L
+.41957 .04392 L
+.42782 .04343 L
+Mistroke
+.43199 .04324 L
+.43648 .04307 L
+.44072 .04295 L
+.4446 .04287 L
+.44825 .04282 L
+.45215 .0428 L
+.45584 .04281 L
+.45918 .04284 L
+.46123 .04288 L
+.46312 .04291 L
+.46739 .04302 L
+.47116 .04315 L
+.47514 .04331 L
+.48232 .04369 L
+.48902 .04414 L
+.50426 .04549 L
+.51914 .04726 L
+.53528 .04968 L
+.56451 .05541 L
+.59269 .06261 L
+.61842 .07066 L
+.67089 .09175 L
+.72573 .12132 L
+.77348 .15465 L
+.81993 .19595 L
+.85888 .2402 L
+.89309 .29072 L
+.9061 .31467 L
+.91822 .34084 L
+.93524 .38914 L
+.94161 .41482 L
+.94425 .4284 L
+.94651 .44281 L
+.94802 .45541 L
+.94869 .46257 L
+.9492 .46927 L
+.94955 .47541 L
+.94978 .48101 L
+.94988 .4841 L
+.94995 .48747 L
+.94999 .49064 L
+.95 .49359 L
+Mfstroke
+% End of Graphics
+MathPictureEnd
+\
+\>"], "Graphics",
+ ImageSize->{373.188, 336.313},
+ ImageMargins->{{43, 0}, {0, 0}},
+ ImageRegion->{{0, 1}, {0, 1}},
+ FontSize->18,
+ ImageCache->GraphicsData["CompressedBitmap", "\<\
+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
+e+gE/aB7bsr/AWVMXT4=\
+\>"],
+ ImageRangeCache->{{{0, 372.188}, {335.313, 0}} -> {-0.203107, -0.173098, \
+0.000999826, 0.000999826}}]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"myContourPlot", "=", 
+   RowBox[{"ContourPlot", "[", 
+    RowBox[{
+     RowBox[{"Q", "[", 
+      RowBox[{"i", ",", "j"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", 
+       FractionBox["x0", "0.9`"], ",", 
+       FractionBox["x1", "0.9`"]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"j", ",", 
+       FractionBox["y0", "0.9`"], ",", 
+       FractionBox["y1", "0.9`"]}], "}"}], ",", 
+     RowBox[{"AxesOrigin", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"0.`", ",", "0.`"}], "}"}]}], ",", 
+     RowBox[{"Axes", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"False", ",", "False"}], "}"}]}], ",", 
+     RowBox[{"AspectRatio", "\[Rule]", "Automatic"}], ",", 
+     RowBox[{"Ticks", "\[Rule]", "False"}], ",", 
+     RowBox[{"PlotPoints", "\[Rule]", "100"}], ",", 
+     RowBox[{"Contours", "\[Rule]", "20"}], ",", 
+     RowBox[{"ContourStyle", "\[Rule]", "Automatic"}], ",", 
+     RowBox[{"ContourShading", "\[Rule]", "False"}], ",", 
+     RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+     RowBox[{"DisplayFunction", "\[Rule]", "Identity"}]}], "]"}]}], 
+  ";"}]], "Input",
+ AspectRatioFixed->True,
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Show", "[", 
+  RowBox[{"myParametricPlot", ",", "myContourPlot", ",", 
+   RowBox[{"DisplayFunction", "\[RuleDelayed]", "$DisplayFunction"}]}], 
+  "]"}]], "Input",
+ FontSize->18],
+
+Cell[GraphicsData["PostScript", "\<\
+%!
+%%Creator: Mathematica
+%%AspectRatio: .90132 
+MathPictureStart
+/Mabs {
+Mgmatrix idtransform
+Mtmatrix dtransform
+} bind def
+/Mabsadd { Mabs
+3 -1 roll add
+3 1 roll add
+exch } bind def
+%% Graphics
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+0.5 2.96053 0.450658 2.96053 [
+[.05592 -0.0125 -15 -9 ]
+[.05592 -0.0125 15 0 ]
+[.20395 -0.0125 -12 -9 ]
+[.20395 -0.0125 12 0 ]
+[.35197 -0.0125 -15 -9 ]
+[.35197 -0.0125 15 0 ]
+[.5 -0.0125 -3 -9 ]
+[.5 -0.0125 3 0 ]
+[.64803 -0.0125 -12 -9 ]
+[.64803 -0.0125 12 0 ]
+[.79605 -0.0125 -9 -9 ]
+[.79605 -0.0125 9 0 ]
+[.94408 -0.0125 -12 -9 ]
+[.94408 -0.0125 12 0 ]
+[ 0 0 -0.125 0 ]
+[-0.0125 .00658 -30 -4.5 ]
+[-0.0125 .00658 0 4.5 ]
+[-0.0125 .15461 -24 -4.5 ]
+[-0.0125 .15461 0 4.5 ]
+[-0.0125 .30263 -30 -4.5 ]
+[-0.0125 .30263 0 4.5 ]
+[-0.0125 .45066 -6 -4.5 ]
+[-0.0125 .45066 0 4.5 ]
+[-0.0125 .59868 -24 -4.5 ]
+[-0.0125 .59868 0 4.5 ]
+[-0.0125 .74671 -18 -4.5 ]
+[-0.0125 .74671 0 4.5 ]
+[-0.0125 .89474 -24 -4.5 ]
+[-0.0125 .89474 0 4.5 ]
+[ 0 0 -0.125 0 ]
+[ 0 .90132 .125 0 ]
+[ 1 0 .125 0 ]
+[ 0 0 0 0 ]
+[ 1 .90132 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 0 .5 r
+.25 Mabswid
+.05 0 m
+.05 .90132 L
+s
+.95 0 m
+.95 .90132 L
+s
+0 .04507 m
+1 .04507 L
+s
+0 .85625 m
+1 .85625 L
+s
+0 g
+.05592 0 m
+.05592 .00625 L
+s
+[(-0.15)] .05592 -0.0125 0 1 Mshowa
+.20395 0 m
+.20395 .00625 L
+s
+[(-0.1)] .20395 -0.0125 0 1 Mshowa
+.35197 0 m
+.35197 .00625 L
+s
+[(-0.05)] .35197 -0.0125 0 1 Mshowa
+.5 0 m
+.5 .00625 L
+s
+[(0)] .5 -0.0125 0 1 Mshowa
+.64803 0 m
+.64803 .00625 L
+s
+[(0.05)] .64803 -0.0125 0 1 Mshowa
+.79605 0 m
+.79605 .00625 L
+s
+[(0.1)] .79605 -0.0125 0 1 Mshowa
+.94408 0 m
+.94408 .00625 L
+s
+[(0.15)] .94408 -0.0125 0 1 Mshowa
+.125 Mabswid
+.08553 0 m
+.08553 .00375 L
+s
+.11513 0 m
+.11513 .00375 L
+s
+.14474 0 m
+.14474 .00375 L
+s
+.17434 0 m
+.17434 .00375 L
+s
+.23355 0 m
+.23355 .00375 L
+s
+.26316 0 m
+.26316 .00375 L
+s
+.29276 0 m
+.29276 .00375 L
+s
+.32237 0 m
+.32237 .00375 L
+s
+.38158 0 m
+.38158 .00375 L
+s
+.41118 0 m
+.41118 .00375 L
+s
+.44079 0 m
+.44079 .00375 L
+s
+.47039 0 m
+.47039 .00375 L
+s
+.52961 0 m
+.52961 .00375 L
+s
+.55921 0 m
+.55921 .00375 L
+s
+.58882 0 m
+.58882 .00375 L
+s
+.61842 0 m
+.61842 .00375 L
+s
+.67763 0 m
+.67763 .00375 L
+s
+.70724 0 m
+.70724 .00375 L
+s
+.73684 0 m
+.73684 .00375 L
+s
+.76645 0 m
+.76645 .00375 L
+s
+.82566 0 m
+.82566 .00375 L
+s
+.85526 0 m
+.85526 .00375 L
+s
+.88487 0 m
+.88487 .00375 L
+s
+.91447 0 m
+.91447 .00375 L
+s
+.02632 0 m
+.02632 .00375 L
+s
+.97368 0 m
+.97368 .00375 L
+s
+.25 Mabswid
+0 0 m
+1 0 L
+s
+0 .00658 m
+.00625 .00658 L
+s
+[(-0.15)] -0.0125 .00658 1 0 Mshowa
+0 .15461 m
+.00625 .15461 L
+s
+[(-0.1)] -0.0125 .15461 1 0 Mshowa
+0 .30263 m
+.00625 .30263 L
+s
+[(-0.05)] -0.0125 .30263 1 0 Mshowa
+0 .45066 m
+.00625 .45066 L
+s
+[(0)] -0.0125 .45066 1 0 Mshowa
+0 .59868 m
+.00625 .59868 L
+s
+[(0.05)] -0.0125 .59868 1 0 Mshowa
+0 .74671 m
+.00625 .74671 L
+s
+[(0.1)] -0.0125 .74671 1 0 Mshowa
+0 .89474 m
+.00625 .89474 L
+s
+[(0.15)] -0.0125 .89474 1 0 Mshowa
+.125 Mabswid
+0 .03618 m
+.00375 .03618 L
+s
+0 .06579 m
+.00375 .06579 L
+s
+0 .09539 m
+.00375 .09539 L
+s
+0 .125 m
+.00375 .125 L
+s
+0 .18421 m
+.00375 .18421 L
+s
+0 .21382 m
+.00375 .21382 L
+s
+0 .24342 m
+.00375 .24342 L
+s
+0 .27303 m
+.00375 .27303 L
+s
+0 .33224 m
+.00375 .33224 L
+s
+0 .36184 m
+.00375 .36184 L
+s
+0 .39145 m
+.00375 .39145 L
+s
+0 .42105 m
+.00375 .42105 L
+s
+0 .48026 m
+.00375 .48026 L
+s
+0 .50987 m
+.00375 .50987 L
+s
+0 .53947 m
+.00375 .53947 L
+s
+0 .56908 m
+.00375 .56908 L
+s
+0 .62829 m
+.00375 .62829 L
+s
+0 .65789 m
+.00375 .65789 L
+s
+0 .6875 m
+.00375 .6875 L
+s
+0 .71711 m
+.00375 .71711 L
+s
+0 .77632 m
+.00375 .77632 L
+s
+0 .80592 m
+.00375 .80592 L
+s
+0 .83553 m
+.00375 .83553 L
+s
+0 .86513 m
+.00375 .86513 L
+s
+.25 Mabswid
+0 0 m
+0 .90132 L
+s
+.05592 .89507 m
+.05592 .90132 L
+s
+.20395 .89507 m
+.20395 .90132 L
+s
+.35197 .89507 m
+.35197 .90132 L
+s
+.5 .89507 m
+.5 .90132 L
+s
+.64803 .89507 m
+.64803 .90132 L
+s
+.79605 .89507 m
+.79605 .90132 L
+s
+.94408 .89507 m
+.94408 .90132 L
+s
+.125 Mabswid
+.08553 .89757 m
+.08553 .90132 L
+s
+.11513 .89757 m
+.11513 .90132 L
+s
+.14474 .89757 m
+.14474 .90132 L
+s
+.17434 .89757 m
+.17434 .90132 L
+s
+.23355 .89757 m
+.23355 .90132 L
+s
+.26316 .89757 m
+.26316 .90132 L
+s
+.29276 .89757 m
+.29276 .90132 L
+s
+.32237 .89757 m
+.32237 .90132 L
+s
+.38158 .89757 m
+.38158 .90132 L
+s
+.41118 .89757 m
+.41118 .90132 L
+s
+.44079 .89757 m
+.44079 .90132 L
+s
+.47039 .89757 m
+.47039 .90132 L
+s
+.52961 .89757 m
+.52961 .90132 L
+s
+.55921 .89757 m
+.55921 .90132 L
+s
+.58882 .89757 m
+.58882 .90132 L
+s
+.61842 .89757 m
+.61842 .90132 L
+s
+.67763 .89757 m
+.67763 .90132 L
+s
+.70724 .89757 m
+.70724 .90132 L
+s
+.73684 .89757 m
+.73684 .90132 L
+s
+.76645 .89757 m
+.76645 .90132 L
+s
+.82566 .89757 m
+.82566 .90132 L
+s
+.85526 .89757 m
+.85526 .90132 L
+s
+.88487 .89757 m
+.88487 .90132 L
+s
+.91447 .89757 m
+.91447 .90132 L
+s
+.02632 .89757 m
+.02632 .90132 L
+s
+.97368 .89757 m
+.97368 .90132 L
+s
+.25 Mabswid
+0 .90132 m
+1 .90132 L
+s
+.99375 .00658 m
+1 .00658 L
+s
+.99375 .15461 m
+1 .15461 L
+s
+.99375 .30263 m
+1 .30263 L
+s
+.99375 .45066 m
+1 .45066 L
+s
+.99375 .59868 m
+1 .59868 L
+s
+.99375 .74671 m
+1 .74671 L
+s
+.99375 .89474 m
+1 .89474 L
+s
+.125 Mabswid
+.99625 .03618 m
+1 .03618 L
+s
+.99625 .06579 m
+1 .06579 L
+s
+.99625 .09539 m
+1 .09539 L
+s
+.99625 .125 m
+1 .125 L
+s
+.99625 .18421 m
+1 .18421 L
+s
+.99625 .21382 m
+1 .21382 L
+s
+.99625 .24342 m
+1 .24342 L
+s
+.99625 .27303 m
+1 .27303 L
+s
+.99625 .33224 m
+1 .33224 L
+s
+.99625 .36184 m
+1 .36184 L
+s
+.99625 .39145 m
+1 .39145 L
+s
+.99625 .42105 m
+1 .42105 L
+s
+.99625 .48026 m
+1 .48026 L
+s
+.99625 .50987 m
+1 .50987 L
+s
+.99625 .53947 m
+1 .53947 L
+s
+.99625 .56908 m
+1 .56908 L
+s
+.99625 .62829 m
+1 .62829 L
+s
+.99625 .65789 m
+1 .65789 L
+s
+.99625 .6875 m
+1 .6875 L
+s
+.99625 .71711 m
+1 .71711 L
+s
+.99625 .77632 m
+1 .77632 L
+s
+.99625 .80592 m
+1 .80592 L
+s
+.99625 .83553 m
+1 .83553 L
+s
+.99625 .86513 m
+1 .86513 L
+s
+.25 Mabswid
+1 0 m
+1 .90132 L
+s
+0 0 m
+1 0 L
+1 .90132 L
+0 .90132 L
+closepath
+clip
+newpath
+1 0 0 r
+.01 w
+.95 .49359 m
+.94999 .49673 L
+.94995 .49959 L
+.94988 .50288 L
+.94979 .506 L
+.94956 .51153 L
+.94921 .51751 L
+.94872 .52409 L
+.94806 .53104 L
+.94654 .54345 L
+.94452 .55617 L
+.94221 .56798 L
+.93546 .59446 L
+.92647 .62078 L
+.91641 .64414 L
+.88761 .69368 L
+.85601 .73269 L
+.81518 .77022 L
+.77096 .80033 L
+.71882 .82594 L
+.69165 .83591 L
+.66128 .84469 L
+.64703 .84802 L
+.6318 .85104 L
+.61737 .85341 L
+.60411 .85518 L
+.59 .85664 L
+.57655 .85764 L
+.56914 .85803 L
+.56228 .85829 L
+.55869 .85838 L
+.55662 .85843 L
+.55472 .85846 L
+.55273 .85849 L
+.55057 .8585 L
+.54668 .85851 L
+.54352 .8585 L
+.54015 .85846 L
+.53696 .85841 L
+.53407 .85834 L
+.52696 .85809 L
+.52024 .85777 L
+.50685 .85686 L
+.49233 .85546 L
+.47782 .85364 L
+.46427 .85156 L
+.43357 .84547 L
+.40395 .83774 L
+.37262 .82751 L
+.31376 .80212 L
+Mistroke
+.26123 .77167 L
+.21348 .73607 L
+.17357 .69869 L
+.13467 .65263 L
+.10523 .60769 L
+.08102 .55866 L
+.07034 .53023 L
+.06247 .50375 L
+.05941 .49115 L
+.05661 .47762 L
+.05458 .4659 L
+.0528 .45315 L
+.05192 .44537 L
+.05126 .43819 L
+.05076 .43132 L
+.05055 .42782 L
+.05036 .42405 L
+.05023 .42066 L
+.05013 .41755 L
+.05006 .41459 L
+.05002 .41147 L
+.05 .40805 L
+.05001 .40487 L
+.05006 .40138 L
+.05009 .39943 L
+.05014 .39766 L
+.05024 .39447 L
+.05036 .39148 L
+.05073 .38471 L
+.05121 .37813 L
+.05186 .37109 L
+.05338 .35842 L
+.05517 .34694 L
+.06106 .31942 L
+.06866 .29393 L
+.07768 .27032 L
+.08914 .24602 L
+.11441 .20477 L
+.14726 .16516 L
+.18342 .13221 L
+.22863 .10123 L
+.27434 .07822 L
+.2982 .06889 L
+.32451 .06044 L
+.35422 .05303 L
+.38254 .04792 L
+.39785 .04591 L
+.41209 .04449 L
+.41957 .04392 L
+.42782 .04343 L
+Mistroke
+.43199 .04324 L
+.43648 .04307 L
+.44072 .04295 L
+.4446 .04287 L
+.44825 .04282 L
+.45215 .0428 L
+.45584 .04281 L
+.45918 .04284 L
+.46123 .04288 L
+.46312 .04291 L
+.46739 .04302 L
+.47116 .04315 L
+.47514 .04331 L
+.48232 .04369 L
+.48902 .04414 L
+.50426 .04549 L
+.51914 .04726 L
+.53528 .04968 L
+.56451 .05541 L
+.59269 .06261 L
+.61842 .07066 L
+.67089 .09175 L
+.72573 .12132 L
+.77348 .15465 L
+.81993 .19595 L
+.85888 .2402 L
+.89309 .29072 L
+.9061 .31467 L
+.91822 .34084 L
+.93524 .38914 L
+.94161 .41482 L
+.94425 .4284 L
+.94651 .44281 L
+.94802 .45541 L
+.94869 .46257 L
+.9492 .46927 L
+.94955 .47541 L
+.94978 .48101 L
+.94988 .4841 L
+.94995 .48747 L
+.94999 .49064 L
+.95 .49359 L
+Mfstroke
+0 g
+.5 Mabswid
+0 .88986 m
+.00254 .89221 L
+.0101 .8991 L
+.01258 .90132 L
+s
+1 .01146 m
+.99746 .0091 L
+.9899 .00222 L
+.98742 0 L
+s
+0 .8661 m
+.00824 .874 L
+.0101 .87575 L
+.01804 .88311 L
+.0202 .88507 L
+.02818 .89221 L
+.0303 .89408 L
+.03867 .90132 L
+s
+1 .03521 m
+.99176 .02731 L
+.9899 .02556 L
+.98196 .01821 L
+.9798 .01624 L
+.97182 .0091 L
+.9697 .00723 L
+.96133 0 L
+s
+0 .84105 m
+.00557 .84669 L
+.0101 .85119 L
+.01481 .85579 L
+.0202 .86097 L
+.02437 .8649 L
+.0303 .87039 L
+.03427 .874 L
+.0404 .87949 L
+.04452 .88311 L
+.05051 .88828 L
+.05514 .89221 L
+.06061 .89678 L
+.06615 .90132 L
+s
+1 .06026 m
+.99443 .05463 L
+.9899 .05012 L
+.98519 .04552 L
+.9798 .04035 L
+.97563 .03642 L
+.9697 .03092 L
+.96573 .02731 L
+.9596 .02182 L
+.95548 .01821 L
+.94949 .01303 L
+.94486 .0091 L
+.93939 .00454 L
+.93385 0 L
+s
+0 .81449 m
+.00456 .81938 L
+.0101 .8252 L
+.01327 .82848 L
+.0202 .83551 L
+.02229 .83759 L
+.0303 .84543 L
+.03162 .84669 L
+.0404 .85498 L
+.04128 .85579 L
+.05051 .86419 L
+.0513 .8649 L
+.06061 .87307 L
+.06168 .874 L
+.07071 .88165 L
+.07246 .88311 L
+.08081 .88993 L
+.08365 .89221 L
+.09091 .89794 L
+.09528 .90132 L
+s
+1 .08683 m
+.99544 .08194 L
+.9899 .07611 L
+.98673 .07283 L
+.9798 .06581 L
+.97771 .06373 L
+.9697 .05589 L
+.96838 .05463 L
+.9596 .04634 L
+.95872 .04552 L
+.94949 .03713 L
+.9487 .03642 L
+.93939 .02824 L
+.93832 .02731 L
+.92929 .01966 L
+.92754 .01821 L
+.91919 .01138 L
+.91635 .0091 L
+.90909 .00338 L
+.90472 0 L
+s
+1 .88148 m
+.9983 .88311 L
+.9899 .89097 L
+.98854 .89221 L
+.9798 .89999 L
+.97827 .90132 L
+s
+0 .78608 m
+.00524 .79207 L
+.0101 .7975 L
+.01344 .80117 L
+.0202 .80845 L
+.02193 .81027 L
+.0303 .81895 L
+.03072 .81938 L
+.03983 .82848 L
+.0404 .82905 L
+.04927 .83759 L
+.05051 .83875 L
+.05906 .84669 L
+.06061 .8481 L
+.06922 .85579 L
+.07071 .8571 L
+.07977 .8649 L
+.08081 .86578 L
+.09073 .874 L
+.09091 .87415 L
+.10101 .88222 L
+.10214 .88311 L
+.11111 .89002 L
+.11401 .89221 L
+.12121 .89755 L
+.1264 .90132 L
+s
+1 .11523 m
+.99476 .10925 L
+.9899 .10381 L
+.98656 .10015 L
+.9798 .09287 L
+.97807 .09104 L
+.9697 .08236 L
+.96928 .08194 L
+.96017 .07283 L
+.9596 .07227 L
+.95073 .06373 L
+.94949 .06256 L
+.94094 .05463 L
+.93939 .05322 L
+.93078 .04552 L
+.92929 .04422 L
+.92023 .03642 L
+.91919 .03554 L
+.90927 .02731 L
+.90909 .02717 L
+.89899 .01909 L
+.89786 .01821 L
+.88889 .01129 L
+.88599 .0091 L
+.87879 .00377 L
+.8736 0 L
+s
+0 .01984 m
+.0017 .01821 L
+.0101 .01035 L
+.01146 .0091 L
+.0202 .00133 L
+.02173 0 L
+s
+1 .85079 m
+.9952 .85579 L
+.9899 .86117 L
+.98612 .8649 L
+.9798 .87098 L
+.97657 .874 L
+.9697 .88028 L
+.96651 .88311 L
+.9596 .8891 L
+.9559 .89221 L
+.94949 .89748 L
+.94469 .90132 L
+s
+0 .75539 m
+.0002 .75565 L
+.00764 .76475 L
+.0101 .7677 L
+.01534 .77386 L
+.0202 .77944 L
+.02332 .78296 L
+.0303 .79066 L
+.0316 .79207 L
+.04017 .80117 L
+.0404 .80141 L
+.04907 .81027 L
+.05051 .81172 L
+.05829 .81938 L
+.06061 .82161 L
+.06787 .82848 L
+.07071 .83112 L
+.07781 .83759 L
+.08081 .84026 L
+.08815 .84669 L
+.09091 .84907 L
+.0989 .85579 L
+.10101 .85754 L
+.11009 .8649 L
+.11111 .86571 L
+.12121 .87359 L
+.12175 .874 L
+.13131 .88119 L
+.13393 .88311 L
+.14141 .88851 L
+.14665 .89221 L
+.15152 .89558 L
+.15998 .90132 L
+s
+1 .14592 m
+.9998 .14567 L
+.99236 .13656 L
+.9899 .13362 L
+.98466 .12746 L
+.9798 .12188 L
+.97668 .11835 L
+.9697 .11065 L
+.9684 .10925 L
+.95983 .10015 L
+.9596 .09991 L
+.95093 .09104 L
+.94949 .0896 L
+.94171 .08194 L
+.93939 .07971 L
+.93213 .07283 L
+.92929 .0702 L
+.92219 .06373 L
+.91919 .06105 L
+.91185 .05463 L
+.90909 .05225 L
+.9011 .04552 L
+.89899 .04377 L
+.88991 .03642 L
+.88889 .0356 L
+.87879 .02773 L
+.87825 .02731 L
+.86869 .02013 L
+.86607 .01821 L
+.85859 .0128 L
+.85335 .0091 L
+.84848 .00573 L
+.84002 0 L
+s
+0 .05053 m
+.0048 .04552 L
+.0101 .04015 L
+.01388 .03642 L
+.0202 .03034 L
+.02343 .02731 L
+.0303 .02104 L
+.03349 .01821 L
+.0404 .01222 L
+.0441 .0091 L
+.05051 .00384 L
+.05531 0 L
+s
+1 .81716 m
+.99811 .81938 L
+.99009 .82848 L
+.9899 .82869 L
+.98165 .83759 L
+.9798 .83953 L
+.97277 .84669 L
+.9697 .84974 L
+.96341 .85579 L
+.9596 .85938 L
+.95354 .8649 L
+.94949 .86849 L
+.94312 .874 L
+.93939 .87713 L
+.93209 .88311 L
+.92929 .88533 L
+.92039 .89221 L
+.91919 .89311 L
+.90909 .9005 L
+.90795 .90132 L
+s
+0 .72177 m
+.00486 .72834 L
+.0101 .73522 L
+.01182 .73744 L
+.01903 .74654 L
+.0202 .74799 L
+.02652 .75565 L
+.0303 .76012 L
+.03429 .76475 L
+.0404 .77169 L
+.04235 .77386 L
+.05051 .78274 L
+.05072 .78296 L
+.0594 .79207 L
+.06061 .7933 L
+.06842 .80117 L
+.07071 .80343 L
+.07779 .81027 L
+.08081 .81313 L
+.08753 .81938 L
+.09091 .82245 L
+.09766 .82848 L
+.10101 .83141 L
+.10821 .83759 L
+.11111 .84002 L
+.11921 .84669 L
+.12121 .84831 L
+.13068 .85579 L
+.13131 .85629 L
+.14141 .86397 L
+.14266 .8649 L
+.15152 .87137 L
+.15521 .874 L
+.16162 .8785 L
+.16835 .88311 L
+.17172 .88537 L
+.18182 .89199 L
+.18217 .89221 L
+.19192 .89837 L
+.19672 .90132 L
+s
+1 .17955 m
+.99514 .17298 L
+.9899 .16609 L
+.98818 .16388 L
+.98097 .15477 L
+.9798 .15333 L
+.97348 .14567 L
+.9697 .14119 L
+.96571 .13656 L
+.9596 .12963 L
+.95765 .12746 L
+.94949 .11858 L
+.94928 .11835 L
+.9406 .10925 L
+.93939 .10801 L
+.93158 .10015 L
+.92929 .09789 L
+.92221 .09104 L
+.91919 .08818 L
+.91247 .08194 L
+.90909 .07886 L
+.90234 .07283 L
+.89899 .06991 L
+.89179 .06373 L
+.88889 .06129 L
+.88079 .05463 L
+.87879 .05301 L
+.86932 .04552 L
+.86869 .04503 L
+.85859 .03735 L
+.85734 .03642 L
+.84848 .02995 L
+.84479 .02731 L
+.83838 .02282 L
+.83165 .01821 L
+.82828 .01595 L
+.81818 .00933 L
+.81783 .0091 L
+.80808 .00295 L
+.80328 0 L
+s
+0 .08416 m
+.00189 .08194 L
+.00991 .07283 L
+.0101 .07262 L
+.01835 .06373 L
+.0202 .06179 L
+.02723 .05463 L
+.0303 .05158 L
+.03659 .04552 L
+.0404 .04194 L
+.04646 .03642 L
+.05051 .03282 L
+.05688 .02731 L
+.06061 .02418 L
+.06791 .01821 L
+.07071 .01599 L
+.07961 .0091 L
+.08081 .0082 L
+.09091 .00081 L
+.09205 0 L
+s
+1 .77954 m
+.99744 .78296 L
+.99038 .79207 L
+.9899 .79267 L
+.98294 .80117 L
+.9798 .80488 L
+.97511 .81027 L
+.9697 .8163 L
+.96686 .81938 L
+.9596 .82701 L
+.95815 .82848 L
+.94949 .83708 L
+.94897 .83759 L
+.93939 .84657 L
+.93926 .84669 L
+.92929 .85554 L
+.92899 .85579 L
+.91919 .86402 L
+.91811 .8649 L
+.90909 .87205 L
+.90655 .874 L
+.89899 .87966 L
+.89423 .88311 L
+.88889 .88688 L
+.88107 .89221 L
+.87879 .89373 L
+.86869 .90023 L
+.86695 .90132 L
+s
+0 .68414 m
+.00514 .69192 L
+.0101 .6992 L
+.01137 .70102 L
+.01785 .71013 L
+.0202 .71334 L
+.02459 .71923 L
+.0303 .72669 L
+.03159 .72834 L
+.03887 .73744 L
+.0404 .73932 L
+.04642 .74654 L
+.05051 .75132 L
+.05428 .75565 L
+.06061 .76274 L
+.06244 .76475 L
+.07071 .77363 L
+.07092 .77386 L
+.07974 .78296 L
+.08081 .78404 L
+.08892 .79207 L
+.09091 .794 L
+.09847 .80117 L
+.10101 .80353 L
+.10841 .81027 L
+.11111 .81268 L
+.11878 .81938 L
+.12121 .82146 L
+.1296 .82848 L
+.13131 .82989 L
+.1409 .83759 L
+.14141 .83799 L
+.15152 .84578 L
+.15272 .84669 L
+.16162 .85328 L
+.1651 .85579 L
+.17172 .86049 L
+.1781 .8649 L
+.18182 .86742 L
+.19178 .874 L
+.19192 .87409 L
+.20202 .88052 L
+.20621 .88311 L
+.21212 .8867 L
+.22148 .89221 L
+.22222 .89264 L
+.23232 .89836 L
+.23771 .90132 L
+s
+1 .21717 m
+.99486 .2094 L
+.9899 .20212 L
+.98863 .20029 L
+.98215 .19119 L
+.9798 .18797 L
+.97541 .18208 L
+.9697 .17463 L
+.96841 .17298 L
+.96113 .16388 L
+.9596 .16199 L
+.95358 .15477 L
+.94949 .15 L
+.94572 .14567 L
+.93939 .13858 L
+.93756 .13656 L
+.92929 .12768 L
+.92908 .12746 L
+.92026 .11835 L
+.91919 .11728 L
+.91108 .10925 L
+.90909 .10732 L
+.90153 .10015 L
+.89899 .09778 L
+.89159 .09104 L
+.88889 .08863 L
+.88122 .08194 L
+.87879 .07986 L
+.8704 .07283 L
+.86869 .07142 L
+.8591 .06373 L
+.85859 .06332 L
+.84848 .05553 L
+.84728 .05463 L
+.83838 .04804 L
+.8349 .04552 L
+.82828 .04083 L
+.8219 .03642 L
+.81818 .0339 L
+.80822 .02731 L
+.80808 .02722 L
+.79798 .0208 L
+.79379 .01821 L
+.78788 .01462 L
+.77852 .0091 L
+.77778 .00868 L
+.76768 .00296 L
+.76229 0 L
+s
+0 .12178 m
+.00256 .11835 L
+.00962 .10925 L
+.0101 .10865 L
+.01706 .10015 L
+.0202 .09643 L
+.02489 .09104 L
+.0303 .08502 L
+.03314 .08194 L
+.0404 .07431 L
+.04185 .07283 L
+.05051 .06424 L
+.05103 .06373 L
+.06061 .05474 L
+.06074 .05463 L
+.07071 .04578 L
+.07101 .04552 L
+.08081 .0373 L
+.08189 .03642 L
+.09091 .02927 L
+.09345 .02731 L
+.10101 .02166 L
+.10577 .01821 L
+.11111 .01444 L
+.11893 .0091 L
+.12121 .00759 L
+.13131 .00108 L
+.13305 0 L
+s
+1 .73603 m
+.99913 .73744 L
+.99328 .74654 L
+.9899 .75159 L
+.9871 .75565 L
+.98058 .76475 L
+.9798 .76582 L
+.97371 .77386 L
+.9697 .77895 L
+.96645 .78296 L
+.9596 .79113 L
+.95879 .79207 L
+.9507 .80117 L
+.94949 .80248 L
+.94215 .81027 L
+.93939 .81311 L
+.93311 .81938 L
+.92929 .82308 L
+.92355 .82848 L
+.91919 .83245 L
+.9134 .83759 L
+.90909 .84129 L
+.90262 .84669 L
+.89899 .84964 L
+.89115 .85579 L
+.88889 .85752 L
+.8789 .8649 L
+.87879 .86498 L
+.86869 .87204 L
+.86578 .874 L
+.85859 .87873 L
+.85166 .88311 L
+.84848 .88506 L
+.83838 .89106 L
+.83638 .89221 L
+.82828 .89675 L
+.81974 .90132 L
+s
+0 .64064 m
+.00324 .6464 L
+.00854 .6555 L
+.0101 .65812 L
+.01407 .66461 L
+.01983 .67371 L
+.0202 .67428 L
+.02585 .68281 L
+.0303 .68933 L
+.03211 .69192 L
+.03863 .70102 L
+.0404 .70344 L
+.04541 .71013 L
+.05051 .71673 L
+.05248 .71923 L
+.05983 .72834 L
+.06061 .72928 L
+.06748 .73744 L
+.07071 .74117 L
+.07544 .74654 L
+.08081 .75248 L
+.08373 .75565 L
+.09091 .76324 L
+.09237 .76475 L
+.10101 .77351 L
+.10136 .77386 L
+.11073 .78296 L
+.11111 .78332 L
+.1205 .79207 L
+.12121 .79271 L
+.13071 .80117 L
+.13131 .8017 L
+.14137 .81027 L
+.14141 .81031 L
+.15152 .81857 L
+.15252 .81938 L
+.16162 .8265 L
+.16421 .82848 L
+.17172 .83411 L
+.17647 .83759 L
+.18182 .84142 L
+.18936 .84669 L
+.19192 .84844 L
+.20202 .85519 L
+.20295 .85579 L
+.21212 .86167 L
+.21731 .8649 L
+.22222 .86789 L
+.23232 .87387 L
+.23255 .874 L
+Mistroke
+.24242 .87961 L
+.24878 .88311 L
+.25253 .88512 L
+.26263 .89041 L
+.26617 .89221 L
+.27273 .89548 L
+.28283 .90033 L
+.28492 .90132 L
+Mfstroke
+1 .26068 m
+.99676 .25492 L
+.99146 .24581 L
+.9899 .2432 L
+.98593 .23671 L
+.98017 .2276 L
+.9798 .22704 L
+.97415 .2185 L
+.9697 .21198 L
+.96789 .2094 L
+.96137 .20029 L
+.9596 .19787 L
+.95459 .19119 L
+.94949 .18459 L
+.94752 .18208 L
+.94017 .17298 L
+.93939 .17204 L
+.93252 .16388 L
+.92929 .16014 L
+.92456 .15477 L
+.91919 .14884 L
+.91627 .14567 L
+.90909 .13807 L
+.90763 .13656 L
+.89899 .1278 L
+.89864 .12746 L
+.88927 .11835 L
+.88889 .11799 L
+.8795 .10925 L
+.87879 .10861 L
+.86929 .10015 L
+.86869 .09962 L
+.85863 .09104 L
+.85859 .091 L
+.84848 .08274 L
+.84748 .08194 L
+.83838 .07481 L
+.83579 .07283 L
+.82828 .0672 L
+.82353 .06373 L
+.81818 .05989 L
+.81064 .05463 L
+.80808 .05287 L
+.79798 .04613 L
+.79705 .04552 L
+.78788 .03965 L
+.78269 .03642 L
+.77778 .03342 L
+.76768 .02744 L
+.76745 .02731 L
+Mistroke
+.75758 .0217 L
+.75122 .01821 L
+.74747 .01619 L
+.73737 .01091 L
+.73383 .0091 L
+.72727 .00584 L
+.71717 .00098 L
+.71508 0 L
+Mfstroke
+0 .16528 m
+.00087 .16388 L
+.00672 .15477 L
+.0101 .14973 L
+.0129 .14567 L
+.01942 .13656 L
+.0202 .1355 L
+.02629 .12746 L
+.0303 .12237 L
+.03355 .11835 L
+.0404 .11019 L
+.04121 .10925 L
+.0493 .10015 L
+.05051 .09883 L
+.05785 .09104 L
+.06061 .08821 L
+.06689 .08194 L
+.07071 .07824 L
+.07645 .07283 L
+.08081 .06886 L
+.0866 .06373 L
+.09091 .06002 L
+.09738 .05463 L
+.10101 .05168 L
+.10885 .04552 L
+.11111 .0438 L
+.1211 .03642 L
+.12121 .03634 L
+.13131 .02928 L
+.13422 .02731 L
+.14141 .02259 L
+.14834 .01821 L
+.15152 .01626 L
+.16162 .01025 L
+.16362 .0091 L
+.17172 .00457 L
+.18026 0 L
+s
+1 .68253 m
+.99986 .68281 L
+.9954 .69192 L
+.99066 .70102 L
+.9899 .70243 L
+.98562 .71013 L
+.98028 .71923 L
+.9798 .72003 L
+.97462 .72834 L
+.9697 .73586 L
+.96863 .73744 L
+.96229 .74654 L
+.9596 .75027 L
+.95558 .75565 L
+.94949 .76349 L
+.94849 .76475 L
+.94098 .77386 L
+.93939 .77572 L
+.93303 .78296 L
+.92929 .78707 L
+.92462 .79207 L
+.91919 .79767 L
+.9157 .80117 L
+.90909 .80758 L
+.90623 .81027 L
+.89899 .81688 L
+.89616 .81938 L
+.88889 .82562 L
+.88545 .82848 L
+.87879 .83385 L
+.87401 .83759 L
+.86869 .84162 L
+.86176 .84669 L
+.85859 .84894 L
+.84859 .85579 L
+.84848 .85586 L
+.83838 .8624 L
+.83437 .8649 L
+.82828 .86858 L
+.81891 .874 L
+.81818 .87442 L
+.80808 .87993 L
+.80199 .88311 L
+.79798 .88514 L
+.78788 .89005 L
+.78324 .89221 L
+.77778 .89468 L
+.76768 .89905 L
+.76217 .90132 L
+s
+0 .58713 m
+.00204 .59177 L
+.00622 .60088 L
+.0101 .60897 L
+.0106 .60998 L
+.01521 .61909 L
+.02004 .62819 L
+.0202 .62849 L
+.0251 .63729 L
+.0303 .64625 L
+.03039 .6464 L
+.03593 .6555 L
+.0404 .66258 L
+.04171 .66461 L
+.04775 .67371 L
+.05051 .67773 L
+.05406 .68281 L
+.06061 .69188 L
+.06063 .69192 L
+.06749 .70102 L
+.07071 .70517 L
+.07464 .71013 L
+.08081 .71769 L
+.08209 .71923 L
+.08987 .72834 L
+.09091 .72953 L
+.09797 .73744 L
+.10101 .74075 L
+.10643 .74654 L
+.11111 .75143 L
+.11525 .75565 L
+.12121 .76159 L
+.12446 .76475 L
+.13131 .77128 L
+.13408 .77386 L
+.14141 .78053 L
+.14415 .78296 L
+.15152 .78938 L
+.15468 .79207 L
+.16162 .79784 L
+.16571 .80117 L
+.17172 .80595 L
+.17729 .81027 L
+.18182 .81371 L
+.18947 .81938 L
+.19192 .82115 L
+.20202 .82829 L
+.2023 .82848 L
+.21212 .83513 L
+.21586 .83759 L
+Mistroke
+.22222 .84169 L
+.23022 .84669 L
+.23232 .84798 L
+.24242 .85401 L
+.24551 .85579 L
+.25253 .85978 L
+.26184 .8649 L
+.26263 .86532 L
+.27273 .87062 L
+.27941 .874 L
+.28283 .8757 L
+.29293 .88055 L
+.29845 .88311 L
+.30303 .88518 L
+.31313 .88961 L
+.31931 .89221 L
+.32323 .89383 L
+.33333 .89784 L
+.3425 .90132 L
+Mfstroke
+1 .31418 m
+.99796 .30954 L
+.99378 .30044 L
+.9899 .29235 L
+.9894 .29133 L
+.98479 .28223 L
+.97996 .27313 L
+.9798 .27282 L
+.9749 .26402 L
+.9697 .25507 L
+.96961 .25492 L
+.96407 .24581 L
+.9596 .23874 L
+.95829 .23671 L
+.95225 .2276 L
+.94949 .22358 L
+.94594 .2185 L
+.93939 .20943 L
+.93937 .2094 L
+.93251 .20029 L
+.92929 .19615 L
+.92536 .19119 L
+.91919 .18363 L
+.91791 .18208 L
+.91013 .17298 L
+.90909 .17179 L
+.90203 .16388 L
+.89899 .16056 L
+.89357 .15477 L
+.88889 .14989 L
+.88475 .14567 L
+.87879 .13973 L
+.87554 .13656 L
+.86869 .13004 L
+.86592 .12746 L
+.85859 .12079 L
+.85585 .11835 L
+.84848 .11194 L
+.84532 .10925 L
+.83838 .10347 L
+.83429 .10015 L
+.82828 .09537 L
+.82271 .09104 L
+.81818 .08761 L
+.81053 .08194 L
+.80808 .08016 L
+.79798 .07303 L
+.7977 .07283 L
+.78788 .06619 L
+.78414 .06373 L
+Mistroke
+.77778 .05963 L
+.76978 .05463 L
+.76768 .05334 L
+.75758 .04731 L
+.75449 .04552 L
+.74747 .04153 L
+.73816 .03642 L
+.73737 .036 L
+.72727 .03069 L
+.72059 .02731 L
+.71717 .02562 L
+.70707 .02077 L
+.70155 .01821 L
+.69697 .01613 L
+.68687 .01171 L
+.68069 .0091 L
+.67677 .00749 L
+.66667 .00347 L
+.6575 0 L
+Mfstroke
+0 .21879 m
+.00014 .2185 L
+.0046 .2094 L
+.00934 .20029 L
+.0101 .19888 L
+.01438 .19119 L
+.01972 .18208 L
+.0202 .18128 L
+.02538 .17298 L
+.0303 .16546 L
+.03137 .16388 L
+.03771 .15477 L
+.0404 .15105 L
+.04442 .14567 L
+.05051 .13782 L
+.05151 .13656 L
+.05902 .12746 L
+.06061 .1256 L
+.06697 .11835 L
+.07071 .11424 L
+.07538 .10925 L
+.08081 .10365 L
+.0843 .10015 L
+.09091 .09374 L
+.09377 .09104 L
+.10101 .08444 L
+.10384 .08194 L
+.11111 .07569 L
+.11455 .07283 L
+.12121 .06746 L
+.12599 .06373 L
+.13131 .0597 L
+.13824 .05463 L
+.14141 .05237 L
+.15141 .04552 L
+.15152 .04545 L
+.16162 .03891 L
+.16563 .03642 L
+.17172 .03274 L
+.18109 .02731 L
+.18182 .0269 L
+.19192 .02139 L
+.19801 .01821 L
+.20202 .01618 L
+.21212 .01126 L
+.21676 .0091 L
+.22222 .00663 L
+.23232 .00227 L
+.23783 0 L
+s
+1 .60488 m
+.99859 .60998 L
+.99589 .61909 L
+.99295 .62819 L
+.9899 .63692 L
+.98976 .63729 L
+.98632 .6464 L
+.98262 .6555 L
+.9798 .66204 L
+.97865 .66461 L
+.9744 .67371 L
+.96986 .68281 L
+.9697 .68313 L
+.96502 .69192 L
+.95987 .70102 L
+.9596 .70149 L
+.95439 .71013 L
+.94949 .71782 L
+.94857 .71923 L
+.94239 .72834 L
+.93939 .73257 L
+.93584 .73744 L
+.92929 .74602 L
+.92888 .74654 L
+.9215 .75565 L
+.91919 .75839 L
+.91367 .76475 L
+.90909 .76983 L
+.90535 .77386 L
+.89899 .78046 L
+.89651 .78296 L
+.88889 .79038 L
+.8871 .79207 L
+.87879 .79965 L
+.87707 .80117 L
+.86869 .80834 L
+.86635 .81027 L
+.85859 .8165 L
+.85487 .81938 L
+.84848 .82417 L
+.84253 .82848 L
+.83838 .83139 L
+.82921 .83759 L
+.82828 .83819 L
+.81818 .8446 L
+.81475 .84669 L
+.80808 .85063 L
+.79894 .85579 L
+.79798 .85632 L
+.78788 .86168 L
+Mistroke
+.78149 .8649 L
+.77778 .86672 L
+.76768 .87145 L
+.76197 .874 L
+.75758 .87591 L
+.74747 .88008 L
+.73972 .88311 L
+.73737 .88399 L
+.72727 .88764 L
+.71717 .89105 L
+.71354 .89221 L
+.70707 .89421 L
+.69697 .89714 L
+.68687 .89984 L
+.68099 .90132 L
+Mfstroke
+0 .50948 m
+9e-005 .50984 L
+.00253 .51894 L
+.00517 .52804 L
+.00801 .53715 L
+.0101 .54346 L
+.01106 .54625 L
+.01432 .55536 L
+.01778 .56446 L
+.0202 .5705 L
+.02147 .57356 L
+.02537 .58267 L
+.02949 .59177 L
+.0303 .59352 L
+.03384 .60088 L
+.03841 .60998 L
+.0404 .6138 L
+.04323 .61909 L
+.04828 .62819 L
+.05051 .63206 L
+.05358 .63729 L
+.05914 .6464 L
+.06061 .64874 L
+.06495 .6555 L
+.07071 .66412 L
+.07104 .66461 L
+.07741 .67371 L
+.08081 .67842 L
+.08406 .68281 L
+.09091 .69178 L
+.09101 .69192 L
+.09828 .70102 L
+.10101 .70434 L
+.10587 .71013 L
+.11111 .71618 L
+.11381 .71923 L
+.12121 .72738 L
+.1221 .72834 L
+.13077 .73744 L
+.13131 .738 L
+.13984 .74654 L
+.14141 .74809 L
+.14933 .75565 L
+.15152 .75768 L
+.15928 .76475 L
+.16162 .76683 L
+.16971 .77386 L
+.17172 .77556 L
+.18067 .78296 L
+.18182 .78389 L
+Mistroke
+.19192 .79185 L
+.19219 .79207 L
+.20202 .79947 L
+.20434 .80117 L
+.21212 .80675 L
+.21717 .81027 L
+.22222 .81372 L
+.23077 .81938 L
+.23232 .82038 L
+.24242 .82676 L
+.24522 .82848 L
+.25253 .83287 L
+.26066 .83759 L
+.26263 .8387 L
+.27273 .84428 L
+.27723 .84669 L
+.28283 .84961 L
+.29293 .8547 L
+.29516 .85579 L
+.30303 .85956 L
+.31313 .86419 L
+.31472 .8649 L
+.32323 .8686 L
+.33333 .87279 L
+.33635 .874 L
+.34343 .87677 L
+.35354 .88055 L
+.36072 .88311 L
+.36364 .88412 L
+.37374 .88749 L
+.38384 .89066 L
+.38901 .89221 L
+.39394 .89364 L
+.40404 .89643 L
+.41414 .89903 L
+.42368 .90132 L
+Mfstroke
+1 .39184 m
+.99991 .39148 L
+.99747 .38238 L
+.99483 .37327 L
+.99199 .36417 L
+.9899 .35786 L
+.98894 .35506 L
+.98568 .34596 L
+.98222 .33686 L
+.9798 .33082 L
+.97853 .32775 L
+.97463 .31865 L
+.97051 .30954 L
+.9697 .3078 L
+.96616 .30044 L
+.96159 .29133 L
+.9596 .28751 L
+.95677 .28223 L
+.95172 .27313 L
+.94949 .26925 L
+.94642 .26402 L
+.94086 .25492 L
+.93939 .25258 L
+.93505 .24581 L
+.92929 .2372 L
+.92896 .23671 L
+.92259 .2276 L
+.91919 .2229 L
+.91594 .2185 L
+.90909 .20953 L
+.90899 .2094 L
+.90172 .20029 L
+.89899 .19697 L
+.89413 .19119 L
+.88889 .18513 L
+.88619 .18208 L
+.87879 .17393 L
+.8779 .17298 L
+.86923 .16388 L
+.86869 .16332 L
+.86016 .15477 L
+.85859 .15323 L
+.85067 .14567 L
+.84848 .14363 L
+.84072 .13656 L
+.83838 .13448 L
+.83029 .12746 L
+.82828 .12576 L
+.81933 .11835 L
+.81818 .11742 L
+Mistroke
+.80808 .10946 L
+.80781 .10925 L
+.79798 .10185 L
+.79566 .10015 L
+.78788 .09456 L
+.78283 .09104 L
+.77778 .0876 L
+.76923 .08194 L
+.76768 .08093 L
+.75758 .07455 L
+.75478 .07283 L
+.74747 .06845 L
+.73934 .06373 L
+.73737 .06261 L
+.72727 .05703 L
+.72277 .05463 L
+.71717 .0517 L
+.70707 .04661 L
+.70484 .04552 L
+.69697 .04175 L
+.68687 .03712 L
+.68528 .03642 L
+.67677 .03272 L
+.66667 .02852 L
+.66365 .02731 L
+.65657 .02454 L
+.64646 .02077 L
+.63928 .01821 L
+.63636 .0172 L
+.62626 .01383 L
+.61616 .01065 L
+.61099 .0091 L
+.60606 .00767 L
+.59596 .00489 L
+.58586 .00228 L
+.57632 0 L
+Mfstroke
+0 .29644 m
+.00141 .29133 L
+.00411 .28223 L
+.00705 .27313 L
+.0101 .26439 L
+.01024 .26402 L
+.01368 .25492 L
+.01738 .24581 L
+.0202 .23928 L
+.02135 .23671 L
+.0256 .2276 L
+.03014 .2185 L
+.0303 .21819 L
+.03498 .2094 L
+.04013 .20029 L
+.0404 .19983 L
+.04561 .19119 L
+.05051 .18349 L
+.05143 .18208 L
+.05761 .17298 L
+.06061 .16875 L
+.06416 .16388 L
+.07071 .15529 L
+.07112 .15477 L
+.0785 .14567 L
+.08081 .14292 L
+.08633 .13656 L
+.09091 .13148 L
+.09465 .12746 L
+.10101 .12085 L
+.10349 .11835 L
+.11111 .11094 L
+.1129 .10925 L
+.12121 .10167 L
+.12293 .10015 L
+.13131 .09298 L
+.13365 .09104 L
+.14141 .08482 L
+.14513 .08194 L
+.15152 .07714 L
+.15747 .07283 L
+.16162 .06992 L
+.17079 .06373 L
+.17172 .06312 L
+.18182 .05672 L
+.18525 .05463 L
+.19192 .05068 L
+.20106 .04552 L
+.20202 .045 L
+.21212 .03964 L
+Mistroke
+.21851 .03642 L
+.22222 .0346 L
+.23232 .02986 L
+.23803 .02731 L
+.24242 .02541 L
+.25253 .02123 L
+.26028 .01821 L
+.26263 .01733 L
+.27273 .01367 L
+.28283 .01027 L
+.28646 .0091 L
+.29293 .00711 L
+.30303 .00417 L
+.31313 .00147 L
+.31901 0 L
+Mfstroke
+.36364 .01722 m
+.37374 .01563 L
+.38384 .01425 L
+.39394 .01307 L
+.40404 .0121 L
+.41414 .01133 L
+.42424 .01076 L
+.43434 .01038 L
+.44444 .0102 L
+.45455 .01022 L
+.46465 .01042 L
+.47475 .01082 L
+.48485 .0114 L
+.49495 .01217 L
+.50505 .01314 L
+.51515 .01429 L
+.52525 .01563 L
+.53535 .01717 L
+.5416 .01821 L
+.54545 .01889 L
+.55556 .0208 L
+.56566 .02291 L
+.57576 .02521 L
+.58429 .02731 L
+.58586 .02771 L
+.59596 .03041 L
+.60606 .03331 L
+.61616 .03641 L
+.61618 .03642 L
+.62626 .03972 L
+.63636 .04324 L
+.64261 .04552 L
+.64646 .04697 L
+.65657 .05092 L
+.66556 .05463 L
+.66667 .0551 L
+.67677 .0595 L
+.68601 .06373 L
+.68687 .06413 L
+.69697 .06901 L
+.70455 .07283 L
+.70707 .07414 L
+.71717 .07952 L
+.72156 .08194 L
+.72727 .08516 L
+.73731 .09104 L
+.73737 .09108 L
+.74747 .09729 L
+.75198 .10015 L
+.75758 .10379 L
+Mistroke
+.76572 .10925 L
+.76768 .1106 L
+.77778 .11774 L
+.77863 .11835 L
+.78788 .12521 L
+.79082 .12746 L
+.79798 .13306 L
+.80234 .13656 L
+.80808 .14128 L
+.81327 .14567 L
+.81818 .14992 L
+.82365 .15477 L
+.82828 .15899 L
+.83352 .16388 L
+.83838 .16854 L
+.84291 .17298 L
+.84848 .1786 L
+.85186 .18208 L
+.85859 .18922 L
+.8604 .19119 L
+.86855 .20029 L
+.86869 .20045 L
+.87633 .2094 L
+.87879 .21237 L
+.88375 .2185 L
+.88889 .22506 L
+.89084 .2276 L
+.8976 .23671 L
+.89899 .23863 L
+.90406 .24581 L
+.90909 .25323 L
+.91021 .25492 L
+.91608 .26402 L
+.91919 .26903 L
+.92168 .27313 L
+.927 .28223 L
+.92929 .2863 L
+.93206 .29133 L
+.93687 .30044 L
+.93939 .30542 L
+.94142 .30954 L
+.94574 .31865 L
+.94949 .32701 L
+.94982 .32775 L
+.95366 .33686 L
+.95728 .34596 L
+.9596 .35212 L
+.96067 .35506 L
+.96383 .36417 L
+.96678 .37327 L
+Mistroke
+.96951 .38238 L
+.9697 .38301 L
+.97203 .39148 L
+.97434 .40058 L
+.97643 .40969 L
+.97832 .41879 L
+.9798 .42676 L
+.98 .4279 L
+.98147 .437 L
+.98273 .44611 L
+.98379 .45521 L
+.98464 .46431 L
+.98528 .47342 L
+.98572 .48252 L
+.98595 .49163 L
+.98597 .50073 L
+.98578 .50984 L
+.98537 .51894 L
+.98475 .52804 L
+.98392 .53715 L
+.98287 .54625 L
+.98159 .55536 L
+.98009 .56446 L
+.9798 .5661 L
+.97836 .57356 L
+.9764 .58267 L
+.9742 .59177 L
+.97176 .60088 L
+.9697 .60792 L
+.96906 .60998 L
+.96612 .61909 L
+.96291 .62819 L
+.9596 .63688 L
+.95943 .63729 L
+.95567 .6464 L
+.95163 .6555 L
+.94949 .66006 L
+.94729 .66461 L
+.94264 .67371 L
+.93939 .67972 L
+.93767 .68281 L
+.93236 .69192 L
+.92929 .69692 L
+.9267 .70102 L
+.92066 .71013 L
+.91919 .71227 L
+.91424 .71923 L
+.90909 .72614 L
+.9074 .72834 L
+.90012 .73744 L
+Mistroke
+.89899 .73881 L
+.89237 .74654 L
+.88889 .75045 L
+.88411 .75565 L
+.87879 .76121 L
+.87529 .76475 L
+.86869 .77121 L
+.86588 .77386 L
+.85859 .78051 L
+.85581 .78296 L
+.84848 .78921 L
+.84501 .79207 L
+.83838 .79734 L
+.83339 .80117 L
+.82828 .80496 L
+.82083 .81027 L
+.81818 .8121 L
+.80808 .81881 L
+.8072 .81938 L
+.79798 .82511 L
+.7923 .82848 L
+.78788 .83103 L
+.77778 .83658 L
+.77587 .83759 L
+.76768 .84179 L
+.75758 .84667 L
+.75754 .84669 L
+.74747 .85125 L
+.73737 .85552 L
+.73671 .85579 L
+.72727 .85951 L
+.71717 .86323 L
+.71239 .8649 L
+.70707 .86669 L
+.69697 .86988 L
+.68687 .87283 L
+.68262 .874 L
+.67677 .87554 L
+.66667 .87802 L
+.65657 .88027 L
+.64646 .88229 L
+.64204 .88311 L
+.63636 .8841 L
+.62626 .88569 L
+.61616 .88707 L
+.60606 .88824 L
+.59596 .88921 L
+.58586 .88998 L
+.57576 .89056 L
+.56566 .89093 L
+Mistroke
+.55556 .89111 L
+.54545 .8911 L
+.53535 .8909 L
+.52525 .8905 L
+.51515 .88992 L
+.50505 .88914 L
+.49495 .88818 L
+.48485 .88703 L
+.47475 .88568 L
+.46465 .88415 L
+.4584 .88311 L
+.45455 .88243 L
+.44444 .88051 L
+.43434 .8784 L
+.42424 .8761 L
+.41571 .874 L
+.41414 .8736 L
+.40404 .87091 L
+.39394 .86801 L
+.38384 .86491 L
+.38382 .8649 L
+.37374 .8616 L
+.36364 .85808 L
+.35739 .85579 L
+.35354 .85435 L
+.34343 .85039 L
+.33444 .84669 L
+.33333 .84622 L
+.32323 .84182 L
+.31399 .83759 L
+.31313 .83718 L
+.30303 .8323 L
+.29545 .82848 L
+.29293 .82718 L
+.28283 .8218 L
+.27844 .81938 L
+.27273 .81615 L
+.26269 .81027 L
+.26263 .81023 L
+.25253 .80403 L
+.24802 .80117 L
+.24242 .79753 L
+.23428 .79207 L
+.23232 .79072 L
+.22222 .78358 L
+.22137 .78296 L
+.21212 .7761 L
+.20918 .77386 L
+.20202 .76826 L
+.19766 .76475 L
+Mistroke
+.19192 .76003 L
+.18673 .75565 L
+.18182 .7514 L
+.17635 .74654 L
+.17172 .74232 L
+.16648 .73744 L
+.16162 .73278 L
+.15709 .72834 L
+.15152 .72272 L
+.14814 .71923 L
+.14141 .7121 L
+.1396 .71013 L
+.13145 .70102 L
+.13131 .70087 L
+.12367 .69192 L
+.12121 .68895 L
+.11625 .68281 L
+.11111 .67625 L
+.10916 .67371 L
+.1024 .66461 L
+.10101 .66268 L
+.09594 .6555 L
+.09091 .64809 L
+.08979 .6464 L
+.08392 .63729 L
+.08081 .63229 L
+.07832 .62819 L
+.073 .61909 L
+.07071 .61502 L
+.06794 .60998 L
+.06313 .60088 L
+.06061 .59589 L
+.05858 .59177 L
+.05426 .58267 L
+.05051 .5743 L
+.05018 .57356 L
+.04634 .56446 L
+.04272 .55536 L
+.0404 .54919 L
+.03933 .54625 L
+.03617 .53715 L
+.03322 .52804 L
+.03049 .51894 L
+.0303 .5183 L
+.02797 .50984 L
+.02566 .50073 L
+.02357 .49163 L
+.02168 .48252 L
+.0202 .47456 L
+.02 .47342 L
+Mistroke
+.01853 .46431 L
+.01727 .45521 L
+.01621 .44611 L
+.01536 .437 L
+.01472 .4279 L
+.01428 .41879 L
+.01405 .40969 L
+.01403 .40058 L
+.01422 .39148 L
+.01463 .38238 L
+.01525 .37327 L
+.01608 .36417 L
+.01713 .35506 L
+.01841 .34596 L
+.01991 .33686 L
+.0202 .33521 L
+.02164 .32775 L
+.0236 .31865 L
+.0258 .30954 L
+.02824 .30044 L
+.0303 .2934 L
+.03094 .29133 L
+.03388 .28223 L
+.03709 .27313 L
+.0404 .26444 L
+.04057 .26402 L
+.04433 .25492 L
+.04837 .24581 L
+.05051 .24125 L
+.05271 .23671 L
+.05736 .2276 L
+.06061 .22159 L
+.06233 .2185 L
+.06764 .2094 L
+.07071 .20439 L
+.0733 .20029 L
+.07934 .19119 L
+.08081 .18905 L
+.08576 .18208 L
+.09091 .17518 L
+.0926 .17298 L
+.09988 .16388 L
+.10101 .16251 L
+.10763 .15477 L
+.11111 .15087 L
+.11589 .14567 L
+.12121 .1401 L
+.12471 .13656 L
+.13131 .13011 L
+.13412 .12746 L
+Mistroke
+.14141 .1208 L
+.14419 .11835 L
+.15152 .11211 L
+.15499 .10925 L
+.16162 .10398 L
+.16661 .10015 L
+.17172 .09636 L
+.17917 .09104 L
+.18182 .08921 L
+.19192 .0825 L
+.1928 .08194 L
+.20202 .07621 L
+.2077 .07283 L
+.21212 .07029 L
+.22222 .06474 L
+.22413 .06373 L
+.23232 .05953 L
+.24242 .05464 L
+.24246 .05463 L
+.25253 .05007 L
+.26263 .04579 L
+.26329 .04552 L
+.27273 .0418 L
+.28283 .03808 L
+.28761 .03642 L
+.29293 .03463 L
+.30303 .03143 L
+.31313 .02848 L
+.31738 .02731 L
+.32323 .02577 L
+.33333 .0233 L
+.34343 .02105 L
+.35354 .01903 L
+.35796 .01821 L
+.36364 .01722 L
+Mfstroke
+.36364 .04498 m
+.37374 .04321 L
+.38384 .04167 L
+.39394 .04035 L
+.40404 .03924 L
+.41414 .03836 L
+.42424 .03768 L
+.43434 .03722 L
+.44444 .03696 L
+.45455 .03691 L
+.46465 .03707 L
+.47475 .03743 L
+.48485 .03799 L
+.49495 .03875 L
+.50505 .03971 L
+.51515 .04088 L
+.52525 .04224 L
+.53535 .04381 L
+.54511 .04552 L
+.54545 .04559 L
+.55556 .04756 L
+.56566 .04975 L
+.57576 .05214 L
+.58544 .05463 L
+.58586 .05474 L
+.59596 .05755 L
+.60606 .06058 L
+.61586 .06373 L
+.61616 .06383 L
+.62626 .0673 L
+.63636 .071 L
+.64116 .07283 L
+.64646 .07493 L
+.65657 .0791 L
+.66314 .08194 L
+.66667 .08351 L
+.67677 .08817 L
+.68274 .09104 L
+.68687 .09308 L
+.69697 .09827 L
+.70051 .10015 L
+.70707 .10372 L
+.71681 .10925 L
+.71717 .10946 L
+.72727 .1155 L
+.73188 .11835 L
+.73737 .12185 L
+.7459 .12746 L
+.74747 .12852 L
+.75758 .13553 L
+Mistroke
+.75903 .13656 L
+.76768 .1429 L
+.77135 .14567 L
+.77778 .15064 L
+.78296 .15477 L
+.78788 .15879 L
+.79392 .16388 L
+.79798 .16738 L
+.8043 .17298 L
+.80808 .17642 L
+.81414 .18208 L
+.81818 .18597 L
+.82348 .19119 L
+.82828 .19606 L
+.83235 .20029 L
+.83838 .20676 L
+.84078 .2094 L
+.84848 .21812 L
+.84881 .2185 L
+.85645 .2276 L
+.85859 .23024 L
+.86372 .23671 L
+.86869 .2432 L
+.87064 .24581 L
+.87722 .25492 L
+.87879 .25715 L
+.88348 .26402 L
+.88889 .27227 L
+.88944 .27313 L
+.89509 .28223 L
+.89899 .28879 L
+.90046 .29133 L
+.90555 .30044 L
+.90909 .30709 L
+.91036 .30954 L
+.91491 .31865 L
+.91919 .32773 L
+.9192 .32775 L
+.92324 .33686 L
+.92703 .34596 L
+.92929 .35168 L
+.93058 .35506 L
+.93389 .36417 L
+.93697 .37327 L
+.93939 .38098 L
+.93981 .38238 L
+.94243 .39148 L
+.94482 .40058 L
+.94698 .40969 L
+.94892 .41879 L
+Mistroke
+.94949 .42171 L
+.95064 .4279 L
+.95213 .437 L
+.95341 .44611 L
+.95447 .45521 L
+.95531 .46431 L
+.95592 .47342 L
+.95632 .48252 L
+.95649 .49163 L
+.95645 .50073 L
+.95617 .50984 L
+.95567 .51894 L
+.95494 .52804 L
+.95398 .53715 L
+.95279 .54625 L
+.95135 .55536 L
+.94967 .56446 L
+.94949 .56536 L
+.94775 .57356 L
+.94557 .58267 L
+.94314 .59177 L
+.94043 .60088 L
+.93939 .60416 L
+.93746 .60998 L
+.93421 .61909 L
+.93067 .62819 L
+.92929 .63154 L
+.92683 .63729 L
+.92268 .6464 L
+.91919 .65357 L
+.91821 .6555 L
+.91341 .66461 L
+.90909 .67227 L
+.90825 .67371 L
+.90273 .68281 L
+.89899 .68865 L
+.89682 .69192 L
+.8905 .70102 L
+.88889 .70324 L
+.88374 .71013 L
+.87879 .71643 L
+.87652 .71923 L
+.86879 .72834 L
+.86869 .72846 L
+.86053 .73744 L
+.85859 .73949 L
+.85168 .74654 L
+.84848 .74968 L
+.84218 .75565 L
+.83838 .75912 L
+Mistroke
+.83198 .76475 L
+.82828 .76789 L
+.82097 .77386 L
+.81818 .77605 L
+.80905 .78296 L
+.80808 .78367 L
+.79798 .79079 L
+.7961 .79207 L
+.78788 .79745 L
+.78192 .80117 L
+.77778 .80367 L
+.76768 .80949 L
+.76626 .81027 L
+.75758 .81493 L
+.74878 .81938 L
+.74747 .82001 L
+.73737 .82476 L
+.72891 .82848 L
+.72727 .82918 L
+.71717 .83329 L
+.70707 .8371 L
+.70573 .83759 L
+.69697 .84063 L
+.68687 .84389 L
+.67742 .84669 L
+.67677 .84688 L
+.66667 .84961 L
+.65657 .85209 L
+.64646 .85433 L
+.63921 .85579 L
+.63636 .85633 L
+.62626 .8581 L
+.61616 .85965 L
+.60606 .86097 L
+.59596 .86207 L
+.58586 .86296 L
+.57576 .86363 L
+.56566 .8641 L
+.55556 .86435 L
+.54545 .8644 L
+.53535 .86425 L
+.52525 .86389 L
+.51515 .86333 L
+.50505 .86257 L
+.49495 .8616 L
+.48485 .86044 L
+.47475 .85907 L
+.46465 .8575 L
+.45489 .85579 L
+.45455 .85573 L
+Mistroke
+.44444 .85375 L
+.43434 .85157 L
+.42424 .84918 L
+.41456 .84669 L
+.41414 .84658 L
+.40404 .84376 L
+.39394 .84073 L
+.38414 .83759 L
+.38384 .83749 L
+.37374 .83402 L
+.36364 .83032 L
+.35884 .82848 L
+.35354 .82639 L
+.34343 .82222 L
+.33686 .81938 L
+.33333 .81781 L
+.32323 .81315 L
+.31726 .81027 L
+.31313 .80823 L
+.30303 .80305 L
+.29949 .80117 L
+.29293 .79759 L
+.28319 .79207 L
+.28283 .79185 L
+.27273 .78581 L
+.26812 .78296 L
+.26263 .77947 L
+.2541 .77386 L
+.25253 .7728 L
+.24242 .76579 L
+.24097 .76475 L
+.23232 .75842 L
+.22865 .75565 L
+.22222 .75067 L
+.21704 .74654 L
+.21212 .74252 L
+.20608 .73744 L
+.20202 .73394 L
+.1957 .72834 L
+.19192 .72489 L
+.18586 .71923 L
+.18182 .71535 L
+.17652 .71013 L
+.17172 .70525 L
+.16765 .70102 L
+.16162 .69456 L
+.15922 .69192 L
+.15152 .68319 L
+.15119 .68281 L
+.14355 .67371 L
+Mistroke
+.14141 .67108 L
+.13628 .66461 L
+.13131 .65812 L
+.12936 .6555 L
+.12278 .6464 L
+.12121 .64416 L
+.11652 .63729 L
+.11111 .62905 L
+.11056 .62819 L
+.10491 .61909 L
+.10101 .61252 L
+.09954 .60998 L
+.09445 .60088 L
+.09091 .59422 L
+.08964 .59177 L
+.08509 .58267 L
+.08081 .57359 L
+.0808 .57356 L
+.07676 .56446 L
+.07297 .55536 L
+.07071 .54964 L
+.06942 .54625 L
+.06611 .53715 L
+.06303 .52804 L
+.06061 .52033 L
+.06019 .51894 L
+.05757 .50984 L
+.05518 .50073 L
+.05302 .49163 L
+.05108 .48252 L
+.05051 .4796 L
+.04936 .47342 L
+.04787 .46431 L
+.04659 .45521 L
+.04553 .44611 L
+.04469 .437 L
+.04408 .4279 L
+.04368 .41879 L
+.04351 .40969 L
+.04355 .40058 L
+.04383 .39148 L
+.04433 .38238 L
+.04506 .37327 L
+.04602 .36417 L
+.04721 .35506 L
+.04865 .34596 L
+.05033 .33686 L
+.05051 .33596 L
+.05225 .32775 L
+.05443 .31865 L
+Mistroke
+.05686 .30954 L
+.05957 .30044 L
+.06061 .29715 L
+.06254 .29133 L
+.06579 .28223 L
+.06933 .27313 L
+.07071 .26978 L
+.07317 .26402 L
+.07732 .25492 L
+.08081 .24775 L
+.08179 .24581 L
+.08659 .23671 L
+.09091 .22904 L
+.09175 .2276 L
+.09727 .2185 L
+.10101 .21267 L
+.10318 .2094 L
+.1095 .20029 L
+.11111 .19807 L
+.11626 .19119 L
+.12121 .18488 L
+.12348 .18208 L
+.13121 .17298 L
+.13131 .17286 L
+.13947 .16388 L
+.14141 .16182 L
+.14832 .15477 L
+.15152 .15164 L
+.15782 .14567 L
+.16162 .1422 L
+.16802 .13656 L
+.17172 .13343 L
+.17903 .12746 L
+.18182 .12526 L
+.19095 .11835 L
+.19192 .11764 L
+.20202 .11052 L
+.2039 .10925 L
+.21212 .10387 L
+.21808 .10015 L
+.22222 .09765 L
+.23232 .09183 L
+.23374 .09104 L
+.24242 .08639 L
+.25122 .08194 L
+.25253 .0813 L
+.26263 .07656 L
+.27109 .07283 L
+.27273 .07214 L
+.28283 .06803 L
+Mistroke
+.29293 .06422 L
+.29427 .06373 L
+.30303 .06069 L
+.31313 .05743 L
+.32258 .05463 L
+.32323 .05444 L
+.33333 .05171 L
+.34343 .04922 L
+.35354 .04698 L
+.36079 .04552 L
+.36364 .04498 L
+Mfstroke
+.38384 .07112 m
+.39394 .06962 L
+.40404 .06835 L
+.41414 .06732 L
+.42424 .06652 L
+.43434 .06595 L
+.44444 .0656 L
+.45455 .06548 L
+.46465 .06557 L
+.47475 .06588 L
+.48485 .06641 L
+.49495 .06716 L
+.50505 .06812 L
+.51515 .0693 L
+.52525 .0707 L
+.53535 .07232 L
+.53834 .07283 L
+.54545 .07415 L
+.55556 .0762 L
+.56566 .07848 L
+.57576 .08098 L
+.57941 .08194 L
+.58586 .0837 L
+.59596 .08666 L
+.60606 .08985 L
+.60964 .09104 L
+.61616 .09328 L
+.62626 .09696 L
+.63453 .10015 L
+.63636 .10088 L
+.64646 .10505 L
+.65603 .10925 L
+.65657 .10949 L
+.66667 .1142 L
+.67512 .11835 L
+.67677 .11919 L
+.68687 .12446 L
+.69238 .12746 L
+.69697 .13003 L
+.70707 .13591 L
+.70815 .13656 L
+.71717 .14212 L
+.72271 .14567 L
+.72727 .14867 L
+.73622 .15477 L
+.73737 .15558 L
+.74747 .16287 L
+.74883 .16388 L
+.75758 .17056 L
+.76065 .17298 L
+Mistroke
+.76768 .17868 L
+.77175 .18208 L
+.77778 .18726 L
+.78221 .19119 L
+.78788 .19635 L
+.79209 .20029 L
+.79798 .20597 L
+.80143 .2094 L
+.80808 .2162 L
+.81027 .2185 L
+.81818 .22709 L
+.81865 .2276 L
+.82659 .23671 L
+.82828 .23872 L
+.83411 .24581 L
+.83838 .2512 L
+.84125 .25492 L
+.84802 .26402 L
+.84848 .26466 L
+.85444 .27313 L
+.85859 .27928 L
+.86052 .28223 L
+.86627 .29133 L
+.86869 .29531 L
+.87171 .30044 L
+.87685 .30954 L
+.87879 .31312 L
+.8817 .31865 L
+.88626 .32775 L
+.88889 .33328 L
+.89054 .33686 L
+.89455 .34596 L
+.8983 .35506 L
+.89899 .35682 L
+.90179 .36417 L
+.90502 .37327 L
+.908 .38238 L
+.90909 .38592 L
+.91073 .39148 L
+.91322 .40058 L
+.91547 .40969 L
+.91747 .41879 L
+.91919 .42764 L
+.91924 .4279 L
+.92077 .437 L
+.92206 .44611 L
+.92312 .45521 L
+.92394 .46431 L
+.92453 .47342 L
+.92487 .48252 L
+Mistroke
+.92498 .49163 L
+.92485 .50073 L
+.92448 .50984 L
+.92386 .51894 L
+.92299 .52804 L
+.92187 .53715 L
+.9205 .54625 L
+.91919 .55366 L
+.91887 .55536 L
+.91697 .56446 L
+.9148 .57356 L
+.91236 .58267 L
+.90962 .59177 L
+.90909 .59345 L
+.9066 .60088 L
+.90327 .60998 L
+.89964 .61909 L
+.89899 .62062 L
+.89567 .62819 L
+.89137 .63729 L
+.88889 .64223 L
+.88671 .6464 L
+.88169 .6555 L
+.87879 .66047 L
+.87628 .66461 L
+.87045 .67371 L
+.86869 .67634 L
+.86419 .68281 L
+.85859 .69045 L
+.85747 .69192 L
+.85024 .70102 L
+.84848 .70314 L
+.84248 .71013 L
+.83838 .71468 L
+.83413 .71923 L
+.82828 .72523 L
+.82514 .72834 L
+.81818 .73493 L
+.81544 .73744 L
+.80808 .7439 L
+.80494 .74654 L
+.79798 .75219 L
+.79354 .75565 L
+.78788 .75989 L
+.7811 .76475 L
+.77778 .76705 L
+.76768 .77371 L
+.76744 .77386 L
+.75758 .7799 L
+.7523 .78296 L
+Mistroke
+.74747 .78566 L
+.73737 .79102 L
+.73532 .79207 L
+.72727 .79601 L
+.71717 .80063 L
+.71594 .80117 L
+.70707 .80491 L
+.69697 .80886 L
+.69317 .81027 L
+.68687 .81251 L
+.67677 .81586 L
+.66667 .81891 L
+.66505 .81938 L
+.65657 .82169 L
+.64646 .82421 L
+.63636 .82645 L
+.62626 .82845 L
+.62608 .82848 L
+.61616 .83019 L
+.60606 .8317 L
+.59596 .83296 L
+.58586 .83399 L
+.57576 .83479 L
+.56566 .83536 L
+.55556 .83571 L
+.54545 .83584 L
+.53535 .83575 L
+.52525 .83543 L
+.51515 .8349 L
+.50505 .83415 L
+.49495 .83319 L
+.48485 .83201 L
+.47475 .83061 L
+.46465 .829 L
+.46166 .82848 L
+.45455 .82717 L
+.44444 .82511 L
+.43434 .82284 L
+.42424 .82034 L
+.42059 .81938 L
+.41414 .81761 L
+.40404 .81465 L
+.39394 .81146 L
+.39036 .81027 L
+.38384 .80803 L
+.37374 .80436 L
+.36547 .80117 L
+.36364 .80044 L
+.35354 .79626 L
+.34397 .79207 L
+Mistroke
+.34343 .79182 L
+.33333 .78712 L
+.32488 .78296 L
+.32323 .78213 L
+.31313 .77686 L
+.30762 .77386 L
+.30303 .77128 L
+.29293 .7654 L
+.29185 .76475 L
+.28283 .75919 L
+.27729 .75565 L
+.27273 .75264 L
+.26378 .74654 L
+.26263 .74574 L
+.25253 .73845 L
+.25117 .73744 L
+.24242 .73076 L
+.23935 .72834 L
+.23232 .72264 L
+.22825 .71923 L
+.22222 .71405 L
+.21779 .71013 L
+.21212 .70497 L
+.20791 .70102 L
+.20202 .69534 L
+.19857 .69192 L
+.19192 .68512 L
+.18973 .68281 L
+.18182 .67423 L
+.18135 .67371 L
+.17341 .66461 L
+.17172 .6626 L
+.16589 .6555 L
+.16162 .65012 L
+.15875 .6464 L
+.15198 .63729 L
+.15152 .63665 L
+.14556 .62819 L
+.14141 .62203 L
+.13948 .61909 L
+.13373 .60998 L
+.13131 .606 L
+.12829 .60088 L
+.12315 .59177 L
+.12121 .5882 L
+.1183 .58267 L
+.11374 .57356 L
+.11111 .56804 L
+.10946 .56446 L
+.10545 .55536 L
+Mistroke
+.1017 .54625 L
+.10101 .5445 L
+.09821 .53715 L
+.09498 .52804 L
+.092 .51894 L
+.09091 .5154 L
+.08927 .50984 L
+.08678 .50073 L
+.08453 .49163 L
+.08253 .48252 L
+.08081 .47368 L
+.08076 .47342 L
+.07923 .46431 L
+.07794 .45521 L
+.07688 .44611 L
+.07606 .437 L
+.07547 .4279 L
+.07513 .41879 L
+.07502 .40969 L
+.07515 .40058 L
+.07552 .39148 L
+.07614 .38238 L
+.07701 .37327 L
+.07813 .36417 L
+.0795 .35506 L
+.08081 .34765 L
+.08113 .34596 L
+.08303 .33686 L
+.0852 .32775 L
+.08764 .31865 L
+.09038 .30954 L
+.09091 .30787 L
+.0934 .30044 L
+.09673 .29133 L
+.10036 .28223 L
+.10101 .2807 L
+.10433 .27313 L
+.10863 .26402 L
+.11111 .25908 L
+.11329 .25492 L
+.11831 .24581 L
+.12121 .24085 L
+.12372 .23671 L
+.12955 .2276 L
+.13131 .22497 L
+.13581 .2185 L
+.14141 .21087 L
+.14253 .2094 L
+.14976 .20029 L
+.15152 .19817 L
+Mistroke
+.15752 .19119 L
+.16162 .18664 L
+.16587 .18208 L
+.17172 .17609 L
+.17486 .17298 L
+.18182 .16638 L
+.18456 .16388 L
+.19192 .15742 L
+.19506 .15477 L
+.20202 .14912 L
+.20646 .14567 L
+.21212 .14142 L
+.2189 .13656 L
+.22222 .13427 L
+.23232 .12761 L
+.23256 .12746 L
+.24242 .12142 L
+.2477 .11835 L
+.25253 .11565 L
+.26263 .11029 L
+.26468 .10925 L
+.27273 .10531 L
+.28283 .10069 L
+.28406 .10015 L
+.29293 .09641 L
+.30303 .09245 L
+.30683 .09104 L
+.31313 .08881 L
+.32323 .08546 L
+.33333 .0824 L
+.33495 .08194 L
+.34343 .07962 L
+.35354 .07711 L
+.36364 .07486 L
+.37374 .07287 L
+.37392 .07283 L
+.38384 .07112 L
+Mfstroke
+.40404 .09994 m
+.41414 .09872 L
+.42424 .09776 L
+.43434 .09705 L
+.44444 .09659 L
+.45455 .09636 L
+.46465 .09638 L
+.47475 .09664 L
+.48485 .09713 L
+.49495 .09786 L
+.50505 .09882 L
+.51515 .10002 L
+.51611 .10015 L
+.52525 .10146 L
+.53535 .10313 L
+.54545 .10504 L
+.55556 .10719 L
+.56433 .10925 L
+.56566 .10958 L
+.57576 .11222 L
+.58586 .1151 L
+.59596 .11824 L
+.5963 .11835 L
+.60606 .12164 L
+.61616 .12531 L
+.62178 .12746 L
+.62626 .12924 L
+.63636 .13345 L
+.64343 .13656 L
+.64646 .13795 L
+.65657 .14274 L
+.66244 .14567 L
+.66667 .14784 L
+.67677 .15325 L
+.6795 .15477 L
+.68687 .159 L
+.695 .16388 L
+.69697 .16509 L
+.70707 .17155 L
+.70922 .17298 L
+.71717 .1784 L
+.72238 .18208 L
+.72727 .18565 L
+.7346 .19119 L
+.73737 .19335 L
+.74601 .20029 L
+.74747 .20151 L
+.75669 .2094 L
+.75758 .21018 L
+.76672 .2185 L
+Mistroke
+.76768 .2194 L
+.77615 .2276 L
+.77778 .22923 L
+.78503 .23671 L
+.78788 .23974 L
+.79341 .24581 L
+.79798 .25101 L
+.80132 .25492 L
+.80808 .26315 L
+.80878 .26402 L
+.81582 .27313 L
+.81818 .2763 L
+.82246 .28223 L
+.82828 .29066 L
+.82873 .29133 L
+.83464 .30044 L
+.83838 .3065 L
+.8402 .30954 L
+.84543 .31865 L
+.84848 .32423 L
+.85034 .32775 L
+.85494 .33686 L
+.85859 .34454 L
+.85924 .34596 L
+.86324 .35506 L
+.86695 .36417 L
+.86869 .36868 L
+.87038 .37327 L
+.87354 .38238 L
+.87642 .39148 L
+.87879 .39967 L
+.87904 .40058 L
+.88139 .40969 L
+.88348 .41879 L
+.88531 .4279 L
+.88688 .437 L
+.88819 .44611 L
+.88889 .45179 L
+.88925 .45521 L
+.89005 .46431 L
+.89059 .47342 L
+.89088 .48252 L
+.8909 .49163 L
+.89067 .50073 L
+.89017 .50984 L
+.8894 .51894 L
+.88889 .52374 L
+.88836 .52804 L
+.88704 .53715 L
+.88544 .54625 L
+Mistroke
+.88355 .55536 L
+.88137 .56446 L
+.87889 .57356 L
+.87879 .57391 L
+.87609 .58267 L
+.87298 .59177 L
+.86953 .60088 L
+.86869 .60298 L
+.86574 .60998 L
+.86158 .61909 L
+.85859 .62519 L
+.85705 .62819 L
+.85212 .63729 L
+.84848 .64357 L
+.84678 .6464 L
+.84099 .6555 L
+.83838 .65937 L
+.83472 .66461 L
+.82828 .67329 L
+.82795 .67371 L
+.82064 .68281 L
+.81818 .68572 L
+.81272 .69192 L
+.80808 .69694 L
+.80416 .70102 L
+.79798 .70716 L
+.79486 .71013 L
+.78788 .7165 L
+.78475 .71923 L
+.77778 .72508 L
+.77372 .72834 L
+.76768 .73298 L
+.7616 .73744 L
+.75758 .74028 L
+.74822 .74654 L
+.74747 .74702 L
+.73737 .75326 L
+.73328 .75565 L
+.72727 .75902 L
+.71717 .76435 L
+.71638 .76475 L
+.70707 .76927 L
+.69697 .7738 L
+.69684 .77386 L
+.68687 .77797 L
+.67677 .78179 L
+.67348 .78296 L
+.66667 .78528 L
+.65657 .78845 L
+.64646 .79131 L
+Mistroke
+.64363 .79207 L
+.63636 .79388 L
+.62626 .79617 L
+.61616 .79817 L
+.60606 .79991 L
+.59752 .80117 L
+.59596 .80138 L
+.58586 .80259 L
+.57576 .80355 L
+.56566 .80426 L
+.55556 .80473 L
+.54545 .80495 L
+.53535 .80493 L
+.52525 .80468 L
+.51515 .80419 L
+.50505 .80346 L
+.49495 .80249 L
+.48485 .8013 L
+.48389 .80117 L
+.47475 .79986 L
+.46465 .79819 L
+.45455 .79628 L
+.44444 .79413 L
+.43567 .79207 L
+.43434 .79174 L
+.42424 .7891 L
+.41414 .78621 L
+.40404 .78307 L
+.4037 .78296 L
+.39394 .77967 L
+.38384 .77601 L
+.37822 .77386 L
+.37374 .77208 L
+.36364 .76787 L
+.35657 .76475 L
+.35354 .76337 L
+.34343 .75858 L
+.33756 .75565 L
+.33333 .75348 L
+.32323 .74806 L
+.3205 .74654 L
+.31313 .74232 L
+.305 .73744 L
+.30303 .73622 L
+.29293 .72976 L
+.29078 .72834 L
+.28283 .72292 L
+.27762 .71923 L
+.27273 .71566 L
+.2654 .71013 L
+Mistroke
+.26263 .70797 L
+.25399 .70102 L
+.25253 .69981 L
+.24331 .69192 L
+.24242 .69114 L
+.23328 .68281 L
+.23232 .68191 L
+.22385 .67371 L
+.22222 .67208 L
+.21497 .66461 L
+.21212 .66157 L
+.20659 .6555 L
+.20202 .6503 L
+.19868 .6464 L
+.19192 .63816 L
+.19122 .63729 L
+.18418 .62819 L
+.18182 .62501 L
+.17754 .61909 L
+.17172 .61065 L
+.17127 .60998 L
+.16536 .60088 L
+.16162 .59481 L
+.1598 .59177 L
+.15457 .58267 L
+.15152 .57708 L
+.14966 .57356 L
+.14506 .56446 L
+.14141 .55678 L
+.14076 .55536 L
+.13676 .54625 L
+.13305 .53715 L
+.13131 .53264 L
+.12962 .52804 L
+.12646 .51894 L
+.12358 .50984 L
+.12121 .50164 L
+.12096 .50073 L
+.11861 .49163 L
+.11652 .48252 L
+.11469 .47342 L
+.11312 .46431 L
+.11181 .45521 L
+.11111 .44953 L
+.11075 .44611 L
+.10995 .437 L
+.10941 .4279 L
+.10912 .41879 L
+.1091 .40969 L
+.10933 .40058 L
+Mistroke
+.10983 .39148 L
+.1106 .38238 L
+.11111 .37758 L
+.11164 .37327 L
+.11296 .36417 L
+.11456 .35506 L
+.11645 .34596 L
+.11863 .33686 L
+.12111 .32775 L
+.12121 .3274 L
+.12391 .31865 L
+.12702 .30954 L
+.13047 .30044 L
+.13131 .29834 L
+.13426 .29133 L
+.13842 .28223 L
+.14141 .27612 L
+.14295 .27313 L
+.14788 .26402 L
+.15152 .25775 L
+.15322 .25492 L
+.15901 .24581 L
+.16162 .24194 L
+.16528 .23671 L
+.17172 .22803 L
+.17205 .2276 L
+.17936 .2185 L
+.18182 .2156 L
+.18728 .2094 L
+.19192 .20437 L
+.19584 .20029 L
+.20202 .19416 L
+.20514 .19119 L
+.21212 .18482 L
+.21525 .18208 L
+.22222 .17624 L
+.22628 .17298 L
+.23232 .16833 L
+.2384 .16388 L
+.24242 .16104 L
+.25178 .15477 L
+.25253 .15429 L
+.26263 .14806 L
+.26672 .14567 L
+.27273 .14229 L
+.28283 .13697 L
+.28362 .13656 L
+.29293 .13205 L
+.30303 .12751 L
+.30316 .12746 L
+Mistroke
+.31313 .12335 L
+.32323 .11953 L
+.32652 .11835 L
+.33333 .11604 L
+.34343 .11287 L
+.35354 .11 L
+.35637 .10925 L
+.36364 .10743 L
+.37374 .10515 L
+.38384 .10314 L
+.39394 .10141 L
+.40248 .10015 L
+.40404 .09994 L
+Mfstroke
+.39394 .1365 m
+.40404 .13475 L
+.41414 .13329 L
+.42424 .13212 L
+.43434 .13123 L
+.44444 .13061 L
+.45455 .13026 L
+.46465 .13017 L
+.47475 .13035 L
+.48485 .13079 L
+.49495 .1315 L
+.50505 .13246 L
+.51515 .13369 L
+.52525 .13517 L
+.53343 .13656 L
+.53535 .13692 L
+.54545 .13893 L
+.55556 .14121 L
+.56566 .14375 L
+.57262 .14567 L
+.57576 .14657 L
+.58586 .14968 L
+.59596 .15306 L
+.60076 .15477 L
+.60606 .15674 L
+.61616 .16072 L
+.62368 .16388 L
+.62626 .165 L
+.63636 .16961 L
+.64334 .17298 L
+.64646 .17454 L
+.65657 .17983 L
+.66069 .18208 L
+.66667 .18547 L
+.67628 .19119 L
+.67677 .19149 L
+.68687 .19791 L
+.69045 .20029 L
+.69697 .20476 L
+.70346 .2094 L
+.70707 .21206 L
+.71546 .2185 L
+.71717 .21986 L
+.7266 .2276 L
+.72727 .22818 L
+.73697 .23671 L
+.73737 .23708 L
+.74665 .24581 L
+.74747 .24662 L
+.75571 .25492 L
+Mistroke
+.75758 .25687 L
+.76419 .26402 L
+.76768 .26794 L
+.77215 .27313 L
+.77778 .27994 L
+.77961 .28223 L
+.78661 .29133 L
+.78788 .29305 L
+.79318 .30044 L
+.79798 .30749 L
+.79933 .30954 L
+.8051 .31865 L
+.80808 .32361 L
+.81048 .32775 L
+.81551 .33686 L
+.81818 .34197 L
+.82019 .34596 L
+.82453 .35506 L
+.82828 .36354 L
+.82855 .36417 L
+.83225 .37327 L
+.83564 .38238 L
+.83838 .39043 L
+.83872 .39148 L
+.84151 .40058 L
+.844 .40969 L
+.8462 .41879 L
+.84811 .4279 L
+.84848 .42985 L
+.84974 .437 L
+.85108 .44611 L
+.85213 .45521 L
+.85291 .46431 L
+.8534 .47342 L
+.8536 .48252 L
+.85351 .49163 L
+.85314 .50073 L
+.85247 .50984 L
+.8515 .51894 L
+.85022 .52804 L
+.84864 .53715 L
+.84848 .53795 L
+.84674 .54625 L
+.84451 .55536 L
+.84194 .56446 L
+.83903 .57356 L
+.83838 .57544 L
+.83576 .58267 L
+.83211 .59177 L
+.82828 .60041 L
+Mistroke
+.82807 .60088 L
+.82361 .60998 L
+.81873 .61909 L
+.81818 .62005 L
+.81338 .62819 L
+.80808 .63648 L
+.80754 .63729 L
+.80117 .6464 L
+.79798 .65068 L
+.79423 .6555 L
+.78788 .66319 L
+.78666 .66461 L
+.77841 .67371 L
+.77778 .67437 L
+.76938 .68281 L
+.76768 .68445 L
+.75949 .69192 L
+.75758 .69359 L
+.7486 .70102 L
+.74747 .70191 L
+.73737 .70953 L
+.73654 .71013 L
+.72727 .7165 L
+.72306 .71923 L
+.71717 .72289 L
+.70783 .72834 L
+.70707 .72876 L
+.69697 .73413 L
+.69028 .73744 L
+.68687 .73905 L
+.67677 .74355 L
+.66948 .74654 L
+.66667 .74765 L
+.65657 .75136 L
+.64646 .75472 L
+.64345 .75565 L
+.63636 .75772 L
+.62626 .7604 L
+.61616 .76276 L
+.60638 .76475 L
+.60606 .76481 L
+.59596 .76656 L
+.58586 .76802 L
+.57576 .76919 L
+.56566 .77009 L
+.55556 .77071 L
+.54545 .77106 L
+.53535 .77114 L
+.52525 .77096 L
+.51515 .77052 L
+Mistroke
+.50505 .76982 L
+.49495 .76885 L
+.48485 .76763 L
+.47475 .76615 L
+.46657 .76475 L
+.46465 .7644 L
+.45455 .76239 L
+.44444 .76011 L
+.43434 .75756 L
+.42738 .75565 L
+.42424 .75474 L
+.41414 .75164 L
+.40404 .74825 L
+.39924 .74654 L
+.39394 .74458 L
+.38384 .7406 L
+.37632 .73744 L
+.37374 .73631 L
+.36364 .73171 L
+.35666 .72834 L
+.35354 .72677 L
+.34343 .72149 L
+.33931 .71923 L
+.33333 .71585 L
+.32372 .71013 L
+.32323 .70982 L
+.31313 .7034 L
+.30955 .70102 L
+.30303 .69655 L
+.29654 .69192 L
+.29293 .68925 L
+.28454 .68281 L
+.28283 .68146 L
+.2734 .67371 L
+.27273 .67314 L
+.26303 .66461 L
+.26263 .66424 L
+.25335 .6555 L
+.25253 .6547 L
+.24429 .6464 L
+.24242 .64444 L
+.23581 .63729 L
+.23232 .63338 L
+.22785 .62819 L
+.22222 .62137 L
+.22039 .61909 L
+.21339 .60998 L
+.21212 .60827 L
+.20682 .60088 L
+.20202 .59383 L
+Mistroke
+.20067 .59177 L
+.1949 .58267 L
+.19192 .5777 L
+.18952 .57356 L
+.18449 .56446 L
+.18182 .55935 L
+.17981 .55536 L
+.17547 .54625 L
+.17172 .53778 L
+.17145 .53715 L
+.16775 .52804 L
+.16436 .51894 L
+.16162 .51088 L
+.16128 .50984 L
+.15849 .50073 L
+.156 .49163 L
+.1538 .48252 L
+.15189 .47342 L
+.15152 .47147 L
+.15026 .46431 L
+.14892 .45521 L
+.14787 .44611 L
+.14709 .437 L
+.1466 .4279 L
+.1464 .41879 L
+.14649 .40969 L
+.14686 .40058 L
+.14753 .39148 L
+.1485 .38238 L
+.14978 .37327 L
+.15136 .36417 L
+.15152 .36337 L
+.15326 .35506 L
+.15549 .34596 L
+.15806 .33686 L
+.16097 .32775 L
+.16162 .32587 L
+.16424 .31865 L
+.16789 .30954 L
+.17172 .3009 L
+.17193 .30044 L
+.17639 .29133 L
+.18127 .28223 L
+.18182 .28126 L
+.18662 .27313 L
+.19192 .26484 L
+.19246 .26402 L
+.19883 .25492 L
+.20202 .25064 L
+.20577 .24581 L
+Mistroke
+.21212 .23812 L
+.21334 .23671 L
+.22159 .2276 L
+.22222 .22694 L
+.23062 .2185 L
+.23232 .21687 L
+.24051 .2094 L
+.24242 .20773 L
+.2514 .20029 L
+.25253 .1994 L
+.26263 .19179 L
+.26346 .19119 L
+.27273 .18482 L
+.27694 .18208 L
+.28283 .17842 L
+.29217 .17298 L
+.29293 .17256 L
+.30303 .16718 L
+.30972 .16388 L
+.31313 .16226 L
+.32323 .15777 L
+.33052 .15477 L
+.33333 .15367 L
+.34343 .14996 L
+.35354 .1466 L
+.35655 .14567 L
+.36364 .14359 L
+.37374 .14091 L
+.38384 .13855 L
+.39362 .13656 L
+.39394 .1365 L
+Mfstroke
+.41414 .17225 m
+.42424 .17077 L
+.43434 .16962 L
+.44444 .16878 L
+.45455 .16825 L
+.46465 .16802 L
+.47475 .1681 L
+.48485 .16847 L
+.49495 .16914 L
+.50505 .1701 L
+.51515 .17136 L
+.52525 .17291 L
+.52565 .17298 L
+.53535 .17477 L
+.54545 .17692 L
+.55556 .17938 L
+.56545 .18208 L
+.56566 .18215 L
+.57576 .18523 L
+.58586 .18863 L
+.59286 .19119 L
+.59596 .19237 L
+.60606 .19645 L
+.61485 .20029 L
+.61616 .20089 L
+.62626 .2057 L
+.63354 .2094 L
+.63636 .21089 L
+.64646 .21648 L
+.64993 .2185 L
+.65657 .22251 L
+.66457 .2276 L
+.66667 .22899 L
+.67677 .23596 L
+.67781 .23671 L
+.68687 .24346 L
+.68989 .24581 L
+.69697 .25153 L
+.70099 .25492 L
+.70707 .26024 L
+.71122 .26402 L
+.71717 .26966 L
+.7207 .27313 L
+.72727 .27987 L
+.72949 .28223 L
+.73737 .29101 L
+.73765 .29133 L
+.74525 .30044 L
+.74747 .30324 L
+.75232 .30954 L
+Mistroke
+.75758 .31678 L
+.75889 .31865 L
+.76499 .32775 L
+.76768 .33198 L
+.77066 .33686 L
+.7759 .34596 L
+.77778 .3494 L
+.78074 .35506 L
+.7852 .36417 L
+.78788 .37005 L
+.78928 .37327 L
+.793 .38238 L
+.79637 .39148 L
+.79798 .39618 L
+.7994 .40058 L
+.80209 .40969 L
+.80444 .41879 L
+.80647 .4279 L
+.80808 .43647 L
+.80817 .437 L
+.80955 .44611 L
+.81061 .45521 L
+.81134 .46431 L
+.81175 .47342 L
+.81184 .48252 L
+.8116 .49163 L
+.81103 .50073 L
+.81012 .50984 L
+.80886 .51894 L
+.80808 .52365 L
+.80726 .52804 L
+.80529 .53715 L
+.80294 .54625 L
+.80022 .55536 L
+.79798 .56198 L
+.79709 .56446 L
+.79354 .57356 L
+.78955 .58267 L
+.78788 .58619 L
+.78509 .59177 L
+.78014 .60088 L
+.77778 .60491 L
+.77466 .60998 L
+.7686 .61909 L
+.76768 .6204 L
+.76193 .62819 L
+.75758 .63368 L
+.75457 .63729 L
+.74747 .6453 L
+.74645 .6464 L
+Mistroke
+.73747 .6555 L
+.73737 .65559 L
+.7275 .66461 L
+.72727 .6648 L
+.71717 .67309 L
+.71637 .67371 L
+.70707 .68058 L
+.70385 .68281 L
+.69697 .68736 L
+.68958 .69192 L
+.68687 .69351 L
+.67677 .69908 L
+.673 .70102 L
+.66667 .70412 L
+.65657 .70868 L
+.65312 .71013 L
+.64646 .71278 L
+.63636 .71645 L
+.62782 .71923 L
+.62626 .71971 L
+.61616 .72259 L
+.60606 .7251 L
+.59596 .72725 L
+.59015 .72834 L
+.58586 .72906 L
+.57576 .73054 L
+.56566 .7317 L
+.55556 .73254 L
+.54545 .73307 L
+.53535 .73329 L
+.52525 .73322 L
+.51515 .73285 L
+.50505 .73218 L
+.49495 .73122 L
+.48485 .72996 L
+.47475 .7284 L
+.47435 .72834 L
+.46465 .72655 L
+.45455 .7244 L
+.44444 .72194 L
+.43455 .71923 L
+.43434 .71917 L
+.42424 .71609 L
+.41414 .71268 L
+.40714 .71013 L
+.40404 .70894 L
+.39394 .70486 L
+.38515 .70102 L
+.38384 .70043 L
+.37374 .69562 L
+Mistroke
+.36646 .69192 L
+.36364 .69043 L
+.35354 .68483 L
+.35007 .68281 L
+.34343 .67881 L
+.33543 .67371 L
+.33333 .67233 L
+.32323 .66535 L
+.32219 .66461 L
+.31313 .65786 L
+.31011 .6555 L
+.30303 .64978 L
+.29901 .6464 L
+.29293 .64107 L
+.28878 .63729 L
+.28283 .63166 L
+.2793 .62819 L
+.27273 .62144 L
+.27051 .61909 L
+.26263 .6103 L
+.26235 .60998 L
+.25475 .60088 L
+.25253 .59808 L
+.24768 .59177 L
+.24242 .58454 L
+.24111 .58267 L
+.23501 .57356 L
+.23232 .56933 L
+.22934 .56446 L
+.2241 .55536 L
+.22222 .55191 L
+.21926 .54625 L
+.2148 .53715 L
+.21212 .53127 L
+.21072 .52804 L
+.207 .51894 L
+.20363 .50984 L
+.20202 .50513 L
+.2006 .50073 L
+.19791 .49163 L
+.19556 .48252 L
+.19353 .47342 L
+.19192 .46485 L
+.19183 .46431 L
+.19045 .45521 L
+.18939 .44611 L
+.18866 .437 L
+.18825 .4279 L
+.18816 .41879 L
+.1884 .40969 L
+Mistroke
+.18897 .40058 L
+.18988 .39148 L
+.19114 .38238 L
+.19192 .37766 L
+.19274 .37327 L
+.19471 .36417 L
+.19706 .35506 L
+.19978 .34596 L
+.20202 .33933 L
+.20291 .33686 L
+.20646 .32775 L
+.21045 .31865 L
+.21212 .31512 L
+.21491 .30954 L
+.21986 .30044 L
+.22222 .2964 L
+.22534 .29133 L
+.2314 .28223 L
+.23232 .28091 L
+.23807 .27313 L
+.24242 .26763 L
+.24543 .26402 L
+.25253 .25602 L
+.25355 .25492 L
+.26253 .24581 L
+.26263 .24572 L
+.2725 .23671 L
+.27273 .23651 L
+.28283 .22822 L
+.28363 .2276 L
+.29293 .22074 L
+.29615 .2185 L
+.30303 .21395 L
+.31042 .2094 L
+.31313 .20781 L
+.32323 .20224 L
+.327 .20029 L
+.33333 .19719 L
+.34343 .19264 L
+.34688 .19119 L
+.35354 .18854 L
+.36364 .18487 L
+.37218 .18208 L
+.37374 .18161 L
+.38384 .17873 L
+.39394 .17622 L
+.40404 .17407 L
+.40985 .17298 L
+.41414 .17225 L
+Mfstroke
+.41414 .21787 m
+.42424 .2159 L
+.43434 .21433 L
+.44444 .21314 L
+.45455 .21233 L
+.46465 .21188 L
+.47475 .21179 L
+.48485 .21205 L
+.49495 .21267 L
+.50505 .21363 L
+.51515 .21494 L
+.52525 .21661 L
+.53479 .2185 L
+.53535 .21862 L
+.54545 .221 L
+.55556 .22374 L
+.56566 .22686 L
+.56791 .2276 L
+.57576 .23036 L
+.58586 .23425 L
+.59174 .23671 L
+.59596 .23856 L
+.60606 .24331 L
+.61105 .24581 L
+.61616 .2485 L
+.62626 .25418 L
+.62751 .25492 L
+.63636 .26038 L
+.64192 .26402 L
+.64646 .26713 L
+.65475 .27313 L
+.65657 .2745 L
+.6663 .28223 L
+.66667 .28253 L
+.67677 .29132 L
+.67679 .29133 L
+.68634 .30044 L
+.68687 .30096 L
+.69509 .30954 L
+.69697 .31161 L
+.70311 .31865 L
+.70707 .32345 L
+.71047 .32775 L
+.71717 .33678 L
+.71723 .33686 L
+.72342 .34596 L
+.72727 .35205 L
+.7291 .35506 L
+.73427 .36417 L
+.73737 .37007 L
+Mistroke
+.73898 .37327 L
+.74323 .38238 L
+.74706 .39148 L
+.74747 .39254 L
+.75046 .40058 L
+.75346 .40969 L
+.75606 .41879 L
+.75758 .42487 L
+.75826 .4279 L
+.76008 .437 L
+.76152 .44611 L
+.76258 .45521 L
+.76326 .46431 L
+.76355 .47342 L
+.76346 .48252 L
+.76297 .49163 L
+.76209 .50073 L
+.7608 .50984 L
+.75909 .51894 L
+.75758 .52559 L
+.75695 .52804 L
+.75436 .53715 L
+.7513 .54625 L
+.74774 .55536 L
+.74747 .55599 L
+.74366 .56446 L
+.73902 .57356 L
+.73737 .57654 L
+.73377 .58267 L
+.72786 .59177 L
+.72727 .59263 L
+.72123 .60088 L
+.71717 .60598 L
+.71379 .60998 L
+.70707 .61738 L
+.70542 .61909 L
+.69697 .62729 L
+.69598 .62819 L
+.68687 .63601 L
+.68526 .63729 L
+.67677 .64372 L
+.67297 .6464 L
+.66667 .65058 L
+.65862 .6555 L
+.65657 .65669 L
+.64646 .66213 L
+.64143 .66461 L
+.63636 .66695 L
+.62626 .67122 L
+.61972 .67371 L
+Mistroke
+.61616 .67498 L
+.60606 .67825 L
+.59596 .68106 L
+.58871 .68281 L
+.58586 .68344 L
+.57576 .68541 L
+.56566 .68699 L
+.55556 .68817 L
+.54545 .68899 L
+.53535 .68944 L
+.52525 .68953 L
+.51515 .68926 L
+.50505 .68865 L
+.49495 .68769 L
+.48485 .68637 L
+.47475 .68471 L
+.46521 .68281 L
+.46465 .68269 L
+.45455 .68032 L
+.44444 .67757 L
+.43434 .67446 L
+.43209 .67371 L
+.42424 .67096 L
+.41414 .66706 L
+.40826 .66461 L
+.40404 .66275 L
+.39394 .65801 L
+.38895 .6555 L
+.38384 .65281 L
+.37374 .64713 L
+.37249 .6464 L
+.36364 .64094 L
+.35808 .63729 L
+.35354 .63418 L
+.34525 .62819 L
+.34343 .62682 L
+.3337 .61909 L
+.33333 .61878 L
+.32323 .61 L
+.32321 .60998 L
+.31366 .60088 L
+.31313 .60035 L
+.30491 .59177 L
+.30303 .58971 L
+.29689 .58267 L
+.29293 .57787 L
+.28953 .57356 L
+.28283 .56454 L
+.28277 .56446 L
+.27658 .55536 L
+Mistroke
+.27273 .54927 L
+.2709 .54625 L
+.26573 .53715 L
+.26263 .53125 L
+.26102 .52804 L
+.25677 .51894 L
+.25294 .50984 L
+.25253 .50878 L
+.24954 .50073 L
+.24654 .49163 L
+.24394 .48252 L
+.24242 .47644 L
+.24174 .47342 L
+.23992 .46431 L
+.23848 .45521 L
+.23742 .44611 L
+.23674 .437 L
+.23645 .4279 L
+.23654 .41879 L
+.23703 .40969 L
+.23791 .40058 L
+.2392 .39148 L
+.24091 .38238 L
+.24242 .37573 L
+.24305 .37327 L
+.24564 .36417 L
+.2487 .35506 L
+.25226 .34596 L
+.25253 .34533 L
+.25634 .33686 L
+.26098 .32775 L
+.26263 .32478 L
+.26623 .31865 L
+.27214 .30954 L
+.27273 .30869 L
+.27877 .30044 L
+.28283 .29534 L
+.28621 .29133 L
+.29293 .28394 L
+.29458 .28223 L
+.30303 .27403 L
+.30402 .27313 L
+.31313 .26531 L
+.31474 .26402 L
+.32323 .25759 L
+.32703 .25492 L
+.33333 .25073 L
+.34138 .24581 L
+.34343 .24463 L
+.35354 .23919 L
+Mistroke
+.35857 .23671 L
+.36364 .23436 L
+.37374 .23009 L
+.38028 .2276 L
+.38384 .22634 L
+.39394 .22307 L
+.40404 .22026 L
+.41129 .2185 L
+.41414 .21787 L
+Mfstroke
+.42424 .27256 m
+.43434 .27016 L
+.44444 .26829 L
+.45455 .26693 L
+.46465 .26606 L
+.47475 .26565 L
+.48485 .26571 L
+.49495 .26622 L
+.50505 .26719 L
+.51515 .2686 L
+.52525 .27047 L
+.53535 .2728 L
+.53662 .27313 L
+.54545 .2756 L
+.55556 .27889 L
+.56451 .28223 L
+.56566 .28269 L
+.57576 .28701 L
+.58474 .29133 L
+.58586 .2919 L
+.59596 .2974 L
+.6011 .30044 L
+.60606 .30355 L
+.61493 .30954 L
+.61616 .31042 L
+.62626 .31811 L
+.62693 .31865 L
+.63636 .32673 L
+.63749 .32775 L
+.64646 .33644 L
+.64687 .33686 L
+.65524 .34596 L
+.65657 .3475 L
+.66273 .35506 L
+.66667 .36029 L
+.66943 .36417 L
+.67543 .37327 L
+.67677 .37546 L
+.68076 .38238 L
+.68549 .39148 L
+.68687 .39438 L
+.68963 .40058 L
+.69322 .40969 L
+.69629 .41879 L
+.69697 .42104 L
+.69884 .4279 L
+.70088 .437 L
+.70243 .44611 L
+.70349 .45521 L
+.70405 .46431 L
+Mistroke
+.70412 .47342 L
+.70369 .48252 L
+.70274 .49163 L
+.70126 .50073 L
+.69923 .50984 L
+.69697 .51785 L
+.69662 .51894 L
+.6934 .52804 L
+.68952 .53715 L
+.68687 .54259 L
+.68493 .54625 L
+.67955 .55536 L
+.67677 .55958 L
+.6733 .56446 L
+.66667 .57283 L
+.66604 .57356 L
+.65759 .58267 L
+.65657 .58368 L
+.64771 .59177 L
+.64646 .59282 L
+.63636 .60061 L
+.63598 .60088 L
+.62626 .6073 L
+.62175 .60998 L
+.61616 .61306 L
+.60606 .618 L
+.60363 .61909 L
+.59596 .62223 L
+.58586 .62579 L
+.57785 .62819 L
+.57576 .62875 L
+.56566 .63115 L
+.55556 .63302 L
+.54545 .63438 L
+.53535 .63526 L
+.52525 .63566 L
+.51515 .6356 L
+.50505 .63509 L
+.49495 .63413 L
+.48485 .63271 L
+.47475 .63084 L
+.46465 .62851 L
+.46338 .62819 L
+.45455 .62571 L
+.44444 .62242 L
+.43549 .61909 L
+.43434 .61863 L
+.42424 .6143 L
+.41526 .60998 L
+.41414 .60941 L
+Mistroke
+.40404 .60392 L
+.3989 .60088 L
+.39394 .59777 L
+.38507 .59177 L
+.38384 .59089 L
+.37374 .58321 L
+.37307 .58267 L
+.36364 .57459 L
+.36251 .57356 L
+.35354 .56487 L
+.35313 .56446 L
+.34476 .55536 L
+.34343 .55381 L
+.33727 .54625 L
+.33333 .54103 L
+.33057 .53715 L
+.32457 .52804 L
+.32323 .52586 L
+.31924 .51894 L
+.31451 .50984 L
+.31313 .50694 L
+.31037 .50073 L
+.30678 .49163 L
+.30371 .48252 L
+.30303 .48027 L
+.30116 .47342 L
+.29912 .46431 L
+.29757 .45521 L
+.29651 .44611 L
+.29595 .437 L
+.29588 .4279 L
+.29631 .41879 L
+.29726 .40969 L
+.29874 .40058 L
+.30077 .39148 L
+.30303 .38347 L
+.30338 .38238 L
+.3066 .37327 L
+.31048 .36417 L
+.31313 .35872 L
+.31507 .35506 L
+.32045 .34596 L
+.32323 .34173 L
+.3267 .33686 L
+.33333 .32849 L
+.33396 .32775 L
+.34241 .31865 L
+.34343 .31763 L
+.35229 .30954 L
+.35354 .3085 L
+Mistroke
+.36364 .30071 L
+.36402 .30044 L
+.37374 .29402 L
+.37825 .29133 L
+.38384 .28826 L
+.39394 .28331 L
+.39637 .28223 L
+.40404 .27909 L
+.41414 .27552 L
+.42215 .27313 L
+.42424 .27256 L
+Mfstroke
+.46465 .34594 m
+.47475 .34448 L
+.48485 .34386 L
+.49495 .34404 L
+.50505 .345 L
+.51156 .34596 L
+.51515 .34675 L
+.52525 .34929 L
+.53535 .35268 L
+.54125 .35506 L
+.54545 .35697 L
+.55556 .36226 L
+.55877 .36417 L
+.56566 .36869 L
+.57183 .37327 L
+.57576 .37649 L
+.58222 .38238 L
+.58586 .38606 L
+.59072 .39148 L
+.59596 .39811 L
+.59773 .40058 L
+.6035 .40969 L
+.60606 .4144 L
+.60818 .41879 L
+.61188 .4279 L
+.61467 .437 L
+.61616 .44346 L
+.61658 .44611 L
+.61764 .45521 L
+.61784 .46431 L
+.61717 .47342 L
+.61616 .48052 L
+.61558 .48252 L
+.61301 .49163 L
+.60936 .50073 L
+.60606 .50715 L
+.60446 .50984 L
+.59808 .51894 L
+.59596 .52151 L
+.5898 .52804 L
+.58586 .53164 L
+.57885 .53715 L
+.57576 .53927 L
+.56566 .54515 L
+.56345 .54625 L
+.55556 .54966 L
+.54545 .55302 L
+.53546 .55536 L
+.53535 .55538 L
+.52525 .55684 L
+Mistroke
+.51515 .55746 L
+.50505 .55728 L
+.49495 .55632 L
+.48844 .55536 L
+.48485 .55457 L
+.47475 .55202 L
+.46465 .54863 L
+.45875 .54625 L
+.45455 .54434 L
+.44444 .53906 L
+.44123 .53715 L
+.43434 .53263 L
+.42817 .52804 L
+.42424 .52482 L
+.41778 .51894 L
+.41414 .51526 L
+.40928 .50984 L
+.40404 .5032 L
+.40227 .50073 L
+.3965 .49163 L
+.39394 .48691 L
+.39182 .48252 L
+.38812 .47342 L
+.38533 .46431 L
+.38384 .45786 L
+.38342 .45521 L
+.38236 .44611 L
+.38216 .437 L
+.38283 .4279 L
+.38384 .4208 L
+.38442 .41879 L
+.38699 .40969 L
+.39064 .40058 L
+.39394 .39417 L
+.39554 .39148 L
+.40192 .38238 L
+.40404 .37981 L
+.4102 .37327 L
+.41414 .36968 L
+.42115 .36417 L
+.42424 .36204 L
+.43434 .35616 L
+.43655 .35506 L
+.44444 .35166 L
+.45455 .3483 L
+.46454 .34596 L
+.46465 .34594 L
+Mfstroke
+% End of Graphics
+MathPictureEnd
+\
+\>"], "Graphics",
+ ImageSize->{394, 355.063},
+ ImageMargins->{{43, 0}, {0, 0}},
+ ImageRegion->{{0, 1}, {0, 1}},
+ FontSize->18,
+ ImageCache->GraphicsData["CompressedBitmap", "\<\
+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\
+\>"],
+ ImageRangeCache->{{{0, 393}, {354.063, 0}} -> {-0.201387, -0.172191, \
+0.000942482, 0.000942482}}]
+}, Open  ]]
+},
+WindowSize->{817, 684},
+WindowMargins->{{66, Automatic}, {-2, Automatic}},
+PrintingCopies->1,
+PrintingPageRange->{Automatic, Automatic},
+PrintingOptions->{"PrintCellBrackets"->False,
+"PrintMultipleHorizontalPages"->False,
+"PrintRegistrationMarks"->False,
+"PrintingMargins"->{{36, 36}, {36, 36}}},
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[557, 20, 295, 10, 35, "Input"],
+Cell[855, 32, 331, 10, 58, "Input"],
+Cell[1189, 44, 102, 3, 33, "Input"],
+Cell[1294, 49, 101, 3, 33, "Input"],
+Cell[CellGroupData[{
+Cell[1420, 56, 2149, 57, 38, "Input"],
+Cell[3572, 115, 13199, 717, 243, 10467, 668, "GraphicsData", "PostScript", \
+"Graphics"]
+}, Open  ]],
+Cell[16786, 835, 96, 3, 33, "Input"],
+Cell[16885, 840, 95, 3, 33, "Input"],
+Cell[16983, 845, 97, 3, 33, "Input"],
+Cell[17083, 850, 96, 3, 33, "Input"],
+Cell[17182, 855, 191, 6, 33, "Input"],
+Cell[17376, 863, 288, 9, 33, "Input"],
+Cell[17667, 874, 201, 6, 33, "Input"],
+Cell[17871, 882, 397, 12, 27, "Input"],
+Cell[18271, 896, 382, 10, 27, "Input"],
+Cell[18656, 908, 293, 9, 27, "Input"],
+Cell[18952, 919, 293, 9, 27, "Input"],
+Cell[19248, 930, 115, 4, 27, "Input"],
+Cell[19366, 936, 96, 3, 27, "Input"],
+Cell[19465, 941, 115, 4, 27, "Input"],
+Cell[19583, 947, 96, 3, 33, "Input"],
+Cell[19682, 952, 424, 14, 223, "Input"],
+Cell[CellGroupData[{
+Cell[20131, 970, 179, 5, 33, "Input"],
+Cell[20313, 977, 12334, 718, 345, 8195, 646, "GraphicsData", "PostScript", \
+"Graphics"]
+}, Open  ]],
+Cell[32662, 1698, 1163, 31, 197, "Input"],
+Cell[CellGroupData[{
+Cell[33850, 1733, 201, 5, 57, "Input"],
+Cell[34054, 1740, 79937, 4614, 364, 66079, 4383, "GraphicsData", \
+"PostScript", "Graphics"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

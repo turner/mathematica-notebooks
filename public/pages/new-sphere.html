@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>New Sphere</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">New Sphere</p>
+<pre class="in"><code>phi_minimum = ArcSin[z_minimum/radius]</code></pre>
+<div class="out"><math><mrow><mi mathvariant="normal">ArcSin</mi><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi mathvariant="normal">z_minimum</mi></mrow><mrow><mi mathvariant="normal">radius</mi></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow></math></div>
+<pre class="in"><code>phi_maximum = ArcSin[z_maximum/radius]</code></pre>
+<div class="out"><math><mrow><mi mathvariant="normal">ArcSin</mi><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi mathvariant="normal">z_maximum</mi></mrow><mrow><mi mathvariant="normal">radius</mi></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow></math></div>
+<pre class="in"><code>phi = phi_minimum + v * (phi_maximum - phi_minimum)</code></pre>
+<div class="out">v (phi_maximum - phi_minimum) + phi_minimum</div>
+<pre class="in"><code>theta = u * theta_maximum</code></pre>
+<div class="out">u theta_maximum</div>
+<pre class="in"><code>x = radius * Cos[theta] * Cos[phi]</code></pre>
+<div class="out">radius Cos[v (phi_maximum - phi_minimum) + phi_minimum] 
+  Cos[u theta_maximum]</div>
+<pre class="in"><code>y = radius * Sin[theta] * Cos[phi]</code></pre>
+<div class="out">radius Cos[v (phi_maximum - phi_minimum) + phi_minimum] 
+  Sin[u theta_maximum]</div>
+<pre class="in"><code>z = radius * Sin[phi]</code></pre>
+<div class="out">radius Sin[v (phi_maximum - phi_minimum) + phi_minimum]</div>
+<pre class="in"><code>P = {x, y, z}</code></pre>
+<div class="out">{radius Cos[v (phi_maximum - phi_minimum) + phi_minimum] 
+    Cos[u theta_maximum], 
+  radius Cos[v (phi_maximum - phi_minimum) + phi_minimum] 
+    Sin[u theta_maximum], 
+  radius Sin[v (phi_maximum - phi_minimum) + phi_minimum]}</div>
+<pre class="in"><code>Partial_uu = D[P, u]</code></pre>
+<div class="out">{-radius Cos[v (phi_maximum - phi_minimum) + phi_minimum] 
+    theta_maximum Sin[u theta_maximum], 
+  radius Cos[v (phi_maximum - phi_minimum) + phi_minimum] 
+    Cos[u theta_maximum] theta_maximum, 0}</div>
+<pre class="in"><code>Partial_vv = D[P, v]</code></pre>
+<div class="out">{-radius Cos[u theta_maximum] (phi_maximum - phi_minimum) 
+    Sin[v (phi_maximum - phi_minimum) + phi_minimum], 
+  -radius (phi_maximum - phi_minimum) 
+    Sin[v (phi_maximum - phi_minimum) + phi_minimum] 
+    Sin[u theta_maximum], 
+  radius Cos[v (phi_maximum - phi_minimum) + phi_minimum] 
+    (phi_maximum - phi_minimum)}</div>
+<pre class="in"><code>SurfaceNormal = Cross[Partial_uu, Partial_vv]</code></pre>
+<div class="out">Partial_uu × Partial_vv</div>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

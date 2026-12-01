@@ -1,0 +1,358 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='%s' *)
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       131,          6]
+NotebookDataLength[     10239,        351]
+NotebookOptionsPosition[      8706,        296]
+NotebookOutlinePosition[      9202,        317]
+CellTagsIndexPosition[      9159,        314]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["MaxRand = Power[2., 31.] - 1.;", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell["\<\
+InitGauss[seed_] :=
+Block[ {crap},
+\tNrand = 4.;
+\tArand = MaxRand;
+\tGaussAdd = Sqrt[3. * Nrand];
+\tGaussFac = 2. * GaussAdd/(Nrand*Arand);
+\tcrap = SeedRandom[seed]
+]
+
+\
+\>", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell["\<\
+Gauss[] :=
+Block[{sum}, 
+\tsum=0.0; 
+\tFor[i=1, i <= Nrand, i++, sum += Random[Real, MaxRand]];
+\tReturn[GaussFac * sum - GaussAdd] 
+]\
+\>", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell["InitGauss[0]", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell["\<\
+tbl = Table[Gauss[], {x, 0, 200}];ListPlot[tbl, PlotJoined->True];\
+\>", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell["Here is the definition of MidPointRecursion[].", "Section",
+ InitializationCell->True,
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell["\<\
+MidPointRecursion[index0_Integer, index2_Integer, level_Integer, \
+maxlevel_Integer] :=
+Block[{index1},
+
+\tindex1 = (index0+index2)/2;
+\tgrid[[index1]]= 0.5*(grid[[index0]]+grid[[index2]]) + \
+delta[[level]]*GaussianTable[[ index1 ]];\t
+\tIf[level < maxlevel,
+\t\tMidPointRecursion[index0,index1,level+1, maxlevel];
+\t\tMidPointRecursion[index1,index2,level+1, maxlevel];
+\t];
+\t
+];\
+\>", "Input",
+ AspectRatioFixed->False,
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Here is an example of Brownian motion via midpoint displacement.\
+\>", "Section",
+ InitializationCell->True,
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell["\<\
+MidPointBM[SeedSeed_Integer, SigmaSigma_Real, MaxLevelMaxLevel_Integer] :=
+
+Block[{j},
+InitGauss[SeedSeed];
+delta = Table[SigmaSigma*Power[.5, (j+1)/2.], {j,1,MaxLevelMaxLevel}];
+grid = Table[-1000., {j, 1, Power[2, MaxLevelMaxLevel]+1}];
+grid[[ 1 ]]=0.; 
+grid[[ Length[grid] ]] = SigmaSigma*Gauss[];
+MidPointRecursion[1, Length[grid], 1, MaxLevelMaxLevel];
+]
+\
+\>", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell["MidPointBM[878342, .25, 8];ListPlot[grid, PlotJoined->True]", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"Part", "::", "partd"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Part specification \[NoBreak]\\!\\(GaussianTable \
+\[LeftDoubleBracket] 129 \[RightDoubleBracket]\\)\[NoBreak] is longer than \
+depth of object. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\
+\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/message/General/partd\\\", ButtonNote -> \
+\\\"Part::partd\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.5057446941901493`*^9},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"Part", "::", "partd"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Part specification \[NoBreak]\\!\\(GaussianTable \
+\[LeftDoubleBracket] 65 \[RightDoubleBracket]\\)\[NoBreak] is longer than \
+depth of object. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\
+\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/message/General/partd\\\", ButtonNote -> \
+\\\"Part::partd\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.505744694285071*^9},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"Part", "::", "partd"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Part specification \[NoBreak]\\!\\(GaussianTable \
+\[LeftDoubleBracket] 33 \[RightDoubleBracket]\\)\[NoBreak] is longer than \
+depth of object. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\
+\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/message/General/partd\\\", ButtonNote -> \
+\\\"Part::partd\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.505744694289003*^9},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"General", "::", "stop"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Further output of \[NoBreak]\\!\\(\\*StyleBox[\\(Part :: \
+partd\\), \\\"MessageName\\\"]\\)\[NoBreak] will be suppressed during this \
+calculation. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", \
+ButtonStyle->\\\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/message/General/stop\\\", ButtonNote -> \
+\\\"General::stop\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.5057446942921267`*^9},
+ FontSize->18],
+
+Cell[BoxData[
+ GraphicsBox[GraphicsComplexBox[{{1., 0.}, {257., 0.5330556317355424}}, {}],
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->True,
+  AxesOrigin->{0, 0},
+  PlotRange->{{0., 257.}, {0., 0.5330556317355424}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{
+    Scaled[0.02], 
+    Scaled[0.02]}]], "Output",
+ CellChangeTimes->{3.5057446943236837`*^9},
+ AspectRatioFixed->False,
+ FontSize->18]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Here is an example of fractional Brownian motion (fBm) via midpoint \
+displacement.\
+\>", "Section",
+ InitializationCell->True,
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell["\<\
+MidPointFM1D[SeedSeed_Integer, HH_Real, SigmaSigma_Real, \
+MaxLevelMaxLevel_Integer] :=
+
+Block[{c},
+InitGauss[SeedSeed];
+delta = Table[SigmaSigma*Power[.5, c*HH]*Sqrt[1.- Power[2.,2.*HH-2.]], \
+{c,1,MaxLevelMaxLevel}];
+grid = Table[-1000., {c, 1, Power[2, MaxLevelMaxLevel]+1}];
+grid[[ 1 ]]=0.; 
+grid[[ Length[grid] ]] = SigmaSigma*Gauss[];
+MidPointRecursion[1, Length[grid], 1, MaxLevelMaxLevel];
+]
+\
+\>", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+MidPointFM1D[878342, .75, .25, 8];ListPlot[grid, PlotJoined->True]\
+\>", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"Part", "::", "partd"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Part specification \[NoBreak]\\!\\(GaussianTable \
+\[LeftDoubleBracket] 129 \[RightDoubleBracket]\\)\[NoBreak] is longer than \
+depth of object. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\
+\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/message/General/partd\\\", ButtonNote -> \
+\\\"Part::partd\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.505744694529862*^9},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"Part", "::", "partd"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Part specification \[NoBreak]\\!\\(GaussianTable \
+\[LeftDoubleBracket] 65 \[RightDoubleBracket]\\)\[NoBreak] is longer than \
+depth of object. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\
+\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/message/General/partd\\\", ButtonNote -> \
+\\\"Part::partd\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.505744694533279*^9},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"Part", "::", "partd"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Part specification \[NoBreak]\\!\\(GaussianTable \
+\[LeftDoubleBracket] 33 \[RightDoubleBracket]\\)\[NoBreak] is longer than \
+depth of object. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", ButtonStyle->\\\
+\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/message/General/partd\\\", ButtonNote -> \
+\\\"Part::partd\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.505744694535606*^9},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"General", "::", "stop"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Further output of \[NoBreak]\\!\\(\\*StyleBox[\\(Part :: \
+partd\\), \\\"MessageName\\\"]\\)\[NoBreak] will be suppressed during this \
+calculation. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", \
+ButtonStyle->\\\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/message/General/stop\\\", ButtonNote -> \
+\\\"General::stop\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.505744694537778*^9},
+ FontSize->18],
+
+Cell[BoxData[
+ GraphicsBox[GraphicsComplexBox[{{1., 0.}, {257., 0.5330556317355424}}, {}],
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->True,
+  AxesOrigin->{0, 0},
+  PlotRange->{{0., 257.}, {0., 0.5330556317355424}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{
+    Scaled[0.02], 
+    Scaled[0.02]}]], "Output",
+ CellChangeTimes->{3.5057446945614643`*^9},
+ AspectRatioFixed->False,
+ FontSize->18]
+}, Open  ]]
+}, Open  ]]
+},
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{1282, 784},
+WindowMargins->{{12, Automatic}, {Automatic, 24}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[531, 19, 88, 2, 33, "Input"],
+Cell[622, 23, 236, 13, 204, "Input"],
+Cell[861, 38, 200, 9, 128, "Input"],
+Cell[1064, 49, 70, 2, 33, "Input"],
+Cell[1137, 53, 132, 4, 33, "Input"],
+Cell[CellGroupData[{
+Cell[1294, 61, 133, 3, 65, "Section",
+ InitializationCell->True],
+Cell[1430, 66, 448, 16, 223, "Input"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1915, 87, 159, 5, 65, "Section",
+ InitializationCell->True],
+Cell[2077, 94, 426, 14, 223, "Input"],
+Cell[CellGroupData[{
+Cell[2528, 112, 117, 2, 33, "Input"],
+Cell[2648, 116, 538, 12, 29, "Message"],
+Cell[3189, 130, 535, 12, 29, "Message"],
+Cell[3727, 144, 535, 12, 29, "Message"],
+Cell[4265, 158, 545, 12, 29, "Message"],
+Cell[4813, 172, 424, 12, 242, "Output"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5286, 190, 178, 6, 65, "Section",
+ InitializationCell->True],
+Cell[5467, 198, 466, 16, 223, "Input"],
+Cell[CellGroupData[{
+Cell[5958, 218, 132, 4, 33, "Input"],
+Cell[6093, 224, 536, 12, 29, "Message"],
+Cell[6632, 238, 535, 12, 29, "Message"],
+Cell[7170, 252, 535, 12, 29, "Message"],
+Cell[7708, 266, 543, 12, 29, "Message"],
+Cell[8254, 280, 424, 12, 242, "Output"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

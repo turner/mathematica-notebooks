@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>super-ellipsoid.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">super-ellipsoid.nb</p>
+<pre class="in"><code>&lt;&lt; <span class="str">&quot;Graphics`Graphics3D`&quot;</span></code></pre>
+<pre class="in"><code>Sgn[j_] := -1. /; j &lt; 0.</code></pre>
+<pre class="in"><code>Sgn[j_] := 0. /; j == 0.</code></pre>
+<pre class="in"><code>Sgn[j_] := 1. /; j &gt; 0.</code></pre>
+<pre class="in"><code>Click[w_, m_] := Sgn[Cos[w]] Abs[Cos[w] ]^m</code></pre>
+<pre class="in"><code>Snap[w_, m_] := Sgn[Sin[w]] Abs[Sin[w] ]^m</code></pre>
+<pre class="in"><code>x = Click[v, fNorthSouth] Click[u, fEastWest];</code></pre>
+<pre class="in"><code>y = Click[v, fNorthSouth] Snap[u, fEastWest];</code></pre>
+<pre class="in"><code>z = Snap[v, fNorthSouth];</code></pre>
+<pre class="in"><code>CForm[x]</code></pre>
+<pre class="out">Power(Abs(Cos(u)),fEastWest)*Power(Abs(Cos(v)),fNorthSouth)*Sgn(Cos(u))*Sgn(Cos(v))</pre>
+<pre class="in"><code>CForm[y]</code></pre>
+<pre class="out">Power(Abs(Cos(v)),fNorthSouth)*Power(Abs(Sin(u)),fEastWest)*Sgn(Cos(v))*Sgn(Sin(u))</pre>
+<pre class="in"><code>CForm[z]</code></pre>
+<pre class="out">Power(Abs(Sin(v)),fNorthSouth)*Sgn(Sin(v))</pre>
+<pre class="in"><code>P = {x, y, z, 1};</code></pre>
+<pre class="in"><code>Off[General::<span class="str">&quot;spell1&quot;</span>]</code></pre>
+<pre class="in"><code>xform
+   = {{fM00, fM01, fM02, fM03}, {fM10, fM11, fM12, fM13}, {fM20, fM21, 
+      fM22, fM23}};</code></pre>
+<pre class="in"><code>Q = xform.P;</code></pre>
+<pre class="in"><code>a = Q[[1]];</code></pre>
+<pre class="in"><code>b = Q[[2]];</code></pre>
+<pre class="in"><code>c = Q[[3]];</code></pre>
+<pre class="in"><code>CForm[a]</code></pre>
+<pre class="out">fM03 + fM00*Power(Abs(Cos(u)),fEastWest)*Power(Abs(Cos(v)),fNorthSouth)*Sgn(Cos(u))*Sgn(Cos(v)) + 
+   fM01*Power(Abs(Cos(v)),fNorthSouth)*Power(Abs(Sin(u)),fEastWest)*Sgn(Cos(v))*Sgn(Sin(u)) + 
+   fM02*Power(Abs(Sin(v)),fNorthSouth)*Sgn(Sin(v))</pre>
+<pre class="in"><code>CForm[b]</code></pre>
+<pre class="out">fM13 + fM10*Power(Abs(Cos(u)),fEastWest)*Power(Abs(Cos(v)),fNorthSouth)*Sgn(Cos(u))*Sgn(Cos(v)) + 
+   fM11*Power(Abs(Cos(v)),fNorthSouth)*Power(Abs(Sin(u)),fEastWest)*Sgn(Cos(v))*Sgn(Sin(u)) + 
+   fM12*Power(Abs(Sin(v)),fNorthSouth)*Sgn(Sin(v))</pre>
+<pre class="in"><code>CForm[c]</code></pre>
+<pre class="out">fM23 + fM20*Power(Abs(Cos(u)),fEastWest)*Power(Abs(Cos(v)),fNorthSouth)*Sgn(Cos(u))*Sgn(Cos(v)) + 
+   fM21*Power(Abs(Cos(v)),fNorthSouth)*Power(Abs(Sin(u)),fEastWest)*Sgn(Cos(v))*Sgn(Sin(u)) + 
+   fM22*Power(Abs(Sin(v)),fNorthSouth)*Sgn(Sin(v))</pre>
+<pre class="in"><code>fM00 = 3; fM01 = 0; fM02 = 0; fM03 = 0;</code></pre>
+<pre class="in"><code>fM10 = 0; fM11 = 3; fM12 = 0; fM13 = 0;</code></pre>
+<pre class="in"><code>fM20 = 0; fM21 = 0; fM22 = 1./2.; fM23 = 0;</code></pre>
+<pre class="in"><code>fNorthSouth = 0.1; fEastWest = 1.0;</code></pre>
+<pre class="in"><code>ParametricPlot3D[{a, b, c}, {u, -π, π}, {v, 
+    -π/2., π/2.}, PlotPoints -&gt; {30, 30}, 
+  Axes -&gt; False, Boxed -&gt; False];</code></pre>
+<figure id="f01"><img src="../figures/super-ellipsoid-01.svg" alt="Figure 1"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

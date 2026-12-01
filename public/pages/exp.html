@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>exp.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">exp.nb</p>
+<pre class="in"><code>linearPlot = Plot[x, {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[0.0, 0.0, 1.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;linear(x)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>linearPlot = Plot[x, {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;exp(x)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[linearPlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f01"><img src="../figures/exp-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>gammaPlot = Plot[Power[x, 2.2], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;exp(x)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>gammaCorrectionPlot = Plot[Power[x, 1.0 / 2.2], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[0.0, 1.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;exp(x)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[gammaPlot, gammaCorrectionPlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f02"><img src="../figures/exp-02.svg" alt="Figure 2"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

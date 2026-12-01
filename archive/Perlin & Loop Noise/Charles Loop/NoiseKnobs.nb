@@ -1,0 +1,208 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='%s' *)
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       131,          6]
+NotebookDataLength[      7131,        201]
+NotebookOptionsPosition[      6218,        163]
+NotebookOutlinePosition[      6712,        184]
+CellTagsIndexPosition[      6669,        181]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["\<\
+c0 = {0,0,0};
+d0 = Table[Random[]/10^0, {2^0}];
+d1 = Table[Random[]/10^1, {2^1}];
+d2 = Table[Random[]/10^2, {2^2}];
+d3 = Table[Random[]/10^3, {2^3}];
+d4 = Table[Random[]/10^4, {2^4}];\
+\>", "Input",
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell["Play with values of f0...f4 and plot results", "Subsection",
+ FontSize->18],
+
+Cell["\<\
+f0 = 0;
+f1 = 0;
+f2 = 0;
+f3 = 0;
+f4 = Power[2, 2];
+
+c5 =  Synthesize[Synthesize[Synthesize[Synthesize[Synthesize[c0, f0*d0], \
+f1*d1], f2*d2], f3*d3], f4*d4];\
+\>", "Input",
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+theSignalPoints = ListPlot[c5,
+PlotStyle->{ PointSize[.01], RGBColor[1.0, 0.0, 0.0] },
+Axes->{True, False},
+AxesOrigin->{0., 0.},
+Frame->True,
+FrameLabel->{\"\", \"\", \"Wavelet Based Multi-Frequency Signal\", \"\" },
+DisplayFunction->Identity];\
+\>", "Input",
+ PageBreakAbove->True,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"ListPlot", "::", "lpn"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], \
+"\<\"\[NoBreak]\\!\\(Synthesize[\\(\\(\\(\\(Synthesize[\\(\\(\\(\\(Synthesize[\
+\\(\\(\\(\\(Synthesize[\\(\\(\\(\\(Synthesize[\\(\\(\\(\\({0, 0, 0}\\)\\), \
+\\(\\({0.`}\\)\\)\\)\\)]\\)\\), \\(\\({0.`, 0.`}\\)\\)\\)\\)]\\)\\), \
+\\(\\({0.`, 0.`, 0.`, 0.`}\\)\\)\\)\\)]\\)\\), \\(\\({0.`, 0.`, 0.`, 0.`, \
+0.`, 0.`, 0.`, 0.`}\\)\\)\\)\\)]\\)\\), \\(\\({0.000041163249351254073`, \
+0.00005669142111483766`, 0.00004516098555757829`, 0.000055327637323654626`, \
+0.0003700085222606647`, 0.00024624020621913004`, 0.000051573852718876937`, \
+0.00011610553142943246`, 0.000020853275928397547`, 0.0002233545668897815`, \
+0.00022563658190693424`, 0.00032739150228677853`, 0.0000471379158046373`, \
+0.0002788639390329974`, 0.00035138929911837923`, \
+0.0001192651776099316`}\\)\\)\\)\\)]\\)\[NoBreak] is not a list of numbers or \
+pairs of numbers. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", \
+ButtonStyle->\\\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/ListPlot\\\", ButtonNote -> \\\"ListPlot::lpn\\\"]\
+\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.50574491239497*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+theSignalCurve = ListPlot[c5,
+PlotStyle->{ PointSize[.01], RGBColor[0.0, 0.0, 1.0] },
+PlotJoined->True,
+Axes->{True, False},
+AxesOrigin->{0., 0.},
+Frame->True,
+FrameLabel->{\"\", \"\", \"Wavelet Based Multi-Frequency Signal\", \"\" },
+DisplayFunction->Identity];\
+\>", "Input",
+ PageBreakAbove->True,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"ListLinePlot", "::", "lpn"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], \
+"\<\"\[NoBreak]\\!\\(Synthesize[\\(\\(\\(\\(Synthesize[\\(\\(\\(\\(Synthesize[\
+\\(\\(\\(\\(Synthesize[\\(\\(\\(\\(Synthesize[\\(\\(\\(\\({0, 0, 0}\\)\\), \
+\\(\\({0.`}\\)\\)\\)\\)]\\)\\), \\(\\({0.`, 0.`}\\)\\)\\)\\)]\\)\\), \
+\\(\\({0.`, 0.`, 0.`, 0.`}\\)\\)\\)\\)]\\)\\), \\(\\({0.`, 0.`, 0.`, 0.`, \
+0.`, 0.`, 0.`, 0.`}\\)\\)\\)\\)]\\)\\), \\(\\({0.000041163249351254073`, \
+0.00005669142111483766`, 0.00004516098555757829`, 0.000055327637323654626`, \
+0.0003700085222606647`, 0.00024624020621913004`, 0.000051573852718876937`, \
+0.00011610553142943246`, 0.000020853275928397547`, 0.0002233545668897815`, \
+0.00022563658190693424`, 0.00032739150228677853`, 0.0000471379158046373`, \
+0.0002788639390329974`, 0.00035138929911837923`, \
+0.0001192651776099316`}\\)\\)\\)\\)]\\)\[NoBreak] is not a list of numbers or \
+pairs of numbers. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", \
+ButtonStyle->\\\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/ListLinePlot\\\", ButtonNote -> \
+\\\"ListLinePlot::lpn\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.505744912618857*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Show[theSignalCurve, theSignalPoints, DisplayFunction :> $DisplayFunction];\
+\>", "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"Show", "::", "gcomb"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Could not combine the graphics objects in \
+\[NoBreak]\\!\\(Show[\\(\\(\\(\\(ListPlot[\\(\\(\\(\\(Synthesize[\\(\\(\\(\\(\
+Synthesize[\\(\\(\\(\\(Synthesize[\\(\\(\\(\\(Synthesize[\\(\\(\\(\\(\
+Synthesize[\\(\\(\\(\\({\\(\[LeftSkeleton] 3 \[RightSkeleton]\\)}\\)\\), \
+\\(\\({\\(\[LeftSkeleton] 1 \[RightSkeleton]\\)}\\)\\)\\)\\)]\\)\\), \
+\\(\\({0.`, 0.`}\\)\\)\\)\\)]\\)\\), \\(\\({0.`, 0.`, 0.`, \
+0.`}\\)\\)\\)\\)]\\)\\), \\(\\({0.`, 0.`, 0.`, 0.`, 0.`, 0.`, 0.`, 0.`}\\)\\)\
+\\)\\)]\\)\\), \\(\\({0.000041163249351254073`, 0.00005669142111483766`, \
+0.00004516098555757829`, 0.000055327637323654626`, 0.0003700085222606647`, \
+0.00024624020621913004`, 0.000051573852718876937`, 0.00011610553142943246`, \
+0.000020853275928397547`, 0.0002233545668897815`, 0.00022563658190693424`, \
+0.00032739150228677853`, 0.0000471379158046373`, 0.0002788639390329974`, \
+0.00035138929911837923`, 0.0001192651776099316`}\\)\\)\\)\\)]\\)\\), \
+\\(\\(PlotStyle \[Rule] \\(\\({\\(\\(PointSize[0.01`]\\)\\), \
+\\(\\(RGBColor[\\(\\(0.`, 0.`, 1.`\\)\\)]\\)\\)}\\)\\)\\)\\), \\(\\(\
+\[LeftSkeleton] 4 \[RightSkeleton]\\)\\), \\(\\(FrameLabel \[Rule] \
+\\(\\({\\\"\\\", \\\"\\\", \\\"Wavelet Based Multi-Frequency Signal\\\", \\\"\
+\\\"}\\)\\)\\)\\), \\(\\(DisplayFunction \[Rule] Identity\\)\\)\\)\\)]\\)\\), \
+\\(\\(\[LeftSkeleton] 1 \[RightSkeleton]\\)\\), \\(\\(\\(\\(\[LeftSkeleton] \
+15 \[RightSkeleton]\\)\\) \[RuleDelayed] \\(\\(\[LeftSkeleton] 16 \
+\[RightSkeleton]\\)\\)\\)\\)\\)\\)]\\)\[NoBreak]. \\!\\(\\*ButtonBox[\\\"\
+\[RightSkeleton]\\\", ButtonStyle->\\\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/message/Show/gcomb\\\", ButtonNote -> \
+\\\"Show::gcomb\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.505744912740799*^9}]
+}, Open  ]]
+}, Open  ]]
+},
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{1440, 852},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[531, 19, 223, 8, 128, "Input"],
+Cell[CellGroupData[{
+Cell[779, 31, 81, 1, 38, "Subsection"],
+Cell[863, 34, 197, 10, 147, "Input"],
+Cell[CellGroupData[{
+Cell[1085, 48, 308, 10, 147, "Input",
+ PageBreakAbove->True],
+Cell[1396, 60, 1199, 21, 23, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2632, 86, 325, 11, 166, "Input",
+ PageBreakAbove->True],
+Cell[2960, 99, 1212, 21, 23, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4209, 125, 115, 3, 33, "Input"],
+Cell[4327, 130, 1863, 29, 23, "Message"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

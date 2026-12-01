@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EllipticalWeightedAverageFilter.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">EllipticalWeightedAverageFilter.nb</p>
+<pre class="in"><code>NormalGaussian[n_Real] := Exp[-n * n / 2] / Sqrt[2 * Pi]</code></pre>
+<pre class="in"><code>GeneralGaussian[mean_Real, sigma_Real, g_Real] := NormalGaussian[(g - mean) / sigma] / sigma</code></pre>
+<pre class="in"><code>halfRange = 32.;</code></pre>
+<pre class="in"><code>theCenter = 0.;</code></pre>
+<pre class="in"><code>Plot[GeneralGaussian[theCenter, halfRange/3.75, y]/GeneralGaussian[0., halfRange/3.75, 0.], {y, -halfRange + theCenter, halfRange + theCenter}, PlotStyle -&gt; {{Thickness[0.006], RGBColor[0, 0, 1]}}, AxesOrigin -&gt; {0., 0.}, Axes -&gt; {True, False}, AspectRatio -&gt; 1, GridLines -&gt; {{-halfRange, halfRange}, {}}, PlotRange -&gt; {{-halfRange/0.95, halfRange/0.95}, {0., 1./0.95}}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;GeneralGaussian[mean, sigma, x]/GeneralGaussian[0.0,halfRange/3.75, 0.0]&quot;</span>, <span class="str">&quot;&quot;</span>}] Null</code></pre>
+<figure id="f01"><img src="../figures/ellipticalweightedaveragefilter-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>Ux = .152;</code></pre>
+<pre class="in"><code>Uy = 0.0;</code></pre>
+<pre class="in"><code>Vx = .0145;</code></pre>
+<pre class="in"><code>Vy = .137;</code></pre>
+<pre class="in"><code>AA = Vx * Vx + Vy * Vy;</code></pre>
+<pre class="in"><code>BB = -2. * (Ux * Vx + Uy * Vy);</code></pre>
+<pre class="in"><code>CC = Ux * Ux + Uy * Uy;</code></pre>
+<pre class="in"><code>FF = (Ux * Vy - Uy * Vx) * (Ux * Vy - Uy * Vx);</code></pre>
+<pre class="in"><code>Q[u_Real, v_Real] := AA * u * u + BB * u * v + CC * v * v;</code></pre>
+<pre class="in"><code>exe[t_Real]  := Ux * Cos[t] + Uy  * Sin[t];</code></pre>
+<pre class="in"><code>wye[t_Real]  := Vx * Cos[t] + Vy  * Sin[t];</code></pre>
+<pre class="in"><code>x0 = -.152;</code></pre>
+<pre class="in"><code>x1 = .152;</code></pre>
+<pre class="in"><code>y0 = -.137;</code></pre>
+<pre class="in"><code>y1 = .137;</code></pre>
+<pre class="in"><code>myParametricPlot = ParametricPlot[{exe[theta], wye[theta]}, 
+{theta, 0.0, 2.0 * Pi},
+AxesOrigin→{0.,0.},
+Axes→{False,False},
+AspectRatio-&gt;Automatic,
+Frame-&gt;True,
+Ticks-&gt;False,
+GridLines→{{x0, x1},{y0, y1}},
+PlotRange→{{x0/.9, x1/.9},{y0/.9, y1/.9}},
+PlotStyle→{Thickness[.01], RGBColor[1, 0, 0]},
+DisplayFunction→Identity];</code></pre>
+<pre class="in"><code>Show[myParametricPlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f02"><img src="../figures/ellipticalweightedaveragefilter-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>myContourPlot = ContourPlot[Q[i, j], {i, x0/0.9, x1/0.9}, {j, y0/0.9, y1/0.9}, AxesOrigin -&gt; {0., 0.}, Axes -&gt; {False, False}, AspectRatio -&gt; Automatic, Ticks -&gt; False, PlotPoints -&gt; 100, Contours -&gt; 20, ContourStyle -&gt; Automatic, ContourShading -&gt; False, Frame -&gt; True, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[myParametricPlot, myContourPlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f03"><img src="../figures/ellipticalweightedaveragefilter-03.svg" alt="Figure 3"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

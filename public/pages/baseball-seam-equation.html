@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Baseball Seam Equation.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Baseball Seam Equation.nb</p>
+<pre class="in"><code>&lt;&lt; <span class="str">&quot;Graphics`Graphics3D`&quot;</span></code></pre>
+<pre class="in"><code>x = 
+  g (a Cos[2 π t + π/4] - 
+      b Cos[3 (2 π t + π/4)]);</code></pre>
+<pre class="in"><code>y = 
+  m (a Sin[2 π t + π/4] + 
+      b Sin[3 (2 π t + π/4)]);</code></pre>
+<pre class="in"><code>z = c Sin[2 2 π t];</code></pre>
+<pre class="in"><code>g = 1 + d Sin[2 2 π t];</code></pre>
+<pre class="in"><code>m = 1 - d Sin[2 2 π t];</code></pre>
+<pre class="in"><code>a = 1; b = .5; c = Sqrt[2]; d = 0.;</code></pre>
+<pre class="in"><code>pts = Table[{x, y, z}, {t, 0, 1, 1/100}];</code></pre>
+<pre class="in"><code>ScatterPlot3D[pts, PlotJoined -&gt; True, 
+  BoxRatios -&gt; {1, 1, 1}];</code></pre>
+<figure id="f01"><img src="../figures/baseball-seam-equation-01.svg" alt="Figure 1"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

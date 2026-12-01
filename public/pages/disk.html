@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Disk</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Disk</p>
+<h2>The uv parameterization for a disk.</h2>
+<pre class="in"><code>theta = u * thetamax</code></pre>
+<pre class="out">thetamax u</pre>
+<pre class="in"><code>x = ((maxRadius-minRadius)*(1-v) + minRadius)*Cos[theta]</code></pre>
+<pre class="out">(minRadius + (maxRadius - minRadius) (1 - v)) Cos[thetamax u]</pre>
+<pre class="in"><code>y = ((maxRadius-minRadius)*(1-v) + minRadius)*Sin[theta]</code></pre>
+<pre class="out">(minRadius + (maxRadius - minRadius) (1 - v)) Sin[thetamax u]</pre>
+<pre class="in"><code>z = height</code></pre>
+<pre class="out">height</pre>
+<pre class="in"><code>P = { x, y, z }
+(*
+;[o]
+P = {x, y, z}</code></pre>
+<pre class="out">{(minRadius + (maxRadius - minRadius) (1 - v)) Cos[thetamax u], (minRadius + (maxRadius - minRadius) (1 - v)) Sin[thetamax u], 
+ 
+  height}</pre>
+<h2>The partial derivatives.</h2>
+<h2>Partial P wrt u.</h2>
+<pre class="in"><code>dPdu = D[P, u]</code></pre>
+<pre class="out">{-(thetamax (minRadius + (maxRadius - minRadius) (1 - v)) Sin[thetamax u]), 
+ 
+  thetamax (minRadius + (maxRadius - minRadius) (1 - v)) Cos[thetamax u], 0}</pre>
+<h2>Partial P wrt v.</h2>
+<pre class="in"><code>dPdv = D[P, v]</code></pre>
+<pre class="message">General::spell1: Possible spelling error: new symbol name &quot;dPdv&quot; is similar to existing symbol &quot;dPdu&quot;.</pre>
+<pre class="out">{(-maxRadius + minRadius) Cos[thetamax u], (-maxRadius + minRadius) Sin[thetamax u], 0}</pre>
+<h2>SurfaceNormal</h2>
+<pre class="in"><code>SurfaceNormal = Cross[dPdu, dPdv]</code></pre>
+<pre class="out">Cross[{-(thetamax (minRadius + (maxRadius - minRadius) (1 - v)) Sin[thetamax u]), 
+ 
+   thetamax (minRadius + (maxRadius - minRadius) (1 - v)) Cos[thetamax u], 0}, 
+ 
+  {(-maxRadius + minRadius) Cos[thetamax u], (-maxRadius + minRadius) Sin[thetamax u], 0}]</pre>
+<h2>Generate C code.</h2>
+<pre class="in"><code>CForm[dPdv]
+(*
+;[o]
+dPdv</code></pre>
+<pre class="out">List((-maxRadius + minRadius)*Cos(thetamax*u),(-maxRadius + minRadius)*Sin(thetamax*u),0)</pre>
+<pre class="in"><code>CForm[dPdu]
+(*
+;[o]
+dPdu</code></pre>
+<pre class="out">List(-(thetamax*(minRadius + (maxRadius - minRadius)*(1 - v))*Sin(thetamax*u)),
+   thetamax*(minRadius + (maxRadius - minRadius)*(1 - v))*Cos(thetamax*u),0)</pre>
+<pre class="in"><code>CForm[SurfaceNormal]
+(*
+;[o]
+SurfaceNormal</code></pre>
+<pre class="out">Cross(List(-(thetamax*(minRadius + (maxRadius - minRadius)*(1 - v))*Sin(thetamax*u)),
+    thetamax*(minRadius + (maxRadius - minRadius)*(1 - v))*Cos(thetamax*u),0),
+   List((-maxRadius + minRadius)*Cos(thetamax*u),(-maxRadius + minRadius)*Sin(thetamax*u),0))</pre>
+<h2>Various renderings</h2>
+<h3>Set variables.</h3>
+<pre class="in"><code>minRadius = 4</code></pre>
+<pre class="out">4</pre>
+<pre class="in"><code>maxRadius = 16</code></pre>
+<pre class="out">16</pre>
+<pre class="in"><code>height=0</code></pre>
+<pre class="out">0</pre>
+<pre class="in"><code>thetamax=2Pi</code></pre>
+<pre class="out">2 Pi</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f01"><img src="../figures/disk-01.svg" alt="Figure 1"></figure>
+<h3>Set variables.</h3>
+<pre class="in"><code>minRadius = 0</code></pre>
+<pre class="out">0</pre>
+<pre class="in"><code>maxRadius = 16</code></pre>
+<pre class="out">16</pre>
+<pre class="in"><code>height=0</code></pre>
+<pre class="out">0</pre>
+<pre class="in"><code>thetamax=(2Pi)*3/4</code></pre>
+<pre class="out">3 Pi
+----
+ 2</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f02"><img src="../figures/disk-02.svg" alt="Figure 2"></figure>
+
+<p class="also">The same figures appear in <a href="disk-2.html">Disk.nb</a>, <a href="disk-3.html">Disk.new.nb</a>.</p></main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

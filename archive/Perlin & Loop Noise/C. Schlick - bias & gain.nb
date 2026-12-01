@@ -1,0 +1,308 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[     11469,        299]
+NotebookOptionsPosition[      9939,        246]
+NotebookOutlinePosition[     11303,        293]
+CellTagsIndexPosition[     11260,        290]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[TextData[{
+ "Bias[p_, b_",
+ StyleBox["]",
+  FontWeight->"Plain"],
+ " := p/((1./b - 2.)*(1. - p) + 1.)"
+}], "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[TextData[{
+ "Gain[p_, g_",
+ StyleBox["]",
+  FontWeight->"Plain"],
+ " := \nIf[p < .5, \nReturn[p/((1./g - 2.)*(1. - 2.*p) + 1.)], \n\
+Return[((1./g - 2.)*(1. - 2.*p) - p)/((1./g - 2.)*(1. - 2.*p) - 1.)]\n]"
+}], "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"linearPlot", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{"x", ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", " ", "0.", ",", " ", "1."}], "}"}], ",", "\n", "\t", 
+     RowBox[{"AspectRatio", "->", "1"}], ",", "\n", "\t", 
+     RowBox[{"AxesOrigin", "->", 
+      RowBox[{"{", 
+       RowBox[{"0.", ",", " ", "0."}], "}"}]}], ",", "\n", "\t", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"{", " ", 
+       RowBox[{"{", " ", 
+        RowBox[{
+         RowBox[{"Thickness", "[", ".01", "]"}], ",", " ", 
+         RowBox[{"RGBColor", "[", 
+          RowBox[{"0.0", ",", " ", "0.0", ",", " ", "1.0"}], "]"}]}], " ", 
+        "}"}], " ", "}"}]}], " ", ",", "\n", "\t", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0.", ",", " ", "1."}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.", ",", " ", "1."}], "}"}]}], "}"}]}], ",", "\n", "\t", 
+     RowBox[{"Frame", "->", "True"}], ",", "\n", "\t", 
+     RowBox[{"FrameLabel", "->", 
+      RowBox[{"{", 
+       RowBox[{
+       "\"\<\>\"", ",", " ", "\"\<\>\"", ",", " ", 
+        "\"\<f(x), bias(x), and gain(x)\>\"", ",", " ", "\"\<\>\""}], " ", 
+       "}"}]}], ",", "\n", "\t", 
+     RowBox[{"DisplayFunction", "->", "Identity"}]}], "]"}]}], ";"}]], "Input",\
+
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"biasPlot", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"Bias", "[", 
+      RowBox[{"x", ",", " ", ".45"}], "]"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", " ", "0.", ",", " ", "1."}], "}"}], ",", "\n", "\t", 
+     RowBox[{"AspectRatio", "->", "1"}], ",", "\n", "\t", 
+     RowBox[{"AxesOrigin", "->", 
+      RowBox[{"{", 
+       RowBox[{"0.", ",", " ", "0."}], "}"}]}], ",", "\n", "\t", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"{", " ", 
+       RowBox[{"{", " ", 
+        RowBox[{
+         RowBox[{"Thickness", "[", ".01", "]"}], ",", " ", 
+         RowBox[{"RGBColor", "[", 
+          RowBox[{"1.0", ",", " ", "0.0", ",", " ", "0.0"}], "]"}]}], " ", 
+        "}"}], " ", "}"}]}], " ", ",", "\n", "\t", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0.", ",", " ", "1."}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.", ",", " ", "1."}], "}"}]}], "}"}]}], ",", "\n", "\t", 
+     RowBox[{"Frame", "->", "True"}], ",", "\n", "\t", 
+     RowBox[{"DisplayFunction", "->", "Identity"}]}], "]"}]}], ";"}]], "Input",\
+
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"gainPlot", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"Gain", "[", 
+      RowBox[{"x", ",", " ", ".45"}], "]"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", " ", "0.", ",", " ", "1."}], "}"}], ",", "\n", "\t", 
+     RowBox[{"AspectRatio", "->", "1"}], ",", "\n", "\t", 
+     RowBox[{"AxesOrigin", "->", 
+      RowBox[{"{", 
+       RowBox[{"0.", ",", " ", "0."}], "}"}]}], ",", "\n", "\t", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"{", " ", 
+       RowBox[{"{", " ", 
+        RowBox[{
+         RowBox[{"Thickness", "[", ".01", "]"}], ",", " ", 
+         RowBox[{"RGBColor", "[", 
+          RowBox[{"0.0", ",", " ", "1.0", ",", " ", "0.0"}], "]"}]}], " ", 
+        "}"}], " ", "}"}]}], " ", ",", "\n", "\t", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0.", ",", " ", "1."}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.", ",", " ", "1."}], "}"}]}], "}"}]}], ",", "\n", "\t", 
+     RowBox[{"Frame", "->", "True"}], ",", "\n", "\t", 
+     RowBox[{"DisplayFunction", "->", "Identity"}]}], "]"}]}], ";"}]], "Input",\
+
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Show", "[", 
+  RowBox[{"linearPlot", ",", "biasPlot", ",", "gainPlot", ",", 
+   RowBox[{"DisplayFunction", "\[RuleDelayed]", "$DisplayFunction"}]}], 
+  "]"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ GraphicsBox[{{{}, {}, 
+    {RGBColor[0., 0., 1.], Thickness[0.01], LineBox[CompressedData["
+1:eJxFxW0w03EcAPCNdZRrjMr9adxE5SlOUlKpuMhDneHk8nRCWk/InXR1WrdJ
+nua6nZTnh5R2jGyuMnHsdDnPo1GzMUtj83RndnRZ9cL39+JzH0r8XWqiHg6H
+C/7n/wGJypGu+fAz2xN8LFJkmLv39kcrS8paMV84cED8vhwLgyMStB3PsQR4
+yuWpTwGWDlftvZydizFgumHroWcYG74SWc1dWa2DjXT0KD8rLmwXsqTsyePB
+GYOe3iVrH2FzHkmKx3fCbXKf/qFT3XA3rdwyUi2ENQdPGzfe/gLrbXBMLO36
+YA9dXFtoUz/cz3Af7HUYgq2LVBsNS8OwSiuTjruOwnUL7X3EQhFMJL9ZVijG
+4Pwb/KQq22/w+lmOIjlLDKe7CXn7eiZgWZMwb4TyHf5NGyu1f/ADdjxnsJXU
+LoH9aijXW8ylcAY51mYmSgY7qcONxMHTsJnxiqFwE03oLOUeKJuBb7q3T+4M
+lMOci/FVn9fRGpWFyVzxLMwP9dNn+yrgLH9mJW8OTZkKmKhl/oRPHmewMbc5
+OMpqaAMvQmv6CuQp9F9wCSEmnWqrhM2k/Bo9IXrHI3qYZ+o8jGuI4cpNF+C0
+V9wC0250h2OOIemOCiYFpDk9IaphifOwKFOAbq7wtlXELMLRXA8SeQv9mFlN
+l7xbghuV5FJi0DKcU86Mk15CJ1AX7ZpC0PsFgubgCHQu62pvfjw62ePl6q5M
+tA1jj79BPXrrxMPd4rfoycXZ0XoOuiiiNfpCC1rnQL3HFKAlI6wKfRH6Q7b2
+mmgczfaKta+dQAe+PsI7L0V/uj/wlT6PLnY+xgpRo1PlZWGUZfThoFuyrjU0
+AT9WV6RFT/O9aHGbaAGt1sX1D/qFtZFGp0P/BaO4ekM=
+      "]]}}, {{}, {}, 
+    {RGBColor[1., 0., 0.], Thickness[0.01], LineBox[CompressedData["
+1:eJwVjnk0FHgAxxGLbI7KtpOjdXVQSJYufRW7rMnK9WwpxCDsbkhJr8VsQ5pY
+s71xpZRYbck9epUpqXnUPEyuTC2DMTTG8MNr8qZ1rP3j8z7/fP74mIWf9otU
+U1FR8V7hf3tFSrueTwQecCji+bRP+R5Qd9sYP0RxhMlF19zURHvsulV4o4Hi
+jgTPPEF+oiuoHf31NykBiDblmy4mHkEQbf7pNQoNFlfoDyVnwjBod9kth5IE
+Dce2+y1n43Hb0CeTSWHAsFqZfyklHXSthi1XKGz0Faz6rEdn4aejpTUzs+Wg
+pnHrZW6l0FmmH/cwrYGG8sBM3bN7sPKdlr68yoHriNGwjV4dkjv3oPDjY3he
+1zbOv9OIDRwDkapqM6I8h+zNZh7joditXbD/BZx2idLWlD3Di9ibRkflPMSM
+Ll/jlLdAsdlFr+qXNpiPdRqb9r6EmrJS38iKD5YbV0pzboXTcthD/+p2fOFe
+op967hXaGY6drdYCnDzx5ODFaj42sSaV96bfYIthg/llow5Mzg+J+uy7UbGL
+rc2MEKBc1sTX/aMHx2ob/fkzb6BrcpdIJL2YS9UUZm3vRnZMY9Rty7fw1bdi
++QT24JNrpeRUWj/OkmyH5qJeJDnwOF+9FMJGO5m7yO/DUDXvapfZe7TspcbF
+fd2Pf2N7i7dd+AcD73VNGOEr3UHNpaimATjYOo7NFL6Dxx2z6LoNImz0PZTn
+In+PZJNQ85HjQwjY11ZVajOA7fJAnX7vYcxuqz7vHD2IdXozWrzPw+jrmJOH
+PhdBvbm4xuLGCIy//LOOpTaMOMemd9pUMRKYBVx1zjAqfwi//eyTGFoh5sqm
+iBEoJjfqj+eP4rB7afaClhiN/h6r2O4SmEYvqNc/FSPNM+MWZ1yCWHu3WkH0
+KMwGvYRlGWPo3ALqtJ4Ee50ZbIrDOIzXO+dJ2iQ4bipQqvaMw6YhQLiYNAYF
+P0ccT/8AhjW1yHWlK1QPSfKzlCJzs7/tJck41oka76jxpFji2Sma2B+g8Rs9
+YE/CBBj1MZFZgVKo3AupEa+VIV1wUlNHZwKJ12ty1r6Q4f7l0YMpXRN4apOl
+ZfDrJOxSj0n082Uw8Erc/ruuHMwC+RF9n0kM7HjTk8KVI3iqknOaIkdtCSwl
+IVN4Zf3AV18ox4kaJwOTpSkcafLZn8OeQnpGKX3g/jTWBY46DodPo0pqUqx7
+mKAn526QhRVB1s2MMNGPBI+YwdeZWwloflNW1b4E9FD50qwNgTGXW+sdRJB3
+7sGOFgcCZm5wa3Y4QcyDQbOTrgSnnIpmV6cQKNybo+4GE5gz1ntqVhC41IfG
+e18jWNp9cU3/3wQVMsbcozyCd1Oj3RWVBFpnW/MtiwhYQQ0nvq8jCEqp+G7h
+FsGytd+ZDC7BXuO1LlVVBANduSWregjSbYPYhq9XPjPnI3r6CJooO/dcaidg
+7wvdViYkSPXxUJkVEFD/suUcEhHsLrFXtL8leHK+4zV9guCczPZCpoQgf8e3
+ub5yAqGXxU7FB4IE8Y0AM0KgoUpbTZsk2Hr456HnHwkik7stDs0RqKv2lrPm
+Cbz2q9PqFATDjftiwz4TRIQxW79REnBjy+zsFwnixqOorAWCgk06iuVlAs+u
+4rn//R8PPHER
+      "]]}}, {{}, {}, 
+    {RGBColor[0., 1., 0.], Thickness[0.01], LineBox[CompressedData["
+1:eJwVzH08FHYAx3GkxSxC0XXRS88lspQWm2/FUsKch8kmvCytyCaUlJUzzw+x
+di+RZyqV5SmnuCvSVfJ48nAe7ziXDnd+bF2eqpv++L7e/3xfHwOf3518lRQU
+FOwX91lbX3F73Zir5Yiz0LFZSrNUtloTKKDsho6x+f2aIBOY5qZnPaBYg95Q
+oK4RvB9HW3gV2RQXGO0NKZUGO8LtxMzja5QTiNxis/XFOW8M7oy1SqaEILmp
+rjs6LBB5q36ISaBEQepO1mjSI0BXebAlnsKA9seLvUhNxTH3/NKp6Zuw/6uZ
+fcQ3H2pyuoeNfilqBntkhqr3sIk2KX6WWAnWP4JArmM5Qlv3If1dNda393+d
+/lUVdCs1+YqKteDZVf+5Mr4GVUKr5rZv62GYqB7uGlaLer9sqruEA6uApvAA
+03rINn+ncT/gJZrq5u104zlQmiteQd3UiJEh+9dXqS9hJveuci5phlOhltXB
+pFdojtrd+mJ7GxBlW3tgvgnrUifm7k5y0SoLbFt3pxUTMwJ+l8lrsMp+fOKa
+wcXNcVaj+tUOdNBiTnXK26GuV0REok5kJWSbvPXtQNJp5sm8jd2olT2PPF/d
+iff7i0WnrvBQwFcbVzXpRsguTqXOsx5cLouJq/qbB0EJJ7HdoA9z5V8oj1B7
+seDXmbntYj+cu85dkBX2wfDAsk8nWQO4pJQRa7x6ADYFBr+W6/LhImbELlQM
+IlTPa/2whwCvlrVaRO4TYIfEVY1nP4RLW5h9bM8haGtMqXDmh7DB/0aJt/Ew
+lGszSzdkDSN0NuEyUzIM/92sXtWjQqRMPQ869lCI4iM+eU/eCzFN1bhWdnEE
+sok1K0bTRmAZ/J8Dx0gEprPNEoa1CKppiQW3JCJcORydWzkqgltURFFj5hsY
+DNr2FEa/wV1t02tM61GY741iUHaNoi/bumJmdhQe+m1zih2jWMrNOO+V8xay
+xmRhIP0tQjdTLWocxEhX9gxx2igGrUs+Wz4lhjafWaDEEWPXWl+mUvIYlv5B
+d9l3dgxzVLOn/abjULjrWSrUGkcda3nD6pZxBN0oTdaqHwdvlatiVOAEHhvG
+qWj+NoE2QwbFXV0CTdugHZGLntZV03LIlWDAiNsRxpYg/tBxbQ1zKcpysFHk
+KcU9rvFKxwYpjpeaaep9koL+0CeJRZtERHQ+feDeJG5Z5tHSRZO4L9bLVLcj
+EE+23EnzJ4jLjvbmOxDQNf2VpAEEJ5ykm0poBMyWK3usAgnWstll9m4EYTL9
+rSSEICHl5xdJPot/Sha+v0xwyixj+sswgtg+rvl4KsH6qJWHl90mMA1TDtet
+Ivj0Tfhy3h2ChbinaqcfEfRKR17fLibw8zxzrqaGINXtwfFD5QTaCje6PWoJ
+5NudgqPZBNNJLG5uA8FAe0rOkg6CuqojRfr9BI9iZn7p6CLQuZ7BCxgkYFh4
+bSvsIVDO0RSyBQRHbxlXHuQvdovion8SEdRcaHlFHyOoPjT7BUNKkGa0J4Um
+IfD6MKkiJARnhVkuBoseG9j+Zue/BFvtzgjq3hE4MCJ2NL1f7Cp23kydISgp
+yr++eo5giGnh5z1PoOehM+i7QMD2K9xp8pFgs4PwQ8Wi19epyeRyAh5Fdeaz
+/wPAFIDz
+      "]]}}},
+  AspectRatio->1,
+  Axes->True,
+  AxesOrigin->{0., 0.},
+  DisplayFunction:>$DisplayFunction,
+  Frame->True,
+  FrameLabel->{
+    FormBox["\"\"", TraditionalForm], 
+    FormBox["\"\"", TraditionalForm], 
+    FormBox["\"f(x), bias(x), and gain(x)\"", TraditionalForm], 
+    FormBox["\"\"", TraditionalForm]},
+  PlotRange->{{0., 1.}, {0., 1.}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{3.505744849708639*^9}]
+}, Open  ]]
+},
+PrintingStyleEnvironment->"Working",
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{1380, 838},
+WindowMargins->{{8, Automatic}, {Automatic, 3}},
+PrintingCopies->1,
+PrintingPageRange->{1, Automatic},
+PageHeaders->{{
+   Cell[
+    TextData[{
+      CounterBox["Page"]}], "PageNumber"], Inherited, 
+   Cell[
+    TextData[{
+      ValueBox["FileName"]}], "Header"]}, {
+   Cell[
+    TextData[{
+      ValueBox["FileName"]}], "Header"], Inherited, 
+   Cell[
+    TextData[{
+      CounterBox["Page"]}], "PageNumber"]}},
+PrintingOptions->{"PrintCellBrackets"->False,
+"PrintMultipleHorizontalPages"->False,
+"PrintRegistrationMarks"->False,
+"PrintingMargins"->{{54, 54}, {72, 72}}},
+PrivateNotebookOptions->{"ColorPalette"->{RGBColor, 128}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+CharacterEncoding->"MacintoshAutomaticEncoding",
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->"Default.nb",
+MacintoshSystemPageSetup -> \
+"00<0004/0B`000002?`;h_n7ogl9O@aS0fD5:0?l0080004/0B`000000]P2:001\n\
+0000I00000400`<300000BL?00400@PLon000000000006P801T1T00000000000\n\
+00000000004000000000000000000000"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[557, 20, 161, 7, 33, "Input"],
+Cell[721, 29, 264, 8, 109, "Input"],
+Cell[988, 39, 1345, 35, 195, "Input"],
+Cell[2336, 76, 1179, 31, 172, "Input"],
+Cell[3518, 109, 1179, 31, 172, "Input"],
+Cell[CellGroupData[{
+Cell[4722, 144, 207, 5, 33, "Input"],
+Cell[4932, 151, 4991, 92, 365, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

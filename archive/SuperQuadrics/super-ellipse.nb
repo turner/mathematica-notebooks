@@ -1,0 +1,649 @@
+(***********************************************************************
+
+                    Mathematica-Compatible Notebook
+
+This notebook can be used on any computer system with Mathematica 3.0,
+MathReader 3.0, or any compatible application. The data for the notebook 
+starts with the line of stars above.
+
+To get the notebook into a Mathematica-compatible application, do one of 
+the following:
+
+* Save the data starting with the line of stars above into a file
+  with a name ending in .nb, then open the file inside the application;
+
+* Copy the data starting with the line of stars above to the
+  clipboard, then use the Paste menu command inside the application.
+
+Data for notebooks contains only printable 7-bit ASCII and can be
+sent directly in email or through ftp in text mode.  Newlines can be
+CR, LF or CRLF (Unix, Macintosh or MS-DOS style).
+
+NOTE: If you modify the data for this notebook not in a Mathematica-
+compatible application, you must delete the line below containing the 
+word CacheID, otherwise Mathematica-compatible applications may try to 
+use invalid cache data.
+
+For more information on notebooks and Mathematica-compatible 
+applications, contact Wolfram Research:
+  web: http://www.wolfram.com
+  email: info@wolfram.com
+  phone: +1-217-398-0700 (U.S.)
+
+Notebook reader applications are available free of charge from 
+Wolfram Research.
+***********************************************************************)
+
+(*CacheID: 232*)
+
+
+(*NotebookFileLineBreakTest
+NotebookFileLineBreakTest*)
+(*NotebookOptionsPosition[     18695,        596]*)
+(*NotebookOutlinePosition[     19611,        627]*)
+(*  CellTagsIndexPosition[     19567,        623]*)
+(*WindowFrame->Normal*)
+
+
+
+Notebook[{
+Cell[BoxData[
+    \(<< "\<Graphics`ImplicitPlot`\>"\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(a = 4; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(b = 2; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(n = 8; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(\(ImplicitPlot[x\^n\/a\^n + y\^n\/b\^n == 1, {x, \(-a\), a}]; \)\)], 
+  "Input",
+  AspectRatioFixed->True],
+
+Cell[GraphicsData["PostScript", "\<\
+%!
+%%Creator: Mathematica
+%%AspectRatio: .5  
+MathPictureStart
+%% Graphics
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+0.5 0.119048 0.25 0.119048 [
+[(-4)] .02381  .25  0 2 Msboxa
+[(-2)] .2619  .25  0 2 Msboxa
+[(2)] .7381  .25  0 2 Msboxa
+[(4)] .97619  .25  0 2 Msboxa
+[(-2)] .4875  .0119  1 0 Msboxa
+[(-1)] .4875  .13095  1 0 Msboxa
+[(1)] .4875  .36905  1 0 Msboxa
+[(2)] .4875  .4881  1 0 Msboxa
+[ -0.001 -0.001 0 0 ]
+[ 1.001 .501  0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+[ ] 0 setdash
+0 g
+p
+p
+.002  w
+.02381  .25  m
+.02381  .25625  L
+s
+P
+[(-4)] .02381  .25  0 2 Mshowa
+p
+.002  w
+.2619  .25  m
+.2619  .25625  L
+s
+P
+[(-2)] .2619  .25  0 2 Mshowa
+p
+.002  w
+.7381  .25  m
+.7381  .25625  L
+s
+P
+[(2)] .7381  .25  0 2 Mshowa
+p
+.002  w
+.97619  .25  m
+.97619  .25625  L
+s
+P
+[(4)] .97619  .25  0 2 Mshowa
+p
+.001  w
+.07143  .25  m
+.07143  .25375  L
+s
+P
+p
+.001  w
+.11905  .25  m
+.11905  .25375  L
+s
+P
+p
+.001  w
+.16667  .25  m
+.16667  .25375  L
+s
+P
+p
+.001  w
+.21429  .25  m
+.21429  .25375  L
+s
+P
+p
+.001  w
+.30952  .25  m
+.30952  .25375  L
+s
+P
+p
+.001  w
+.35714  .25  m
+.35714  .25375  L
+s
+P
+p
+.001  w
+.40476  .25  m
+.40476  .25375  L
+s
+P
+p
+.001  w
+.45238  .25  m
+.45238  .25375  L
+s
+P
+p
+.001  w
+.54762  .25  m
+.54762  .25375  L
+s
+P
+p
+.001  w
+.59524  .25  m
+.59524  .25375  L
+s
+P
+p
+.001  w
+.64286  .25  m
+.64286  .25375  L
+s
+P
+p
+.001  w
+.69048  .25  m
+.69048  .25375  L
+s
+P
+p
+.001  w
+.78571  .25  m
+.78571  .25375  L
+s
+P
+p
+.001  w
+.83333  .25  m
+.83333  .25375  L
+s
+P
+p
+.001  w
+.88095  .25  m
+.88095  .25375  L
+s
+P
+p
+.001  w
+.92857  .25  m
+.92857  .25375  L
+s
+P
+p
+.002  w
+0 .25  m
+1 .25  L
+s
+P
+p
+.002  w
+.5  .0119  m
+.50625  .0119  L
+s
+P
+[(-2)] .4875  .0119  1 0 Mshowa
+p
+.002  w
+.5  .13095  m
+.50625  .13095  L
+s
+P
+[(-1)] .4875  .13095  1 0 Mshowa
+p
+.002  w
+.5  .36905  m
+.50625  .36905  L
+s
+P
+[(1)] .4875  .36905  1 0 Mshowa
+p
+.002  w
+.5  .4881  m
+.50625  .4881  L
+s
+P
+[(2)] .4875  .4881  1 0 Mshowa
+p
+.001  w
+.5  .03571  m
+.50375  .03571  L
+s
+P
+p
+.001  w
+.5  .05952  m
+.50375  .05952  L
+s
+P
+p
+.001  w
+.5  .08333  m
+.50375  .08333  L
+s
+P
+p
+.001  w
+.5  .10714  m
+.50375  .10714  L
+s
+P
+p
+.001  w
+.5  .15476  m
+.50375  .15476  L
+s
+P
+p
+.001  w
+.5  .17857  m
+.50375  .17857  L
+s
+P
+p
+.001  w
+.5  .20238  m
+.50375  .20238  L
+s
+P
+p
+.001  w
+.5  .22619  m
+.50375  .22619  L
+s
+P
+p
+.001  w
+.5  .27381  m
+.50375  .27381  L
+s
+P
+p
+.001  w
+.5  .29762  m
+.50375  .29762  L
+s
+P
+p
+.001  w
+.5  .32143  m
+.50375  .32143  L
+s
+P
+p
+.001  w
+.5  .34524  m
+.50375  .34524  L
+s
+P
+p
+.001  w
+.5  .39286  m
+.50375  .39286  L
+s
+P
+p
+.001  w
+.5  .41667  m
+.50375  .41667  L
+s
+P
+p
+.001  w
+.5  .44048  m
+.50375  .44048  L
+s
+P
+p
+.001  w
+.5  .46429  m
+.50375  .46429  L
+s
+P
+p
+.002  w
+.5  0 m
+.5  .5  L
+s
+P
+P
+0 0 m
+1 0 L
+1 .5  L
+0 .5  L
+closepath
+clip
+newpath
+p
+p
+p
+.004  w
+.02381  .21633  m
+.02788  .08035  L
+.04004  .05058  L
+.06006  .03339  L
+.08761  .02296  L
+.12221  .01693  L
+.16328  .01382  L
+.21011  .01247  L
+.2619  .01202  L
+.31777  .01192  L
+.37675  .01191  L
+.43784  .0119  L
+.5  .0119  L
+.56216  .0119  L
+.62325  .01191  L
+.68223  .01192  L
+.7381  .01202  L
+.78989  .01247  L
+.83672  .01382  L
+.87779  .01693  L
+.91239  .02296  L
+.93994  .03339  L
+.95996  .05058  L
+.97212  .08035  L
+.97619  .21633  L
+s
+P
+p
+.004  w
+.02381  .28367  m
+.02788  .41965  L
+.04004  .44942  L
+.06006  .46661  L
+.08761  .47704  L
+.12221  .48307  L
+.16328  .48618  L
+.21011  .48753  L
+.2619  .48798  L
+.31777  .48808  L
+.37675  .48809  L
+.43784  .4881  L
+.5  .4881  L
+.56216  .4881  L
+.62325  .48809  L
+.68223  .48808  L
+.7381  .48798  L
+.78989  .48753  L
+.83672  .48618  L
+.87779  .48307  L
+.91239  .47704  L
+.93994  .46661  L
+.95996  .44942  L
+.97212  .41965  L
+.97619  .28367  L
+s
+P
+P
+P
+% End of Graphics
+MathPictureEnd\
+\>"], "Graphics",
+  Evaluatable->False,
+  AspectRatioFixed->True,
+  ImageSize->{286, 143},
+  ImageMargins->{{34, Inherited}, {Inherited, Inherited}},
+  ImageCache->GraphicsData["Bitmap", "\<\
+CF5dJ6E]HGAYHf4PAg9QL6QYHg<PAVmbKF5d0`40004N0000Sb000`400?l00000o`00003oo`3ooolO
+0?ooo`00o`3ooolO0?ooo`00o`3ooolO0?ooo`00SP3oool00`000000oooo0?ooo`2=0?ooo`00Q`3o
+ool3000000@0oooo00<000000?ooo`3oool0S@3oool008L0oooo00<000000?ooo`3oool0103oool0
+0`000000oooo0?ooo`2=0?ooo`00M@3ooolc000007H0oooo000]0?ooodP000004`3oool00`000000
+oooo0?ooo`030?ooo`030000003oool0oooo01L0ooooB000000^0?ooo`009@3oool8000005X0oooo
+00<000000?ooo`000000103oool00`000000oooo0?ooo`1O0?ooo`P000009P3oool00200oooo1@00
+001S0?ooo`030000003oool0oooo00<0oooo00<000000?ooo`3oool0I`3oool500000240oooo000L
+0?ooo`@00000KP3oool00`000000oooo0?ooo`1/0?ooo`@000007@3oool001P0oooo1000001b0?oo
+o`030000003oool0oooo0700oooo1000000I0?ooo`005P3oool2000007H0oooo00<000000?ooo`3o
+ool0M03oool2000001L0oooo000E0?ooo`030000003oool0oooo07H0oooo0P00001g0?ooo`030000
+003oool0oooo01@0oooo000D0?ooo`030000003oool0oooo07L0oooo00<000000?ooo`3oool0M`3o
+ool00`000000oooo0?ooo`0C0?ooo`004P3oool2000007X0oooo00<000000?ooo`3oool0N03oool2
+000001<0oooo000A0?ooo`030000003oool0oooo07X0oooo00<000000?ooo`3oool0NP3oool00`00
+0000oooo0?ooo`0@0?ooo`00403oool00`000000oooo0?ooo`1k0?ooo`030000003oool0oooo07/0
+oooo00<000000?ooo`3oool03`3oool00100oooo00<000000?ooo`3oool0N`3oool00`000000oooo
+0?ooo`1k0?ooo`030000003oool0oooo00l0oooo000?0?ooo`030000003oool0oooo07`0oooo0P00
+001m0?ooo`030000003oool0oooo00h0oooo000?0?ooo`030000003oool0oooo07`0oooo00<00000
+0?ooo`3oool0O03oool00`000000oooo0?ooo`0>0?ooo`003P3oool00`000000oooo0?ooo`1m0?oo
+o`030000003oool0oooo07`0oooo00<000000?ooo`3oool03P3oool000h0oooo00<000000?ooo`3o
+ool0O@3oool00`000000oooo0?ooo`1m0?ooo`030000003oool0oooo00d0oooo000>0?ooo`030000
+003oool0oooo07d0oooo00<000000?ooo`3oool0O@3oool00`000000oooo0?ooo`0=0?ooo`003@3o
+ool00`000000oooo0?ooo`1n0?ooo`030000003oool0oooo07h0oooo00<000000?ooo`3oool0303o
+ool000d0oooo00<000000?ooo`3oool0OP3oool00`000000oooo0?ooo`1n0?ooo`030000003oool0
+oooo00`0oooo000=0?ooo`030000003oool0oooo07h0oooo0P00001o0?ooo`030000003oool0oooo
+00`0oooo000=0?ooo`030000003oool0oooo07h0oooo00<000000?ooo`3oool0OP3oool00`000000
+oooo0?ooo`0<0?ooo`003@3oool00`000000oooo0?ooo`1n0?ooo`030000003oool0oooo07h0oooo
+00<000000?ooo`3oool0303oool000d0oooo00<000000?ooo`3oool0OP3oool00`000000oooo0?oo
+o`1n0?ooo`030000003oool0oooo00`0oooo000=0?ooo`030000003oool0oooo07h0oooo00<00000
+0?ooo`3oool0OP3oool00`000000oooo0?ooo`0<0?ooo`003@3oool00`000000oooo0?ooo`1n0?oo
+o`030000003oool0oooo07h0oooo00<000000?ooo`3oool0303oool000d0oooo00<000000?ooo`3o
+ool0OP3oool2000007l0oooo00<000000?ooo`3oool0303oool000d0oooo00<000000?ooo`3oool0
+OP3oool00`000000oooo0?ooo`1n0?ooo`030000003oool0oooo00`0oooo000=0?ooo`030000003o
+ool0oooo07h0oooo00<000000?ooo`3oool0OP3oool00`000000oooo0?ooo`0<0?ooo`003@3oool0
+0`000000oooo0?ooo`1n0?ooo`030000003oool0oooo07h0oooo00<000000?ooo`3oool0303oool0
+00d0oooo00<000000?ooo`3oool0OP3oool00`000000oooo0?ooo`1n0?ooo`030000003oool0oooo
+00`0oooo000=0?ooo`030000003oool0oooo07H0oooo1@0000030?ooo`030000003oool0oooo07h0
+oooo00<000000?ooo`3oool0303oool000d0oooo00<000000?ooo`3oool0N03oool00`000000oooo
+0?ooo`030?ooo`030000003oool0oooo07h0oooo00<000000?ooo`3oool0303oool000d0oooo00<0
+00000?ooo`3oool0LP3oool3000000<0oooo00<000000?ooo`3oool00`3oool3000007h0oooo00<0
+00000?ooo`3oool0303oool000d0oooo00<000000?ooo`3oool0N03oool00`000000oooo0?ooo`03
+0?ooo`030000003oool0oooo07h0oooo00<000000?ooo`3oool0303oool000d0oooo00<000000?oo
+o`3oool0N03oool00`000000oooo0?ooo`030?ooo`030000003oool0oooo07h0oooo00<000000?oo
+o`3oool0303oool000d0oooo00<000000?ooo`3oool0M`3oool2000000D0oooo00<000000?ooo`3o
+ool0OP3oool00`000000oooo0?ooo`0<0?ooo`003@3oool00`000000oooo0?ooo`1n0?ooo`030000
+003oool0oooo07h0oooo00<000000?ooo`3oool0303oool000`0oooo00<000000?ooo`3oool0O`3o
+ool00`000000oooo0?ooo`1o0?ooo`030000003oool0oooo00/0oooo000<0?ooo`030000003oool0
+oooo07l0oooo0P0000200?ooo`030000003oool0oooo00/0oooo000<0?ooo`030000003oool0oooo
+07l0oooo00<000000?ooo`3oool0O`3oool00`000000oooo0?ooo`0;0?ooo`00303oool00`000000
+oooo0?ooo`1o0?ooo`030000003oool0oooo07l0oooo00<000000?ooo`3oool02`3oool000`0oooo
+00<000000?ooo`3oool0O`3oool00`000000oooo0?ooo`1o0?ooo`030000003oool0oooo00/0oooo
+000<0?ooo`030000003oool0oooo07l0oooo00<000000?ooo`3oool0O`3oool00`000000oooo0?oo
+o`0;0?ooo`00303oool00`000000oooo0?ooo`1o0?ooo`030000003oool0oooo07l0oooo00<00000
+0?ooo`3oool02`3oool000`0oooo00<000000?ooo`3oool0O`3oool00`000000oooo0?ooo`1o0?oo
+o`030000003oool0oooo00/0oooo000<0?ooo`030000003oool0oooo07l0oooo0P0000200?ooo`03
+0000003oool0oooo00/0oooo000<0?ooo`030000003oool0oooo07l0oooo00<000000?ooo`3oool0
+O`3oool00`000000oooo0?ooo`0;0?ooo`00303oool00`000000oooo0?ooo`1o0?ooo`030000003o
+ool0oooo07l0oooo00<000000?ooo`3oool02`3oool000`0oooo00<000000?ooo`3oool0O`3oool0
+0`000000oooo0?ooo`1o0?ooo`030000003oool0oooo00/0oooo000<0?ooo`030000003oool0oooo
+07l0oooo00<000000?ooo`3oool0O`3oool00`000000oooo0?ooo`0;0?ooo`00303oool00`000000
+oooo00000002000003d0oooo0`00000m0?ooo`030000003oool0oooo03d0oooo0`00000n0?ooo`<0
+0000303oool000`0oooo00@000000?ooo`3oool00000?P3oool00`000000oooo0?ooo`0m0?ooo`80
+0000?P3oool00`000000oooo0?ooo`0o0?ooo`030000003oool0oooo00/0oooo00080?ooo`<00000
+00<0oooo0000000000000`00000h0?ooo`<000000`3oool00`000000oooo0?ooo`0l0?ooo`030000
+003oool0oooo03h0oooo00<000000?ooo`3oool0?03oool4000000`0oooo000<0?ooo`80000000<0
+oooo0000003oool0?P3oool00`000000oooo0?ooo`0l0?ooo`030000003oool0oooo03h0oooo00<0
+00000?ooo`3oool0?03oool00`000000oooo0000000=0?ooo`00303oool010000000oooo00000000
+000n0?ooo`030000003oool0000003d0oooo00<000000?ooo`3oool0?@3oool00`000000oooo0000
+000n0?ooo`8000003@3oool000`0oooo00@000000?ooo`3oool00000?`3oool00`000000oooo0?oo
+o`0l0?ooo`030000003oool0oooo03h0oooo00<000000?ooo`3oool0?P3oool00`000000oooo0?oo
+o`0;0?ooo`00SP3oool00`000000oooo0?ooo`2=0?ooo`00SP3oool00`000000oooo0?ooo`2=0?oo
+o`00SP3oool2000008h0oooo002>0?ooo`030000003oool0oooo08d0oooo002>0?ooo`030000003o
+ool0oooo08d0oooo002>0?ooo`030000003oool0oooo08d0oooo002>0?ooo`030000003oool0oooo
+08d0oooo002>0?ooo`030000003oool0oooo08d0oooo00060?ooool000004P0000070?ooo`00303o
+ool00`000000oooo0?ooo`0:0?ooo`030000003oool0oooo00X0oooo00<000000?ooo`3oool02P3o
+ool00`000000oooo0?ooo`0:0?ooo`030000003oool0oooo00X0oooo00<000000?ooo`3oool02P3o
+ool00`000000oooo0?ooo`0:0?ooo`030000003oool0oooo00X0oooo00<000000?ooo`3oool02P3o
+ool00`000000oooo0?ooo`0:0?ooo`030000003oool0oooo00X0oooo00<000000?ooo`3oool02P3o
+ool00`000000oooo0?ooo`0:0?ooo`030000003oool0oooo00X0oooo00<000000?ooo`3oool02P3o
+ool00`000000oooo0?ooo`0:0?ooo`030000003oool0oooo00X0oooo00<000000?ooo`3oool02P3o
+ool00`000000oooo0?ooo`0:0?ooo`030000003oool0oooo00X0oooo00<000000?ooo`3oool02`3o
+ool000`0oooo00<000000?ooo`3oool02P3oool00`000000oooo0?ooo`0:0?ooo`030000003oool0
+oooo00X0oooo00<000000?ooo`3oool02P3oool00`000000oooo0?ooo`0:0?ooo`030000003oool0
+oooo00X0oooo00<000000?ooo`3oool02P3oool00`000000oooo0?ooo`0:0?ooo`030000003oool0
+oooo00X0oooo00<000000?ooo`3oool02P3oool00`000000oooo0?ooo`0:0?ooo`030000003oool0
+oooo00X0oooo00<000000?ooo`3oool02P3oool00`000000oooo0?ooo`0:0?ooo`030000003oool0
+oooo00X0oooo00<000000?ooo`3oool02P3oool00`000000oooo0?ooo`0:0?ooo`030000003oool0
+oooo00X0oooo00<000000?ooo`3oool02P3oool00`000000oooo0?ooo`0:0?ooo`030000003oool0
+oooo00/0oooo002>0?ooo`030000003oool0oooo08d0oooo002>0?ooo`030000003oool0oooo08d0
+oooo002>0?ooo`030000003oool0oooo08d0oooo002>0?ooo`030000003oool0oooo08d0oooo002>
+0?ooo`800000SP3oool008h0oooo00<000000?ooo`3oool0S@3oool008h0oooo00<000000?ooo`3o
+ool0S@3oool000`0oooo00<000000?ooo`3oool0O`3oool00`000000oooo0?ooo`1o0?ooo`030000
+003oool0oooo00/0oooo000<0?ooo`030000003oool0oooo07l0oooo00<000000?ooo`3oool0O`3o
+ool00`000000oooo0?ooo`0;0?ooo`00303oool00`000000oooo0?ooo`1o0?ooo`030000003oool0
+oooo07l0oooo00<000000?ooo`3oool02`3oool000`0oooo00<000000?ooo`3oool0O`3oool20000
+0800oooo00<000000?ooo`3oool02`3oool000`0oooo00<000000?ooo`3oool0O`3oool00`000000
+oooo0?ooo`1o0?ooo`030000003oool0oooo00/0oooo000<0?ooo`030000003oool0oooo07l0oooo
+00<000000?ooo`3oool0O`3oool00`000000oooo0?ooo`0;0?ooo`00303oool00`000000oooo0?oo
+o`1o0?ooo`030000003oool0oooo07l0oooo00<000000?ooo`3oool02`3oool000`0oooo00<00000
+0?ooo`3oool0O`3oool00`000000oooo0?ooo`1o0?ooo`030000003oool0oooo00/0oooo000<0?oo
+o`030000003oool0oooo07l0oooo00<000000?ooo`3oool0O`3oool00`000000oooo0?ooo`0;0?oo
+o`00303oool00`000000oooo0?ooo`1o0?ooo`030000003oool0oooo07l0oooo00<000000?ooo`3o
+ool02`3oool000`0oooo00<000000?ooo`3oool0O`3oool200000800oooo00<000000?ooo`3oool0
+2`3oool000`0oooo00<000000?ooo`3oool0O`3oool00`000000oooo0?ooo`1o0?ooo`030000003o
+ool0oooo00/0oooo000<0?ooo`030000003oool0oooo07l0oooo00<000000?ooo`3oool0O`3oool0
+0`000000oooo0?ooo`0;0?ooo`00303oool00`000000oooo0?ooo`1o0?ooo`030000003oool0oooo
+07l0oooo00<000000?ooo`3oool02`3oool000`0oooo00<000000?ooo`3oool0O`3oool00`000000
+oooo0?ooo`1o0?ooo`030000003oool0oooo00/0oooo000<0?ooo`030000003oool0oooo07l0oooo
+00<000000?ooo`3oool0O`3oool00`000000oooo0?ooo`0;0?ooo`00303oool00`000000oooo0?oo
+o`1o0?ooo`800000P03oool00`000000oooo0?ooo`0;0?ooo`00303oool00`000000oooo0?ooo`1o
+0?ooo`030000003oool0oooo07l0oooo00<000000?ooo`3oool02`3oool000`0oooo00<000000?oo
+o`3oool0O`3oool00`000000oooo0?ooo`1o0?ooo`030000003oool0oooo00/0oooo000=0?ooo`03
+0000003oool0oooo07h0oooo00<000000?ooo`3oool0OP3oool00`000000oooo0?ooo`0<0?ooo`00
+3@3oool00`000000oooo0?ooo`1n0?ooo`030000003oool0oooo07h0oooo00<000000?ooo`3oool0
+303oool000d0oooo00<000000?ooo`3oool0MP3oool5000000<0oooo00<000000?ooo`3oool0OP3o
+ool00`000000oooo0?ooo`0<0?ooo`003@3oool00`000000oooo0?ooo`1h0?ooo`030000003oool0
+oooo00<0oooo00<000000?ooo`3oool0OP3oool00`000000oooo0?ooo`0<0?ooo`003@3oool00`00
+0000oooo0?ooo`1h0?ooo`030000003oool0oooo00<0oooo0`00001n0?ooo`030000003oool0oooo
+00`0oooo000=0?ooo`030000003oool0oooo07P0oooo00<000000?ooo`3oool00`3oool00`000000
+oooo0?ooo`1n0?ooo`030000003oool0oooo00`0oooo000=0?ooo`030000003oool0oooo07P0oooo
+00<000000?ooo`3oool00`3oool00`000000oooo0?ooo`1n0?ooo`030000003oool0oooo00`0oooo
+000=0?ooo`030000003oool0oooo07L0oooo0P0000050?ooo`030000003oool0oooo07h0oooo00<0
+00000?ooo`3oool0303oool000d0oooo00<000000?ooo`3oool0OP3oool00`000000oooo0?ooo`1n
+0?ooo`030000003oool0oooo00`0oooo000=0?ooo`030000003oool0oooo07h0oooo00<000000?oo
+o`3oool0OP3oool00`000000oooo0?ooo`0<0?ooo`003@3oool00`000000oooo0?ooo`1n0?ooo`80
+0000O`3oool00`000000oooo0?ooo`0<0?ooo`003@3oool00`000000oooo0?ooo`1n0?ooo`030000
+003oool0oooo07h0oooo00<000000?ooo`3oool0303oool000d0oooo00<000000?ooo`3oool0OP3o
+ool00`000000oooo0?ooo`1n0?ooo`030000003oool0oooo00`0oooo000=0?ooo`030000003oool0
+oooo07h0oooo00<000000?ooo`3oool0OP3oool00`000000oooo0?ooo`0<0?ooo`003@3oool00`00
+0000oooo0?ooo`1n0?ooo`030000003oool0oooo07h0oooo00<000000?ooo`3oool0303oool000d0
+oooo00<000000?ooo`3oool0OP3oool00`000000oooo0?ooo`1n0?ooo`030000003oool0oooo00`0
+oooo000=0?ooo`030000003oool0oooo07h0oooo00<000000?ooo`3oool0OP3oool00`000000oooo
+0?ooo`0<0?ooo`003@3oool00`000000oooo0?ooo`1n0?ooo`800000O`3oool00`000000oooo0?oo
+o`0<0?ooo`003@3oool00`000000oooo0?ooo`1n0?ooo`030000003oool0oooo07h0oooo00<00000
+0?ooo`3oool0303oool000d0oooo00<000000?ooo`3oool0OP3oool00`000000oooo0?ooo`1n0?oo
+o`030000003oool0oooo00`0oooo000>0?ooo`030000003oool0oooo07d0oooo00<000000?ooo`3o
+ool0O@3oool00`000000oooo0?ooo`0=0?ooo`003P3oool00`000000oooo0?ooo`1m0?ooo`030000
+003oool0oooo07d0oooo00<000000?ooo`3oool03@3oool000h0oooo00<000000?ooo`3oool0O@3o
+ool00`000000oooo0?ooo`1l0?ooo`030000003oool0oooo00h0oooo000?0?ooo`030000003oool0
+oooo07`0oooo0P00001m0?ooo`030000003oool0oooo00h0oooo000?0?ooo`030000003oool0oooo
+07`0oooo00<000000?ooo`3oool0O03oool00`000000oooo0?ooo`0>0?ooo`00403oool00`000000
+oooo0?ooo`1k0?ooo`030000003oool0oooo07/0oooo00<000000?ooo`3oool03`3oool00100oooo
+00<000000?ooo`3oool0N`3oool00`000000oooo0?ooo`1k0?ooo`030000003oool0oooo00l0oooo
+000A0?ooo`030000003oool0oooo07X0oooo00<000000?ooo`3oool0NP3oool00`000000oooo0?oo
+o`0@0?ooo`004P3oool00`000000oooo0?ooo`1i0?ooo`030000003oool0oooo07T0oooo00<00000
+0?ooo`3oool04@3oool001<0oooo0P00001i0?ooo`030000003oool0oooo07L0oooo0P00000D0?oo
+o`005@3oool00`000000oooo0?ooo`1f0?ooo`800000M`3oool00`000000oooo0?ooo`0D0?ooo`00
+5P3oool2000007H0oooo00<000000?ooo`3oool0M03oool2000001L0oooo000H0?ooo`@00000LP3o
+ool00`000000oooo0?ooo`1`0?ooo`@000006@3oool001`0oooo1000001^0?ooo`030000003oool0
+oooo06`0oooo1000000M0?ooo`00803oool500000680oooo0`0000040?ooo`030000003oool0oooo
+06L0oooo1@00000Q0?ooo`009@3oool8000005X0oooo00<000000?ooo`3oool0103oool00`000000
+oooo0?ooo`1O0?ooo`P000009P3oool002d0oooo``00000^0?ooo`00R03oool00`000000oooo0?oo
+o`030?ooo`030000003oool0oooo08d0oooo00270?ooo`030000003oool0000000@0oooo00<00000
+0?ooo`3oool0S@3oool008P0oooo00<000000?ooo`3oool00`3oool00`000000oooo0?ooo`2=0?oo
+o`00SP3oool00`000000oooo0?ooo`2=0?ooo`00o`3ooolO0?ooo`00o`3ooolO0?ooo`00\
+\>"],
+  ImageRangeCache->{{{0, 285}, {142, 0}} -> {-4.38473, -2.18467, 0.0307701, 
+  0.0307701}}]
+}, Open  ]]
+},
+FrontEndVersion->"Microsoft Windows 3.0",
+ScreenRectangle->{{0, 1024}, {0, 712}},
+WindowToolbars->{},
+CellGrouping->Automatic,
+WindowSize->{496, 604},
+WindowMargins->{{40, Automatic}, {Automatic, 5}},
+PrivateNotebookOptions->{"ColorPalette"->{RGBColor, 128}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+CharacterEncoding->"MacintoshAutomaticEncoding"
+]
+
+
+(***********************************************************************
+Cached data follows.  If you edit this Notebook file directly, not using
+Mathematica, you must remove the line containing CacheID at the top of 
+the file.  The cache data will then be recreated when you save this file 
+from within Mathematica.
+***********************************************************************)
+
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+
+(*NotebookFileOutline
+Notebook[{
+Cell[1709, 49, 90, 2, 30, "Input"],
+Cell[1802, 53, 70, 2, 30, "Input"],
+Cell[1875, 57, 70, 2, 30, "Input"],
+Cell[1948, 61, 70, 2, 30, "Input"],
+
+Cell[CellGroupData[{
+Cell[2043, 67, 126, 3, 42, "Input"],
+Cell[2172, 72, 16507, 521, 151, 3768, 359, "GraphicsData", 
+"PostScript", "Graphics"]
+}, Open  ]]
+}
+]
+*)
+
+
+
+
+(***********************************************************************
+End of Mathematica Notebook file.
+***********************************************************************)
+

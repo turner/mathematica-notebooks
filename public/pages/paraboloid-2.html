@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Paraboloid.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Paraboloid.nb</p>
+<pre class="in"><code>theta = u * thetaMax;</code></pre>
+<pre class="in"><code>z = v * (zMax - zMin) + zMin;</code></pre>
+<pre class="in"><code>r = rMax * Sqrt[z / zMax];</code></pre>
+<pre class="in"><code>x = r * Cos[theta];</code></pre>
+<pre class="in"><code>y = r * Sin[theta];</code></pre>
+<pre class="in"><code>xyz = {x, y, z};</code></pre>
+<pre class="in"><code>dPdu = D[xyz, u];</code></pre>
+<pre class="in"><code>dPdv = D[xyz, v];</code></pre>
+<pre class="in"><code>CForm[xyz]</code></pre>
+<pre class="out">List(rMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u),rMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Sin(thetaMax*u),v*(zMax - zMin) + zMin)</pre>
+<pre class="in"><code>CForm[dPdu]</code></pre>
+<pre class="out">List(-(rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Sin(thetaMax*u)),rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u),0)</pre>
+<pre class="in"><code>CForm[dPdv]</code></pre>
+<pre class="out">List((rMax*(zMax - zMin)*Cos(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)),(rMax*(zMax - zMin)*Sin(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)),zMax - zMin)</pre>
+<pre class="in"><code>mat = { { m00, m01, m02, m03 }, { m10, m11, m12, m13 }, { m20, m21, m22, m23 } };</code></pre>
+<pre class="in"><code>xyz&#x27; = mat . {x, y, z, 1};</code></pre>
+<pre class="in"><code>dPdu = D[xyz&#x27;, u];</code></pre>
+<pre class="in"><code>dPdv = D[xyz&#x27;, v];</code></pre>
+<pre class="in"><code>CForm[xyz&#x27;]</code></pre>
+<pre class="out">List(m03 + m02*(v*(zMax - zMin) + zMin) + m00*rMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u) + m01*rMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Sin(thetaMax*u),m13 + m12*(v*(zMax - zMin) + zMin) + m10*rMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u) + m11*rMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Sin(thetaMax*u),
+   m23 + m22*(v*(zMax - zMin) + zMin) + m20*rMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u) + m21*rMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Sin(thetaMax*u))</pre>
+<pre class="in"><code>CForm[dPdu]</code></pre>
+<pre class="out">List(m01*rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u) - m00*rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Sin(thetaMax*u),m11*rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u) - m10*rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Sin(thetaMax*u),
+   m21*rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u) - m20*rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Sin(thetaMax*u))</pre>
+<pre class="in"><code>CForm[dPdv]</code></pre>
+<pre class="out">List(m02*(zMax - zMin) + (m00*rMax*(zMax - zMin)*Cos(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)) + (m01*rMax*(zMax - zMin)*Sin(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)),
+   m12*(zMax - zMin) + (m10*rMax*(zMax - zMin)*Cos(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)) + (m11*rMax*(zMax - zMin)*Sin(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)),
+   m22*(zMax - zMin) + (m20*rMax*(zMax - zMin)*Cos(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)) + (m21*rMax*(zMax - zMin)*Sin(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)))</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cylinder.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Cylinder.nb</p>
+<h2>The uv parameterization for a cylinder.</h2>
+<pre class="in"><code>theta = u * thetamax</code></pre>
+<pre class="out">thetamax u</pre>
+<pre class="in"><code>x = radius *  Cos[theta]</code></pre>
+<pre class="out">radius Cos[thetamax u]</pre>
+<pre class="in"><code>y = radius *  Sin[theta]</code></pre>
+<pre class="out">radius Sin[thetamax u]</pre>
+<pre class="in"><code>z = zmin + v * (zmax-zmin)</code></pre>
+<pre class="out">v (zmax - zmin) + zmin</pre>
+<pre class="in"><code>P = { x, y, z }
+(*
+;[o]
+P = {x, y, z}</code></pre>
+<pre class="out">{radius Cos[thetamax u], radius Sin[thetamax u], v (zmax - zmin) + zmin}</pre>
+<h2>The partial derivatives.</h2>
+<h2>Partial P wrt u.</h2>
+<pre class="in"><code>partialU = D[P, u]</code></pre>
+<pre class="out">{-(radius thetamax Sin[thetamax u]), radius thetamax Cos[thetamax u], 0}</pre>
+<h2>Partial P wrt v.</h2>
+<pre class="in"><code>partialV = D[P, v]</code></pre>
+<pre class="message">General::spell1: Possible spelling error: new symbol name &quot;partialV&quot; is similar to existing symbol &quot;partialU&quot;.</pre>
+<pre class="out">{0, 0, zmax - zmin}</pre>
+<h2>SurfaceNormal</h2>
+<pre class="in"><code>SurfaceNormal = Cross[partialU, partialV]</code></pre>
+<pre class="out">Cross[{-(radius thetamax Sin[thetamax u]), radius thetamax Cos[thetamax u], 0}, {0, 0, zmax - zmin}]</pre>
+<h2>Generate C code.</h2>
+<pre class="in"><code>partialU</code></pre>
+<pre class="out">{-16 Pi Sin[Pi u], 16 Pi Cos[Pi u], 0}</pre>
+<pre class="in"><code>partialV</code></pre>
+<pre class="out">{0, 0, 25}</pre>
+<pre class="in"><code>CForm[SurfaceNormal]
+(*
+;[o]
+SurfaceNormal</code></pre>
+<pre class="out">Cross(List(-(radius*thetamax*Sin(thetamax*u)),radius*thetamax*Cos(thetamax*u),0),List(0,0,zmax - zmin))</pre>
+<h2>Various renderings</h2>
+<h3>Set variables.</h3>
+<pre class="in"><code>radius=16</code></pre>
+<pre class="out">16</pre>
+<pre class="in"><code>zmax=25</code></pre>
+<pre class="out">25</pre>
+<pre class="in"><code>zmin=-25</code></pre>
+<pre class="out">-25</pre>
+<pre class="in"><code>thetamax=2Pi</code></pre>
+<pre class="out">2 Pi</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f01"><img src="../figures/cylinder-2-01.svg" alt="Figure 1"></figure>
+<h3>Set variables.</h3>
+<pre class="in"><code>zmax=0</code></pre>
+<pre class="out">0</pre>
+<pre class="in"><code>zmin=-25</code></pre>
+<pre class="out">-25</pre>
+<pre class="in"><code>thetamax=Pi</code></pre>
+<pre class="out">Pi</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f02"><img src="../figures/cylinder-2-02.svg" alt="Figure 2"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

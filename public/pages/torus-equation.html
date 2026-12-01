@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Torus equation</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Torus equation</p>
+<pre class="in"><code>x = ox + dx*t;</code></pre>
+<pre class="in"><code>y = oy + dy*t;</code></pre>
+<pre class="in"><code>z = oz + dz*t;</code></pre>
+<pre class="in"><code>torus = (x*x + y*y + z*z - (R*R + r*r))*(x*x + y*y + z*z - (R*R + r*r)) - 4R*R(r*r - z*z)</code></pre>
+<pre class="out">    2   2              2       2    2              2              2              2 2
+-4 R  (r  - (oz + dz t) ) + (-R  - r  + (ox + dx t)  + (oy + dy t)  + (oz + dz t) )</pre>
+<pre class="in"><code>dtorus = D[torus, t]</code></pre>
+<pre class="out">   2                                                                                2    2              2              2              2
+8 R  dz (oz + dz t) + 2 (2 dx (ox + dx t) + 2 dy (oy + dy t) + 2 dz (oz + dz t)) (-R  - r  + (ox + dx t)  + (oy + dy t)  + (oz + dz t) )</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

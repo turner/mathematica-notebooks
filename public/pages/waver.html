@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>waver.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">waver.nb</p>
+<pre class="in"><code>Bias[p_, b_] := p/((1./b - 2.)*(1. - p) + 1.)</code></pre>
+<pre class="in"><code>Gain[p_, g_] := 
+If[p &lt; .5, 
+Return[p/((1./g - 2.)*(1. - 2.*p) + 1.)], 
+Return[((1./g - 2.)*(1. - 2.*p) - p)/((1./g - 2.)*(1. - 2.*p) - 1.)]
+]</code></pre>
+<pre class="in"><code>PositiveSine[s_] := (1. + Sin[2 * Pi * s]) / 2.</code></pre>
+<pre class="in"><code>AbsSine[s_] := Abs[ Sin[2 * Pi * s] ]</code></pre>
+<pre class="in"><code>PowSine[s_] := Abs[ Sin[2 * Pi * s] * Sin[2 * Pi * s] ]</code></pre>
+<pre class="in"><code>sinPlot = 
+  Plot[ Sin[2 * Pi * x], {x, 0., 1.}, 
+  AspectRatio -&gt; 1,  
+    AxesOrigin -&gt; {0., 0.},  
+    PlotStyle
+       -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } ,  
+    PlotRange -&gt; {{0., 1.}, {-1., 1.}},  
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;sin(x)&quot;</span>, <span class="str">&quot;&quot;</span> },  
+    Frame -&gt; True, FrameTicks -&gt; None,  
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[sinPlot, DisplayFunction :&gt; $DisplayFunction];</code></pre>
+<figure id="f01"><img src="../figures/waver-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>lowGainSinPlot = 
+  Plot[ Gain[ PositiveSine[x] , .15], {x, 0., 1.},  
+    AspectRatio -&gt; 1, 
+  AxesOrigin -&gt; {0., .5},  
+    PlotStyle
+       -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } ,  
+    PlotRange -&gt; {{0., 1.}, {0., 1.}},  
+    FrameLabel
+       -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, 
+        <span class="str">&quot;gain(sin(x),.8) - blue, gain(sin(x),.1) - red&quot;</span>, <span class="str">&quot;&quot;</span> },    
+  Frame -&gt; True, FrameTicks -&gt; None,  
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>highGainSinPlot = 
+  Plot[ Gain[ PositiveSine[x] , .85], {x, 0., 1.},  
+    AspectRatio -&gt; 1, 
+  AxesOrigin -&gt; {0., .5},  
+    PlotStyle
+       -&gt; { { Thickness[.01], RGBColor[0.0, 0.0, 1.0] } } ,  
+    PlotRange -&gt; {{0., 1.}, {0., 1.}},  
+    FrameLabel
+       -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, 
+        <span class="str">&quot;gain(sin(x),.8) - blue, gain(sin(x),.1) - red&quot;</span>, <span class="str">&quot;&quot;</span> },    
+  Frame -&gt; True, FrameTicks -&gt; None,  
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[lowGainSinPlot, highGainSinPlot, DisplayFunction :&gt; $DisplayFunction];</code></pre>
+<figure id="f02"><img src="../figures/waver-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>lowBiasSinPlot = 
+  Plot[ Bias[ PositiveSine[x] , .1], {x, 0., 2.},  
+    AspectRatio -&gt; .5, 
+  AxesOrigin -&gt; {0., .5},  
+    PlotStyle
+       -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } ,  
+    PlotRange -&gt; {{0., 2.}, {0., 1.}},  
+    FrameLabel
+       -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, 
+        <span class="str">&quot;bias(sin(x),.8) - blue, bias(sin(x),.1) - red&quot;</span>, <span class="str">&quot;&quot;</span> },    
+  Frame -&gt; True, FrameTicks -&gt; None,  
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>highBiasSinPlot = 
+  Plot[ Bias[ PositiveSine[x] , .9], {x, 0., 2.},  
+    AspectRatio -&gt; .5, 
+  AxesOrigin -&gt; {0., .5},  
+    PlotStyle
+       -&gt; { { Thickness[.01], RGBColor[0.0, 0.0, 1.0] } } ,  
+    PlotRange -&gt; {{0., 2.}, {0., 1.}},  
+    FrameLabel
+       -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, 
+        <span class="str">&quot;bias(sin(x),.8) - blue, bias(sin(x),.1) - red&quot;</span>, <span class="str">&quot;&quot;</span> },    
+  Frame -&gt; True, FrameTicks -&gt; None,  
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[lowBiasSinPlot, highBiasSinPlot, DisplayFunction :&gt; $DisplayFunction];</code></pre>
+<figure id="f03"><img src="../figures/waver-03.svg" alt="Figure 3"></figure>
+<pre class="in"><code>absSinPlot = 
+  Plot[ AbsSine[x], {x, 0., 1.}, 
+  AspectRatio -&gt; 1,  
+    AxesOrigin -&gt; {0., 0.},  
+    PlotStyle
+       -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } ,  
+    PlotRange -&gt; {{0., 1.}, {-1., 1.}},  
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;abs(sin(x))&quot;</span>, <span class="str">&quot;&quot;</span> },  
+    Frame -&gt; True, FrameTicks -&gt; None,  
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[absSinPlot, DisplayFunction :&gt; $DisplayFunction];</code></pre>
+<figure id="f04"><img src="../figures/waver-04.svg" alt="Figure 4"></figure>
+<pre class="in"><code>powSinPlot = 
+  Plot[ PowSine[x], {x, 0., 1.}, 
+  AspectRatio -&gt; 1,  
+    AxesOrigin -&gt; {0., 0.},  
+    PlotStyle
+       -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } ,  
+    PlotRange -&gt; {{0., 1.}, {-1., 1.}},  
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;pow(sin(x), 2)&quot;</span>, <span class="str">&quot;&quot;</span> },    
+  Frame -&gt; True, FrameTicks -&gt; None,  
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[powSinPlot, DisplayFunction :&gt; $DisplayFunction];</code></pre>
+<figure id="f05"><img src="../figures/waver-05.svg" alt="Figure 5"></figure>
+<pre class="in"><code>lowGainPositiveSinPlot = 
+  Plot[ (2. * (Gain[ PositiveSine[x] , .15] - .5))
+        ^2, {x, 0., 1.}, 
+  AspectRatio -&gt; 1,  
+    AxesOrigin -&gt; {0., 0.},  
+    PlotStyle
+       -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } ,  
+    PlotRange -&gt; {{0., 1.}, {-1., 1.}},  
+    FrameLabel
+       -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, 
+        <span class="str">&quot;gain(sin(x),.8) - blue, gain(sin(x),.1) - red&quot;</span>, <span class="str">&quot;&quot;</span> },    
+  Frame -&gt; True, FrameTicks -&gt; None,  
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>highGainPositiveSinPlot = 
+  Plot[ 
+    (2. * (Gain[ PositiveSine[x] , .85] - .5))^2, 
+    {x, 0., 1.}, 
+  AspectRatio -&gt; 1, 
+  AxesOrigin -&gt; {0., 0.},    
+  PlotStyle
+       -&gt; { { Thickness[.01], RGBColor[0.0, 0.0, 1.0] } } ,  
+    PlotRange -&gt; {{0., 1.}, {-1., 1.}},  
+    FrameLabel
+       -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, 
+        <span class="str">&quot;gain(sin(x),.8) - blue, gain(sin(x),.1) - red&quot;</span>, <span class="str">&quot;&quot;</span> },    
+  Frame -&gt; True, FrameTicks -&gt; None,  
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[lowGainPositiveSinPlot, highGainPositiveSinPlot, DisplayFunction :&gt; $DisplayFunction];</code></pre>
+<figure id="f06"><img src="../figures/waver-06.svg" alt="Figure 6"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

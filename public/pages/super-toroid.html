@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>super-toroid.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">super-toroid.nb</p>
+<pre class="in"><code>&lt;&lt; <span class="str">&quot;Graphics`Graphics3D`&quot;</span></code></pre>
+<pre class="in"><code>sgn[j_] := -1. /; j &lt; 0.</code></pre>
+<pre class="in"><code>sgn[j_] := 0. /; j == 0.</code></pre>
+<pre class="in"><code>sgn[j_] := 1. /; j &gt; 0.</code></pre>
+<pre class="in"><code>c[w_, m_] := sgn[Cos[w]] Abs[Cos[w] ]^m</code></pre>
+<pre class="in"><code>s[w_, m_] := sgn[Sin[w]] Abs[Sin[w] ]^m</code></pre>
+<pre class="in"><code>ct[w_, m_, j_] := j + c[w, m]</code></pre>
+<pre class="in"><code>x = a1 ct[v, n, q] c[u, e];</code></pre>
+<pre class="in"><code>y = a2 ct[v, n, q] s[u, e];</code></pre>
+<pre class="in"><code>z = a3 s[v, n];</code></pre>
+<pre class="in"><code>a1 = 4.; a2 = 2.; a3 = 1.;</code></pre>
+<pre class="in"><code>n = .2; e = 1.; q = 2.;</code></pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {v, -π, π}, {u, -π, 
+    π}, PlotPoints -&gt; {20, 20}, Axes -&gt; False, 
+  Boxed -&gt; False];</code></pre>
+<figure id="f01"><img src="../figures/super-toroid-01.svg" alt="Figure 1"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

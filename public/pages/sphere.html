@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sphere</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Sphere</p>
+<h2>The uv parameterization for a sphere.</h2>
+<pre class="in"><code>phimin = ArcSin[zmin/radius]
+(*
+;[o]
+                 zmin
+phimin = ArcSin[------]
+                radius</code></pre>
+<pre class="out">        zmin
+ArcSin[------]
+       radius</pre>
+<pre class="in"><code>phimax = ArcSin[zmax/radius]
+(*
+;[o]
+                 zmax
+phimax = ArcSin[------]
+                radius</code></pre>
+<pre class="out">        zmax
+ArcSin[------]
+       radius</pre>
+<pre class="in"><code>phi = phimin + v * (phimax - phimin)
+(*
+;[o]
+phi = phimin + v (phimax - phimin)</code></pre>
+<pre class="out">           zmax             zmin              zmin
+v (ArcSin[------] - ArcSin[------]) + ArcSin[------]
+          radius           radius            radius</pre>
+<pre class="in"><code>theta = u * thetamax
+(*
+;[o]
+theta = u thetamax</code></pre>
+<pre class="out">thetamax u</pre>
+<pre class="in"><code>x = radius * Cos[theta] * Cos[phi]
+(*
+;[o]
+x = radius Cos[theta] Cos[phi]</code></pre>
+<pre class="out">                                      zmax             zmin              zmin
+radius Cos[thetamax u] Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]
+                                     radius           radius            radius</pre>
+<pre class="in"><code>y = radius * Sin[theta] * Cos[phi] 
+(*
+;[o]
+y = radius Sin[theta] Cos[phi]</code></pre>
+<pre class="out">                      zmax             zmin              zmin
+radius Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]] Sin[thetamax u]
+                     radius           radius            radius</pre>
+<pre class="in"><code>z = radius * Sin[phi]
+(*
+;[o]
+z = radius Sin[phi]</code></pre>
+<pre class="out">                      zmax             zmin              zmin
+radius Sin[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]
+                     radius           radius            radius</pre>
+<pre class="in"><code>P = { x, y, z }
+(*
+;[o]
+P = {x, y, z}</code></pre>
+<pre class="out">                                       zmax             zmin              zmin
+{radius Cos[thetamax u] Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]], 
+                                      radius           radius            radius
+ 
+                        zmax             zmin              zmin
+  radius Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]] Sin[thetamax u], 
+                       radius           radius            radius
+ 
+                        zmax             zmin              zmin
+  radius Sin[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]}
+                       radius           radius            radius</pre>
+<h2>The partial derivatives.</h2>
+<h2>Partial P wrt u.</h2>
+<pre class="in"><code>dPdu = D[P, u]</code></pre>
+<pre class="out">                                  zmax             zmin              zmin
+{-(radius thetamax Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]] Sin[thetamax u]), 
+                                 radius           radius            radius
+ 
+                                                 zmax             zmin              zmin
+  radius thetamax Cos[thetamax u] Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]], 0}
+                                                radius           radius            radius</pre>
+<h2>Partial P wrt v.</h2>
+<pre class="in"><code>dPdv = D[P, v]</code></pre>
+<pre class="message">General::spell1: Possible spelling error: new symbol name &quot;dPdv&quot; is similar to existing symbol &quot;dPdu&quot;.</pre>
+<pre class="out">                   zmax             zmin                                   zmax             zmin              zmin
+{-(radius (ArcSin[------] - ArcSin[------]) Cos[thetamax u] Sin[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]), 
+                  radius           radius                                 radius           radius            radius
+ 
+                    zmax             zmin                                   zmax             zmin              zmin
+  -(radius (ArcSin[------] - ArcSin[------]) Sin[thetamax u] Sin[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]), 
+                   radius           radius                                 radius           radius            radius
+ 
+                  zmax             zmin                   zmax             zmin              zmin
+  radius (ArcSin[------] - ArcSin[------]) Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]}
+                 radius           radius                 radius           radius            radius</pre>
+<h2>SurfaceNormal</h2>
+<pre class="in"><code>SurfaceNormal = Cross[dPdu, dPdv]</code></pre>
+<pre class="out">                                        zmax             zmin              zmin
+Cross[{-(radius thetamax Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]] Sin[thetamax u]), 
+                                       radius           radius            radius
+ 
+                                                  zmax             zmin              zmin
+   radius thetamax Cos[thetamax u] Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]], 0}, 
+                                                 radius           radius            radius
+ 
+                     zmax             zmin                                   zmax             zmin              zmin
+  {-(radius (ArcSin[------] - ArcSin[------]) Cos[thetamax u] Sin[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]), 
+                    radius           radius                                 radius           radius            radius
+ 
+                     zmax             zmin                                   zmax             zmin              zmin
+   -(radius (ArcSin[------] - ArcSin[------]) Sin[thetamax u] Sin[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]), 
+                    radius           radius                                 radius           radius            radius
+ 
+                   zmax             zmin                   zmax             zmin              zmin
+   radius (ArcSin[------] - ArcSin[------]) Cos[v (ArcSin[------] - ArcSin[------]) + ArcSin[------]]}]
+                  radius           radius                 radius           radius            radius</pre>
+<h2>Generate C code.</h2>
+<pre class="in"><code>CForm[dPdv]
+(*
+;[o]
+dPdv</code></pre>
+<pre class="out">List(-(radius*(ArcSin(zmax/radius) - ArcSin(zmin/radius))*Cos(thetamax*u)*
+      Sin(v*(ArcSin(zmax/radius) - ArcSin(zmin/radius)) + ArcSin(zmin/radius))),
+   -(radius*(ArcSin(zmax/radius) - ArcSin(zmin/radius))*Sin(thetamax*u)*
+      Sin(v*(ArcSin(zmax/radius) - ArcSin(zmin/radius)) + ArcSin(zmin/radius))),
+   radius*(ArcSin(zmax/radius) - ArcSin(zmin/radius))*Cos(v*(ArcSin(zmax/radius) - ArcSin(zmin/radius)) + ArcSin(zmin/radius)))</pre>
+<pre class="in"><code>CForm[dPdu]
+(*
+;[o]
+dPdu</code></pre>
+<pre class="out">List(-(radius*thetamax*Cos(v*(ArcSin(zmax/radius) - ArcSin(zmin/radius)) + ArcSin(zmin/radius))*Sin(thetamax*u)),
+   radius*thetamax*Cos(thetamax*u)*Cos(v*(ArcSin(zmax/radius) - ArcSin(zmin/radius)) + ArcSin(zmin/radius)),0)</pre>
+<pre class="in"><code>CForm[SurfaceNormal]
+(*
+;[o]
+SurfaceNormal</code></pre>
+<pre class="out">Cross(List(-(radius*thetamax*Cos(v*(ArcSin(zmax/radius) - ArcSin(zmin/radius)) + ArcSin(zmin/radius))*Sin(thetamax*u)),
+    radius*thetamax*Cos(thetamax*u)*Cos(v*(ArcSin(zmax/radius) - ArcSin(zmin/radius)) + ArcSin(zmin/radius)),0),
+   List(-(radius*(ArcSin(zmax/radius) - ArcSin(zmin/radius))*Cos(thetamax*u)*
+       Sin(v*(ArcSin(zmax/radius) - ArcSin(zmin/radius)) + ArcSin(zmin/radius))),
+    -(radius*(ArcSin(zmax/radius) - ArcSin(zmin/radius))*Sin(thetamax*u)*
+       Sin(v*(ArcSin(zmax/radius) - ArcSin(zmin/radius)) + ArcSin(zmin/radius))),
+    radius*(ArcSin(zmax/radius) - ArcSin(zmin/radius))*Cos(v*(ArcSin(zmax/radius) - ArcSin(zmin/radius)) + ArcSin(zmin/radius))))</pre>
+<h2>Various renderings</h2>
+<h3>Set variables.</h3>
+<pre class="in"><code>zmin=-10</code></pre>
+<pre class="out">-10</pre>
+<pre class="in"><code>zmax=10</code></pre>
+<pre class="out">10</pre>
+<pre class="in"><code>radius=10</code></pre>
+<pre class="out">10</pre>
+<pre class="in"><code>thetamax=2Pi</code></pre>
+<pre class="out">2 Pi</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f01"><img src="../figures/sphere-01.svg" alt="Figure 1"></figure>
+<h3>Set variables.</h3>
+<pre class="in"><code>zmin=-5</code></pre>
+<pre class="out">-5</pre>
+<pre class="in"><code>zmax=5</code></pre>
+<pre class="out">5</pre>
+<pre class="in"><code>thetamax=1.5Pi</code></pre>
+<pre class="out">1.5 Pi</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f02"><img src="../figures/sphere-02.svg" alt="Figure 2"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

@@ -1,0 +1,752 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[     17472,        742]
+NotebookOptionsPosition[     12652,        572]
+NotebookOutlinePosition[     13490,        600]
+CellTagsIndexPosition[     13447,        597]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[OutputFormData["\<\
+*)
+phimin = ArcSin[zmin/radius]
+(*\
+\>", "\<\
+                 zmin
+phimin = ArcSin[------]
+                radius\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+*)
+phimax = ArcSin[zmax/radius]
+(*\
+\>", "\<\
+                 zmax
+phimax = ArcSin[------]
+                radius\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+*)
+phi = phimin + v * (phimax - phimin)
+(*\
+\>", "\<\
+phi = phimin + v (phimax - phimin)\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+*)
+theta = u * thetamax
+(*\
+\>", "\<\
+theta = u thetamax\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+*)
+x = radius * Cos[theta] * Cos[phi]
+(*\
+\>", "\<\
+x = radius Cos[theta] Cos[phi]\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+*)
+y = radius * Sin[theta] * Cos[phi] 
+(*\
+\>", "\<\
+y = radius Sin[theta] Cos[phi]\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+*)
+z = radius * Sin[phi]
+(*\
+\>", "\<\
+z = radius Sin[phi]\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+*)
+P = { x, y, z }
+(*\
+\>", "\<\
+P = {x, y, z}\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["dPdu = D[P, u]", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData["0"], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["dPdv = D[P, v]", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"General", "::", "\<\"spell1\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"Possible spelling error: new symbol name \\\"\\!\\(dPdv\\)\
+\\\" is similar to existing symbol \\\"\\!\\(dPdu\\)\\\".\"\>"}]], "Message"],
+
+Cell[BoxData["0"], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["SurfaceNormal = Cross[dPdu, dPdv]", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{"0", "\[Cross]", "0"}]], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+Generate C code.\
+\>", "\<\
+Can't format cell.\
+\>"], "Section",
+ Evaluatable->False,
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+*)
+CForm[dPdv]
+(*\
+\>", "\<\
+dPdv\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+*)
+CForm[dPdu]
+(*\
+\>", "\<\
+dPdu\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[OutputFormData["\<\
+*)
+CForm[SurfaceNormal]
+(*\
+\>", "\<\
+SurfaceNormal\
+\>"], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Syntax", "::", "\<\"bktx\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\\"\\!\\(\\\"*\\\"\\)\\\" has extra \
+\\\"\\!\\(\\\")\\\"\\)\\\" after it.\\!\\(\\\"\\\\n\\\"\\)\"\>"}]], "Message"]
+}, Open  ]],
+
+Cell["zmin=-1; zmax=1; radius=1; thetamax=2Pi;", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Various renderings", "Section",
+ Evaluatable->False,
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[CellGroupData[{
+
+Cell["Set variables.", "Subsection",
+ Evaluatable->False,
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[CellGroupData[{
+
+Cell["zmin=-10", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{"-", "10"}]], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["zmax=10", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData["10"], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["radius=10", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData["10"], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["thetamax=2Pi", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{"2", " ", "\[Pi]"}]], "Output"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"ParametricPlot3D", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"x", ",", "y", ",", "z"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", "0", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"v", ",", "0", ",", "1"}], "}"}], ",", 
+   RowBox[{"PlotPoints", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"20", ",", "10"}], "}"}]}], ",", 
+   RowBox[{"Axes", "\[Rule]", "False"}], ",", 
+   RowBox[{"Boxed", "\[Rule]", "False"}]}], "]"}]], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ParametricPlot3D", "::", "\<\"pplr\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\!\\({x, y, z}\\) is not a list starting with three real \
+numbers at \\!\\({u, v}\\) = \\!\\({0.`, 0.`}\\).\"\>"}]], "Message"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ParametricPlot3D", "::", "\<\"pplr\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\!\\({x, y, z}\\) is not a list starting with three real \
+numbers at \\!\\({u, v}\\) = \\!\\({0.0526315789473684159`, 0.`}\\).\"\>"}]], \
+"Message"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ParametricPlot3D", "::", "\<\"pplr\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\!\\({x, y, z}\\) is not a list starting with three real \
+numbers at \\!\\({u, v}\\) = \\!\\({0.105263157894736836`, 0.`}\\).\"\>"}]], \
+"Message"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"General", "::", "\<\"stop\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"Further output of \\!\\(ParametricPlot3D :: \
+\\\"pplr\\\"\\) will be suppressed during this calculation.\"\>"}]], "Message"],
+
+Cell[GraphicsData["PostScript", "\<\
+%!
+%%Creator: Mathematica
+%%AspectRatio: 1.0855 
+MathPictureStart
+/Mabs {
+Mgmatrix idtransform
+Mtmatrix dtransform
+} bind def
+/Mabsadd { Mabs
+3 -1 roll add
+3 1 roll add
+exch } bind def
+%% Graphics3D
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+-0.0567234 1.16608 2.22045e-16 1.16608 [
+[ 0 0 0 0 ]
+[ 1 1.0855 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 0 m
+1 0 L
+1 1.0855 L
+0 1.0855 L
+closepath
+clip
+newpath
+% End of Graphics
+MathPictureEnd
+\
+\>"], "Graphics",
+ Evaluatable->False,
+ AspectRatioFixed->True,
+ ImageSize->{270, -294},
+ ImageMargins->{{37, 0}, {0, 0}},
+ ImageRegion->{{0, 1}, {0, 1}},
+ ImageCache->GraphicsData["CompressedBitmap", "\<\
+eJzzTSzJSM1NLMlMTlRwL0osyMhMLlZwyy8CCjEzMjAw8jEACQUGEPs/kAkl
+wIAfRICkActjFnU=\
+\>"],
+ ImageRangeCache->{{{0, 269}, {0, 0}} -> {-inf, nan, inf, inf}},
+ ImageCacheContents->"Empty"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Set variables.", "Subsection",
+ Evaluatable->False,
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[CellGroupData[{
+
+Cell["zmin=-5", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{"-", "5"}]], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["zmax=5", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData["5"], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["thetamax=1.5Pi", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData["4.71238898038468967`"], "Output"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"ParametricPlot3D", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"x", ",", "y", ",", "z"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", "0", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"v", ",", "0", ",", "1"}], "}"}], ",", 
+   RowBox[{"PlotPoints", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"20", ",", "10"}], "}"}]}], ",", 
+   RowBox[{"Axes", "\[Rule]", "False"}], ",", 
+   RowBox[{"Boxed", "\[Rule]", "False"}]}], "]"}]], "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ParametricPlot3D", "::", "\<\"pplr\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\!\\({x, y, z}\\) is not a list starting with three real \
+numbers at \\!\\({u, v}\\) = \\!\\({0.`, 0.`}\\).\"\>"}]], "Message"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ParametricPlot3D", "::", "\<\"pplr\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\!\\({x, y, z}\\) is not a list starting with three real \
+numbers at \\!\\({u, v}\\) = \\!\\({0.0526315789473684159`, 0.`}\\).\"\>"}]], \
+"Message"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ParametricPlot3D", "::", "\<\"pplr\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"\\!\\({x, y, z}\\) is not a list starting with three real \
+numbers at \\!\\({u, v}\\) = \\!\\({0.105263157894736836`, 0.`}\\).\"\>"}]], \
+"Message"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"General", "::", "\<\"stop\"\>"}], 
+  RowBox[{
+  ":", " "}], "\<\"Further output of \\!\\(ParametricPlot3D :: \
+\\\"pplr\\\"\\) will be suppressed during this calculation.\"\>"}]], "Message"],
+
+Cell[GraphicsData["PostScript", "\<\
+%!
+%%Creator: Mathematica
+%%AspectRatio: 1.0855 
+MathPictureStart
+/Mabs {
+Mgmatrix idtransform
+Mtmatrix dtransform
+} bind def
+/Mabsadd { Mabs
+3 -1 roll add
+3 1 roll add
+exch } bind def
+%% Graphics3D
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+-0.0567234 1.16608 2.22045e-16 1.16608 [
+[ 0 0 0 0 ]
+[ 1 1.0855 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 0 m
+1 0 L
+1 1.0855 L
+0 1.0855 L
+closepath
+clip
+newpath
+% End of Graphics
+MathPictureEnd
+\
+\>"], "Graphics",
+ Evaluatable->False,
+ AspectRatioFixed->True,
+ ImageSize->{303, -262},
+ ImageMargins->{{37, Inherited}, {Inherited, Inherited}},
+ ImageCache->GraphicsData["CompressedBitmap", "\<\
+eJzzTSzJSM1NLMlMTlRwL0osyMhMLlZwyy8CCjEzMjAw6jMACQUGEPs/kAkl
+wMAARICkAdEwFrc=\
+\>"],
+ ImageRangeCache->{{{0, 302}, {0, 0}} -> {-inf, nan, inf, inf}},
+ ImageCacheContents->"Empty"]
+}, Open  ]]
+}, Open  ]]
+},
+AutoGeneratedPackage->Automatic,
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{783, 776},
+WindowMargins->{{12, Automatic}, {Automatic, 13}},
+PrivateNotebookOptions->{"ColorPalette"->{RGBColor, 128}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+CharacterEncoding->"MacintoshAutomaticEncoding",
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->"Default.nb",
+MacintoshSystemPageSetup -> \
+"00<0001804P000000]P2:?oQon82n@960dL5:0?l0080001804P000000]P2:001\n\
+0000I00000400`<300000BL?00400@0000000000000006P801T1T00000000000\n\
+00000000000000000000000000000000"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[579, 22, 208, 10, 48, "Input",
+ InitializationCell->True],
+Cell[790, 34, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1043, 44, 208, 10, 48, "Input",
+ InitializationCell->True],
+Cell[1254, 56, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1507, 66, 182, 8, 31, "Input",
+ InitializationCell->True],
+Cell[1692, 76, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1945, 86, 150, 8, 31, "Input",
+ InitializationCell->True],
+Cell[2098, 96, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2351, 106, 176, 8, 31, "Input",
+ InitializationCell->True],
+Cell[2530, 116, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2783, 126, 177, 8, 31, "Input",
+ InitializationCell->True],
+Cell[2963, 136, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3216, 146, 152, 8, 31, "Input",
+ InitializationCell->True],
+Cell[3371, 156, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3624, 166, 140, 8, 31, "Input",
+ InitializationCell->True],
+Cell[3767, 176, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4020, 186, 84, 2, 27, "Input",
+ InitializationCell->True],
+Cell[4107, 190, 28, 0, 27, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4172, 195, 84, 2, 27, "Input",
+ InitializationCell->True],
+Cell[4259, 199, 239, 5, 20, "Message"],
+Cell[4501, 206, 28, 0, 27, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4566, 211, 103, 2, 27, "Input",
+ InitializationCell->True],
+Cell[4672, 215, 57, 1, 27, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4766, 221, 163, 7, 74, "Section",
+ Evaluatable->False,
+ InitializationCell->True],
+Cell[CellGroupData[{
+Cell[4954, 232, 127, 8, 31, "Input",
+ InitializationCell->True],
+Cell[5084, 242, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5337, 252, 127, 8, 31, "Input",
+ InitializationCell->True],
+Cell[5467, 262, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5720, 272, 145, 8, 31, "Input",
+ InitializationCell->True],
+Cell[5868, 282, 216, 5, 36, "Message"]
+}, Open  ]],
+Cell[6099, 290, 110, 2, 27, "Input",
+ InitializationCell->True]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6246, 297, 111, 3, 67, "Section",
+ Evaluatable->False,
+ InitializationCell->True],
+Cell[CellGroupData[{
+Cell[6382, 304, 110, 3, 34, "Subsection",
+ Evaluatable->False,
+ InitializationCell->True],
+Cell[CellGroupData[{
+Cell[6517, 311, 78, 2, 27, "Input",
+ InitializationCell->True],
+Cell[6598, 315, 46, 1, 27, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6681, 321, 77, 2, 27, "Input",
+ InitializationCell->True],
+Cell[6761, 325, 29, 0, 27, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6827, 330, 79, 2, 27, "Input",
+ InitializationCell->True],
+Cell[6909, 334, 29, 0, 27, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6975, 339, 82, 2, 27, "Input",
+ InitializationCell->True],
+Cell[7060, 343, 54, 1, 27, "Output"]
+}, Open  ]],
+Cell[7129, 347, 529, 15, 27, "Input",
+ InitializationCell->True],
+Cell[7661, 364, 238, 5, 20, "Message"],
+Cell[7902, 371, 259, 6, 20, "Message"],
+Cell[8164, 379, 258, 6, 20, "Message"],
+Cell[8425, 387, 225, 5, 20, "Message"],
+Cell[8653, 394, 914, 45, 20, 546, 34, "GraphicsData", "PostScript", "Graphics",
+ Evaluatable->False]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9604, 444, 110, 3, 34, "Subsection",
+ Evaluatable->False,
+ InitializationCell->True],
+Cell[CellGroupData[{
+Cell[9739, 451, 77, 2, 27, "Input",
+ InitializationCell->True],
+Cell[9819, 455, 45, 1, 27, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9901, 461, 76, 2, 27, "Input",
+ InitializationCell->True],
+Cell[9980, 465, 28, 0, 27, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10045, 470, 84, 2, 27, "Input",
+ InitializationCell->True],
+Cell[10132, 474, 47, 0, 27, "Output"]
+}, Open  ]],
+Cell[10194, 477, 529, 15, 27, "Input",
+ InitializationCell->True],
+Cell[10726, 494, 238, 5, 20, "Message"],
+Cell[10967, 501, 259, 6, 20, "Message"],
+Cell[11229, 509, 258, 6, 20, "Message"],
+Cell[11490, 517, 225, 5, 20, "Message"],
+Cell[11718, 524, 906, 44, 20, 546, 34, "GraphicsData", "PostScript", \
+"Graphics",
+ Evaluatable->False]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

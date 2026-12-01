@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loop Freq. Content.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Loop Freq. Content.nb</p>
+<pre class="in"><code>&lt;&lt; <span class="str">&quot;Statistics`DescriptiveStatistics`&quot;</span></code></pre>
+<pre class="in"><code>&lt;&lt; <span class="str">&quot;DiscreteMath`Permutations`&quot;</span></code></pre>
+<pre class="in"><code>BasisZero[t_] := ((1. - t) (1. - t))/2.</code></pre>
+<pre class="in"><code>BasisOne[t_] := 0.5 + t - t t</code></pre>
+<pre class="in"><code>BasisTwo[t_] := (t t)/2.</code></pre>
+<pre class="in"><code>FlipFlop[f_] := If[Mod[f, 2] == 0, -1., 1.]</code></pre>
+<pre class="in"><code>theSize = 16;</code></pre>
+<pre class="in"><code>GradientArray = Table[FlipFlop[i], {i, theSize}]</code></pre>
+<div class="out">{1., -1., 1., -1., 1., -1., 1., -1., 1., -1., 1., -1., 1., -1., 1., -1.}</div>
+<pre class="in"><code>MyModulo[m_Integer] := Mod[m, theSize] + 1</code></pre>
+<pre class="in"><code>GetGradient[g_Integer] := 
+  GradientArray[[MyModulo[g]]]</code></pre>
+<pre class="in"><code>Noise[c_Real] := 
+  Module[{basis}, basis = {0., 0., 0.};
+    basis[[1]] = 
+      BasisZero[(c + 0.5) - Round[c]];
+    basis[[2]] = 
+      BasisOne[(c + 0.5) - Round[c]];
+    basis[[3]] = 
+      BasisTwo[(c + 0.5) - Round[c]];
+    Return[∑[i = -1 .. 1] 
+           basis[[i + 2]] 
+          GetGradient[Round[c] + i]]]</code></pre>
+<pre class="in"><code>low = -theSize/2.; high = theSize/2.;</code></pre>
+<pre class="in"><code>noiseArray = Table[{i, GetGradient[Round[i]]}, {i, low, high}];</code></pre>
+<pre class="in"><code>theNoise = 
+  Plot[Noise[x], {x, low, high}, 
+    PlotStyle -&gt; {{Thickness[.003], RGBColor[0.0, 0.0, 1.0]}}, 
+    PlotRange -&gt; {{low, high}, {-1.0, 1.0}}, 
+    Axes -&gt; {True, False}, AxesOrigin -&gt; {0.0, 0.0}, 
+    Frame -&gt; True, 
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Noise[x]&quot;</span>, <span class="str">&quot;&quot;</span>}, 
+    DisplayFunction -&gt; Identity];</code></pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

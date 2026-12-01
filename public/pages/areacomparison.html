@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AreaComparison.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">AreaComparison.nb</p>
+<p class="subtitle">Using Peter Shirley&#x27;s prob. density warping approach. We can test it out by doing area comparisons for various rectangular regions in (z1,z2)`space mapped into the target warped density space.<br>	<br>For a disk we have the following mapping:<br>	<br>2 * PI * z1 = theta<br>Sqrt[z2] = radius</p>
+<p class="subtitle">Our first area is the region [.25, .50] by [.25, .50] with area .5</p>
+<pre class="in"><code>Integrate[r/Pi, {t, 2*Pi*.25, 2*Pi*.50}, {r, Sqrt[.25], Sqrt[.50]}]</code></pre>
+<div class="out">0.06249999987500002</div>
+<p class="subtitle">Our second area is the region [.50, .75] by [.50, .75] also with area .5</p>
+<pre class="in"><code>Integrate[r/Pi, {t, 2*Pi*.50, 2*Pi*.75}, {r, Sqrt[.50], Sqrt[.75]}]</code></pre>
+<div class="out">0.06249999987499994</div>
+<p class="subtitle">Our third area is the region [.25, .50] by [.50, .75] also with area .5</p>
+<pre class="in"><code>Integrate[r/Pi, {t, 2*Pi*.25, 2*Pi*.50}, {r, Sqrt[.50], Sqrt[.75]}]</code></pre>
+<div class="out">0.06249999987499994</div>
+<p class="subtitle">Our fourth area is the region [.50, .75] by [.25, .50] also with area .5</p>
+<pre class="in"><code>Integrate[r/Pi, {t, 2*Pi*.50, 2*Pi*.75}, {r, Sqrt[.25], Sqrt[.50]}]</code></pre>
+<div class="out">0.06249999987500002</div>
+<p class="subtitle">All four regions have identical surface area, confirming the validity of the approach.</p>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gaussian MDF plot.new.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Gaussian MDF plot.new.nb</p>
+<pre class="in"><code>&lt;&lt;Graphics`Graphics`</code></pre>
+<pre class="in"><code>&lt;&lt;Graphics`Graphics3D`</code></pre>
+<pre class="in"><code>&lt;&lt;Graphics`ParametricPlot3D`</code></pre>
+<pre class="in"><code>&lt;&lt;Graphics`FilledPlot`</code></pre>
+<pre class="in"><code>B = 80;A1 = Sqrt[Log[2]]/(B*(Pi/180)); Exp80 = Exp[-(A1*A1*t*t)];</code></pre>
+<pre class="in"><code>B = 40;B1 = Sqrt[Log[2]]/(B*(Pi/180)); Exp40 = Exp[-(B1*B1*t*t)];</code></pre>
+<pre class="in"><code>B = 20;C1 = Sqrt[Log[2]]/(B*(Pi/180)); Exp20 = Exp[-(C1*C1*t*t)];</code></pre>
+<pre class="in"><code>Plot[{Exp80, Exp40, Exp20}, {t, -Pi, Pi}, PlotRange-&gt;{0, 1.1}, Frame-&gt;True];</code></pre>
+<figure id="f01"><img src="../figures/gaussian-mdf-plot-2-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>PolarPlot[{Exp80, Exp40, Exp20}, {t, -Pi, Pi}, Frame-&gt;True];</code></pre>
+<figure id="f02"><img src="../figures/gaussian-mdf-plot-2-02.svg" alt="Figure 2"></figure>
+<p class="subtitle">When Beta = 47.7019  deg. the gaussian has the canonical shape</p>
+<pre class="in"><code>Solve[Sqrt[Log[2]]/a == 1, a]</code></pre>
+<pre class="out">{{a -&gt; Sqrt[Log[2]]}}</pre>
+<pre class="in"><code>N[Sqrt[Log[2]]*(180/Pi)]</code></pre>
+<pre class="out">47.7019</pre>
+<pre class="in"><code>B = 80;</code></pre>
+<pre class="in"><code>K = Sqrt[Log[2]]/(B*(Pi/180));</code></pre>
+<pre class="in"><code>SphericalPlot3D[Exp[-(K*K*t*t)], {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+BoxRatios-&gt;{1,1,1/2},
+Boxed-&gt;True,
+FaceGrids-&gt;{{0, 0, -1}},
+PlotPoints-&gt;30,
+PlotRange-&gt;{{-1, 1}, {-1, 1}, {0, 1}},
+ViewPoint-&gt;{-3.132, 1.225, 0.379}];</code></pre>
+<figure id="f03"><img src="../figures/gaussian-mdf-plot-2-03.svg" alt="Figure 3"></figure>
+<pre class="in"><code>B = 40;</code></pre>
+<pre class="in"><code>K = Sqrt[Log[2]]/(B*(Pi/180));</code></pre>
+<pre class="in"><code>SphericalPlot3D[Exp[-(K*K*t*t)], {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+BoxRatios-&gt;{1,1,1/2},
+Boxed-&gt;True,
+FaceGrids-&gt;{{0, 0, -1}},
+PlotPoints-&gt;30,
+PlotRange-&gt;{{-1, 1}, {-1, 1}, {0, 1}},
+ViewPoint-&gt;{-3.132, 1.225, 0.379}];</code></pre>
+<figure id="f04"><img src="../figures/gaussian-mdf-plot-2-04.svg" alt="Figure 4"></figure>
+<pre class="in"><code>B = 20;</code></pre>
+<pre class="in"><code>K = Sqrt[Log[2]]/(B*(Pi/180));</code></pre>
+<pre class="in"><code>SphericalPlot3D[Exp[-(K*K*t*t)], {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+BoxRatios-&gt;{1,1,1/2},
+Boxed-&gt;True,
+FaceGrids-&gt;{{0, 0, -1}},
+PlotPoints-&gt;30,
+PlotRange-&gt;{{-1, 1}, {-1, 1}, {0, 1}},
+ViewPoint-&gt;{-3.132, 1.225, 0.379}];</code></pre>
+<figure id="f05"><img src="../figures/gaussian-mdf-plot-2-05.svg" alt="Figure 5"></figure>
+<pre class="in"><code>B = 10;</code></pre>
+<pre class="in"><code>K = Sqrt[Log[2]]/(B*(Pi/180));</code></pre>
+<pre class="in"><code>SphericalPlot3D[Exp[-(K*K*t*t)], {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+BoxRatios-&gt;{1,1,1/2},
+Boxed-&gt;True,
+FaceGrids-&gt;{{0, 0, -1}},
+PlotPoints-&gt;30,
+PlotRange-&gt;{{-1, 1}, {-1, 1}, {0, 1}},
+ViewPoint-&gt;{-3.132, 1.225, 0.379}];</code></pre>
+<figure id="f06"><img src="../figures/gaussian-mdf-plot-2-06.svg" alt="Figure 6"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

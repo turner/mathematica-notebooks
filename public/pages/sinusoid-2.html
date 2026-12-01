@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sinusoid.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Sinusoid.nb</p>
+<pre class="in"><code>low = 0;</code></pre>
+<pre class="in"><code>high = 36830107;</code></pre>
+<pre class="in"><code>centroid = (high + low) / 2.0;</code></pre>
+<pre class="in"><code>delta = 400;</code></pre>
+<pre class="in"><code>start = centroid - delta</code></pre>
+<div class="out">1.84146535`*^7</div>
+<pre class="in"><code>end = start + 2 * delta</code></pre>
+<div class="out">1.84154535`*^7</div>
+<pre class="in"><code>yHigh = 1;</code></pre>
+<pre class="in"><code>yLow = -yHigh;</code></pre>
+<pre class="in"><code>sinusoid = Plot[Sin[2 Pi * x], {x, start, end}, PlotStyle -&gt; {{Thickness[.004], RGBColor[.5, .5, .5]}}, PlotRange -&gt; {{start, end}, {yLow, yHigh}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Sin[x]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[sinusoid, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f01"><img src="../figures/sinusoid-2-01.svg" alt="Figure 1"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

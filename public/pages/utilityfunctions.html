@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>utilityFunctions.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">utilityFunctions.nb</p>
+<pre class="in"><code>RManMod[x_, rate_] :=
+Module[{n, value}, 
+  n = IntegerPart[x / rate];
+  value = x;
+  value -= n * rate;
+  value = If[value &lt; 0, value += rate, value];
+  Return[value]
+]</code></pre>
+<pre class="in"><code>xLo = -2;</code></pre>
+<pre class="in"><code>xHi = 2;</code></pre>
+<pre class="in"><code>yHi = 1;</code></pre>
+<pre class="in"><code>yLo = 0;</code></pre>
+<pre class="in"><code>mod = Plot[RManMod[x, 1.0], {x, xLo, xHi}, PlotStyle -&gt; {{Thickness[.005], RGBColor[.9, .0, .0]}}, PlotRange -&gt; {{xLo, xHi}, {yLo, yHi}}, Axes -&gt; {True, False}, AspectRatio -&gt; 1 / (xHi - xLo), AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;RManMod[x, 1.0]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[mod, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f01"><img src="../figures/utilityfunctions-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>Quantize[x_, buckets_] :=
+Module[{n}, 
+  n = IntegerPart[x * rate];
+  Return[n * buckets]
+]</code></pre>
+<pre class="in"><code>xLo = 0;</code></pre>
+<pre class="in"><code>xHi = 1;</code></pre>
+<pre class="in"><code>yHi = 1;</code></pre>
+<pre class="in"><code>yLo = 0;</code></pre>
+<pre class="in"><code>mod = Plot[Quantize[x, 4.0], {x, xLo, xHi}, PlotStyle -&gt; {{Thickness[.005], RGBColor[.9, .0, .0]}}, PlotRange -&gt; {{xLo, xHi}, {yLo, yHi}}, Axes -&gt; {True, False}, AspectRatio -&gt; 1 / (xHi - xLo), AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Quantize[x, buckets]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[mod, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

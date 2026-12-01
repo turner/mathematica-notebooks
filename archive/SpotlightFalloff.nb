@@ -1,0 +1,434 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='%s' *)
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       131,          6]
+NotebookDataLength[      8991,        428]
+NotebookOptionsPosition[      8307,        397]
+NotebookOutlinePosition[      8803,        420]
+CellTagsIndexPosition[      8760,        417]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+
+Cell[CellGroupData[{Cell["Plot[(Cos[x]), {x, 0, Pi }, PlotRange -> {-1, 1}]", \
+"Input",
+ PageWidth->PaperWidth],
+
+Cell[GraphicsData["PostScript", "\<\
+%!
+%%Creator: Mathematica
+%%AspectRatio: 0.61803 
+MathPictureStart
+% Scaling calculations
+0.02381 0.30315 0.30902 0.30902 [
+[(0.5)] 0.17539 0.29652 0 1 Msboxa
+[(1)] 0.32696 0.29652 0 1 Msboxa
+[(1.5)] 0.47854 0.29652 0 1 Msboxa
+[(2)] 0.63011 0.29652 0 1 Msboxa
+[(2.5)] 0.78169 0.29652 0 1 Msboxa
+[(3)] 0.93327 0.29652 0 1 Msboxa
+[(-1)] 0.01131 0 1 0 Msboxa
+[(-0.75)] 0.01131 0.07725 1 0 Msboxa
+[(-0.5)] 0.01131 0.15451 1 0 Msboxa
+[(-0.25)] 0.01131 0.23176 1 0 Msboxa
+[(0.25)] 0.01131 0.38627 1 0 Msboxa
+[(0.5)] 0.01131 0.46353 1 0 Msboxa
+[(0.75)] 0.01131 0.54078 1 0 Msboxa
+[(1)] 0.01131 0.61803 1 0 Msboxa
+[ -0.001 -0.001 0 0 ]
+[ 1.001 0.61903 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+%%Object: Graphics
+[ ] 0 setdash
+0 setgray
+gsave
+gsave
+0.002 setlinewidth
+0 0.30902 moveto
+1 0.30902 lineto
+stroke
+0.17539 0.30277 moveto
+0.17539 0.31527 lineto
+stroke
+0 setgray
+[(0.5)] 0.17539 0.29652 0 1 Mshowa
+0.32696 0.30277 moveto
+0.32696 0.31527 lineto
+stroke
+0 setgray
+[(1)] 0.32696 0.29652 0 1 Mshowa
+0.47854 0.30277 moveto
+0.47854 0.31527 lineto
+stroke
+0 setgray
+[(1.5)] 0.47854 0.29652 0 1 Mshowa
+0.63011 0.30277 moveto
+0.63011 0.31527 lineto
+stroke
+0 setgray
+[(2)] 0.63011 0.29652 0 1 Mshowa
+0.78169 0.30277 moveto
+0.78169 0.31527 lineto
+stroke
+0 setgray
+[(2.5)] 0.78169 0.29652 0 1 Mshowa
+0.93327 0.30277 moveto
+0.93327 0.31527 lineto
+stroke
+0 setgray
+[(3)] 0.93327 0.29652 0 1 Mshowa
+0.02381 0 moveto
+0.02381 0.61803 lineto
+stroke
+0.01756 0 moveto
+0.03006 0 lineto
+stroke
+0 setgray
+[(-1)] 0.01131 0 1 0 Mshowa
+0.01756 0.07725 moveto
+0.03006 0.07725 lineto
+stroke
+0 setgray
+[(-0.75)] 0.01131 0.07725 1 0 Mshowa
+0.01756 0.15451 moveto
+0.03006 0.15451 lineto
+stroke
+0 setgray
+[(-0.5)] 0.01131 0.15451 1 0 Mshowa
+0.01756 0.23176 moveto
+0.03006 0.23176 lineto
+stroke
+0 setgray
+[(-0.25)] 0.01131 0.23176 1 0 Mshowa
+0.01756 0.38627 moveto
+0.03006 0.38627 lineto
+stroke
+0 setgray
+[(0.25)] 0.01131 0.38627 1 0 Mshowa
+0.01756 0.46353 moveto
+0.03006 0.46353 lineto
+stroke
+0 setgray
+[(0.5)] 0.01131 0.46353 1 0 Mshowa
+0.01756 0.54078 moveto
+0.03006 0.54078 lineto
+stroke
+0 setgray
+[(0.75)] 0.01131 0.54078 1 0 Mshowa
+0.01756 0.61803 moveto
+0.03006 0.61803 lineto
+stroke
+0 setgray
+[(1)] 0.01131 0.61803 1 0 Mshowa
+grestore
+grestore
+0 0 moveto
+1 0 lineto
+1 0.618034 lineto
+0 0.618034 lineto
+closepath
+clip
+newpath
+0 setgray
+gsave
+gsave
+0.004 setlinewidth
+0.02381 0.61803 moveto
+0.02505 0.61803 lineto
+0.02629 0.61802 lineto
+0.02753 0.61801 lineto
+0.02877 0.61799 lineto
+0.03125 0.61794 lineto
+0.03373 0.61787 lineto
+0.03621 0.61778 lineto
+0.03869 0.61766 lineto
+0.04365 0.61737 lineto
+0.04861 0.617 lineto
+0.05357 0.61655 lineto
+0.06349 0.61539 lineto
+0.07341 0.61391 lineto
+0.08333 0.6121 lineto
+0.10317 0.6075 lineto
+0.14286 0.59451 lineto
+0.18254 0.57663 lineto
+0.22222 0.55418 lineto
+0.2619 0.52753 lineto
+0.30159 0.49713 lineto
+0.34127 0.46353 lineto
+0.38095 0.42727 lineto
+0.42063 0.389 lineto
+0.46032 0.34935 lineto
+0.5 0.30902 lineto
+0.53968 0.26868 lineto
+0.57937 0.22904 lineto
+0.61905 0.19076 lineto
+0.65873 0.15451 lineto
+0.69841 0.1209 lineto
+0.7381 0.09051 lineto
+0.77778 0.06386 lineto
+0.81746 0.0414 lineto
+0.85714 0.02352 lineto
+0.87698 0.0164 lineto
+0.89683 0.01053 lineto
+0.91667 0.00594 lineto
+0.92659 0.00413 lineto
+0.93651 0.00264 lineto
+0.94643 0.00149 lineto
+0.95139 0.00103 lineto
+0.95635 0.00066 lineto
+0.96131 0.00037 lineto
+0.96379 0.00026 lineto
+0.96627 0.00017 lineto
+0.96875 9e-05 lineto
+0.96999 6e-05 lineto
+0.97123 4e-05 lineto
+0.97247 2e-05 lineto
+Mistroke
+0.97371 1e-05 lineto
+0.97495 0 lineto
+0.97619 0 lineto
+Mfstroke
+grestore
+grestore
+% End of Graphics
+MathPictureEnd\
+\>"], "Graphics",
+ ImageSize->{350., 216.3105},
+ ImageRegion->{{0., 1.}, {0., 1.}}],
+
+Cell[OutputFormData["\<\
+The Unformatted text for this cell was not generated.
+Use options in the Actions Settings dialog box to control
+when Unformatted text is generated.\
+\>", "\<\
+-Graphics-\
+\>"], "Output"]}, Open]],
+
+Cell[CellGroupData[{Cell["Plot[((Cos[x]+1)/2), {x, 0, Pi }, PlotRange -> {0, 1}]", "Input",
+ PageWidth->PaperWidth],
+
+Cell[GraphicsData["PostScript", "\<\
+%!
+%%Creator: Mathematica
+%%AspectRatio: 0.61803 
+MathPictureStart
+% Scaling calculations
+0.02381 0.30315 0 0.61803 [
+[(0.5)] 0.17539 -0.0125 0 1 Msboxa
+[(1)] 0.32696 -0.0125 0 1 Msboxa
+[(1.5)] 0.47854 -0.0125 0 1 Msboxa
+[(2)] 0.63011 -0.0125 0 1 Msboxa
+[(2.5)] 0.78169 -0.0125 0 1 Msboxa
+[(3)] 0.93327 -0.0125 0 1 Msboxa
+[(0.2)] 0.01131 0.12361 1 0 Msboxa
+[(0.4)] 0.01131 0.24721 1 0 Msboxa
+[(0.6)] 0.01131 0.37082 1 0 Msboxa
+[(0.8)] 0.01131 0.49443 1 0 Msboxa
+[(1)] 0.01131 0.61803 1 0 Msboxa
+[ -0.001 -0.00725 0 0 ]
+[ 1.001 0.61903 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+%%Object: Graphics
+[ ] 0 setdash
+0 setgray
+gsave
+gsave
+0.002 setlinewidth
+0 0 moveto
+1 0 lineto
+stroke
+0.17539 -0.00625 moveto
+0.17539 0.00625 lineto
+stroke
+0 setgray
+[(0.5)] 0.17539 -0.0125 0 1 Mshowa
+0.32696 -0.00625 moveto
+0.32696 0.00625 lineto
+stroke
+0 setgray
+[(1)] 0.32696 -0.0125 0 1 Mshowa
+0.47854 -0.00625 moveto
+0.47854 0.00625 lineto
+stroke
+0 setgray
+[(1.5)] 0.47854 -0.0125 0 1 Mshowa
+0.63011 -0.00625 moveto
+0.63011 0.00625 lineto
+stroke
+0 setgray
+[(2)] 0.63011 -0.0125 0 1 Mshowa
+0.78169 -0.00625 moveto
+0.78169 0.00625 lineto
+stroke
+0 setgray
+[(2.5)] 0.78169 -0.0125 0 1 Mshowa
+0.93327 -0.00625 moveto
+0.93327 0.00625 lineto
+stroke
+0 setgray
+[(3)] 0.93327 -0.0125 0 1 Mshowa
+0.02381 0 moveto
+0.02381 0.61803 lineto
+stroke
+0.01756 0.12361 moveto
+0.03006 0.12361 lineto
+stroke
+0 setgray
+[(0.2)] 0.01131 0.12361 1 0 Mshowa
+0.01756 0.24721 moveto
+0.03006 0.24721 lineto
+stroke
+0 setgray
+[(0.4)] 0.01131 0.24721 1 0 Mshowa
+0.01756 0.37082 moveto
+0.03006 0.37082 lineto
+stroke
+0 setgray
+[(0.6)] 0.01131 0.37082 1 0 Mshowa
+0.01756 0.49443 moveto
+0.03006 0.49443 lineto
+stroke
+0 setgray
+[(0.8)] 0.01131 0.49443 1 0 Mshowa
+0.01756 0.61803 moveto
+0.03006 0.61803 lineto
+stroke
+0 setgray
+[(1)] 0.01131 0.61803 1 0 Mshowa
+grestore
+grestore
+0 0 moveto
+1 0 lineto
+1 0.618034 lineto
+0 0.618034 lineto
+closepath
+clip
+newpath
+0 setgray
+gsave
+gsave
+0.004 setlinewidth
+0.02381 0.61803 moveto
+0.02505 0.61803 lineto
+0.02629 0.61802 lineto
+0.02753 0.61801 lineto
+0.02877 0.61799 lineto
+0.03125 0.61794 lineto
+0.03373 0.61787 lineto
+0.03621 0.61778 lineto
+0.03869 0.61766 lineto
+0.04365 0.61737 lineto
+0.04861 0.617 lineto
+0.05357 0.61655 lineto
+0.06349 0.61539 lineto
+0.07341 0.61391 lineto
+0.08333 0.6121 lineto
+0.10317 0.6075 lineto
+0.14286 0.59451 lineto
+0.18254 0.57663 lineto
+0.22222 0.55418 lineto
+0.2619 0.52753 lineto
+0.30159 0.49713 lineto
+0.34127 0.46353 lineto
+0.38095 0.42727 lineto
+0.42063 0.389 lineto
+0.46032 0.34935 lineto
+0.5 0.30902 lineto
+0.53968 0.26868 lineto
+0.57937 0.22904 lineto
+0.61905 0.19076 lineto
+0.65873 0.15451 lineto
+0.69841 0.1209 lineto
+0.7381 0.09051 lineto
+0.77778 0.06386 lineto
+0.81746 0.0414 lineto
+0.85714 0.02352 lineto
+0.87698 0.0164 lineto
+0.89683 0.01053 lineto
+0.91667 0.00594 lineto
+0.92659 0.00413 lineto
+0.93651 0.00264 lineto
+0.94643 0.00149 lineto
+0.95139 0.00103 lineto
+0.95635 0.00066 lineto
+0.96131 0.00037 lineto
+0.96379 0.00026 lineto
+0.96627 0.00017 lineto
+0.96875 9e-05 lineto
+0.96999 6e-05 lineto
+0.97123 4e-05 lineto
+0.97247 2e-05 lineto
+Mistroke
+0.97371 1e-05 lineto
+0.97495 0 lineto
+0.97619 0 lineto
+Mfstroke
+grestore
+grestore
+% End of Graphics
+MathPictureEnd\
+\>"], "Graphics",
+ ImageSize->{350., 216.3105},
+ ImageRegion->{{0., 1.}, {0., 1.}}],
+
+Cell[OutputFormData["\<\
+The Unformatted text for this cell was not generated.
+Use options in the Actions Settings dialog box to control
+when Unformatted text is generated.\
+\>", "\<\
+-Graphics-\
+\>"], "Output"]}, Open]]
+},
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{740, 752},
+WindowMargins->{{52, Automatic}, {Automatic, 4}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->"Default.nb"
+]
+
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[553, 21, 92, 2, 70, "Input"],
+Cell[648, 25, 3743, 184, 70, "Graphics"],
+Cell[4394, 211, 211, 6, 70, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4637, 219, 95, 1, 70, "Input"],
+Cell[4735, 222, 3346, 166, 70, "Graphics"],
+Cell[8084, 390, 211, 6, 70, "Output"]
+}, Open  ]]
+}
+]
+*)

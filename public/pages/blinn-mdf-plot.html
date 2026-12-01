@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blinn MDF plot</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Blinn MDF plot</p>
+<pre class="in"><code>&lt;&lt;Graphics`Graphics`</code></pre>
+<pre class="in"><code>&lt;&lt;Graphics`Graphics3D`</code></pre>
+<pre class="in"><code>&lt;&lt;Graphics`ParametricPlot3D`</code></pre>
+<pre class="in"><code>&lt;&lt;Graphics`FilledPlot`</code></pre>
+<pre class="in"><code>CosineDistribution = Cos[t];</code></pre>
+<pre class="in"><code>B = 30;</code></pre>
+<pre class="in"><code>BlinnDistribution = Power[Cos[t], -(Log[2]/Log[Cos[(Pi/180)*B]])];</code></pre>
+<pre class="in"><code>Plot[{CosineDistribution, BlinnDistribution}, {t, -Pi/2, Pi/2}, Frame-&gt;True];</code></pre>
+<figure id="f01"><img src="../figures/blinn-mdf-plot-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>PolarPlot[{CosineDistribution, BlinnDistribution}, {t, -Pi/2, Pi/2}, Frame-&gt;True];</code></pre>
+<figure id="f02"><img src="../figures/blinn-mdf-plot-02.svg" alt="Figure 2"></figure>
+<p class="subtitle">When Beta = 60 deg. the cosine power is 1.</p>
+<pre class="in"><code>Solve[-(Log[2]/Log[Cos[a]]) == 1, a]</code></pre>
+<pre class="message">Solve::ifun: Warning: Inverse functions are being used by Solve, so some solutions may not be found.</pre>
+<pre class="out">       Pi
+{{a -&gt; --}}
+       3</pre>
+<pre class="in"><code>(Pi/3)*(180/Pi)</code></pre>
+<pre class="out">60</pre>
+<pre class="in"><code>B = 80;</code></pre>
+<pre class="in"><code>Ns = -(Log[2]/Log[Cos[B(Pi/180)]]);</code></pre>
+<pre class="in"><code>N[Ns]</code></pre>
+<pre class="out">0.39592</pre>
+<pre class="in"><code>SphericalPlot3D[Power[Cos[t], Ns], {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+BoxRatios-&gt;{1,1,1/2},
+Boxed-&gt;True,
+FaceGrids-&gt;{{0, 0, -1}},
+PlotPoints-&gt;30,
+PlotRange-&gt;{{-1, 1}, {-1, 1}, {0, 1}},
+ViewPoint-&gt;{-3.132, 1.225, 0.379}];</code></pre>
+<figure id="f03"><img src="../figures/blinn-mdf-plot-03.svg" alt="Figure 3"></figure>
+<pre class="in"><code>B = 40;</code></pre>
+<pre class="in"><code>Ns = -(Log[2]/Log[Cos[B(Pi/180)]]);</code></pre>
+<pre class="in"><code>N[Ns]</code></pre>
+<pre class="out">2.60078</pre>
+<pre class="in"><code>SphericalPlot3D[Power[Cos[t], Ns], {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+BoxRatios-&gt;{1,1,1/2},
+Boxed-&gt;True,
+FaceGrids-&gt;{{0, 0, -1}},
+PlotPoints-&gt;30,
+PlotRange-&gt;{{-1, 1}, {-1, 1}, {0, 1}},
+ViewPoint-&gt;{-3.132, 1.225, 0.379}];</code></pre>
+<figure id="f04"><img src="../figures/blinn-mdf-plot-04.svg" alt="Figure 4"></figure>
+<pre class="in"><code>B = 20;</code></pre>
+<pre class="in"><code>Ns = -(Log[2]/Log[Cos[B(Pi/180)]]);</code></pre>
+<pre class="in"><code>N[Ns]</code></pre>
+<pre class="out">11.1434</pre>
+<pre class="in"><code>SphericalPlot3D[Power[Cos[t], Ns], {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+BoxRatios-&gt;{1,1,1/2},
+Boxed-&gt;True,
+FaceGrids-&gt;{{0, 0, -1}},
+PlotPoints-&gt;30,
+PlotRange-&gt;{{-1, 1}, {-1, 1}, {0, 1}},
+ViewPoint-&gt;{-3.132, 1.225, 0.379}];</code></pre>
+<figure id="f05"><img src="../figures/blinn-mdf-plot-05.svg" alt="Figure 5"></figure>
+<pre class="in"><code>B = 10;</code></pre>
+<pre class="in"><code>Ns = -(Log[2]/Log[Cos[B(Pi/180)]]);</code></pre>
+<pre class="in"><code>N[Ns]</code></pre>
+<pre class="out">45.2776</pre>
+<pre class="in"><code>SphericalPlot3D[Power[Cos[t], Ns], {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+BoxRatios-&gt;{1,1,1/2},
+Boxed-&gt;True,
+FaceGrids-&gt;{{0, 0, -1}},
+PlotPoints-&gt;30,
+PlotRange-&gt;{{-1, 1}, {-1, 1}, {0, 1}},
+ViewPoint-&gt;{-3.132, 1.225, 0.379}];</code></pre>
+<figure id="f06"><img src="../figures/blinn-mdf-plot-06.svg" alt="Figure 6"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

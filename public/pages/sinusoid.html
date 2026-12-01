@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sinusoid.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Sinusoid.nb</p>
+<pre class="in"><code>theSize = 64;</code></pre>
+<pre class="in"><code>Sinusoid[s_Real] := Sin[(4. π s)/theSize]</code></pre>
+<pre class="in"><code>GradientArray = Table[Sinusoid[i], {i, theSize}];</code></pre>
+<pre class="in"><code>MyModulo[m_Integer] := Mod[m, theSize] + 1</code></pre>
+<pre class="in"><code>GetGradient[g_Integer] := GradientArray[[MyModulo[g]]]</code></pre>
+<pre class="in"><code>BasisZero[t_] := ((1. - t) (1. - t))/2.</code></pre>
+<pre class="in"><code>BasisOne[t_] := 0.5 + t - t t</code></pre>
+<pre class="in"><code>BasisTwo[t_] := (t t)/2.</code></pre>
+<pre class="in"><code>MySinusoid[c_Real] := 
+Module[{basis}, basis = {0., 0., 0.};
+  		basis[[1]] = BasisZero[(c + 0.5) - Round[c]];
+  		basis[[2]] = BasisOne[(c + 0.5) - Round[c]];
+  		basis[[3]] = BasisTwo[(c + 0.5) - Round[c]];
+  		Return[∑[i = -1 .. 1]  basis[[i + 2]] GetGradient[Round[c] + i]]
+]</code></pre>
+<pre class="in"><code>PosBias[p_, b_] := p/((1./b - 2.)*(1. - p) + 1.)</code></pre>
+<pre class="in"><code>PosGain[p_, g_] := 
+If[p &lt; .5, 
+Return[p/((1./g - 2.)*(1. - 2.*p) + 1.)], 
+Return[((1./g - 2.)*(1. - 2.*p) - p)/((1./g - 2.)*(1. - 2.*p) - 1.)]
+]</code></pre>
+<pre class="in"><code>Bias[t_, b_] := Module[{in}, in = (1. + t)/2.;Return[2. PosBias[in, b] - 1.]]</code></pre>
+<pre class="in"><code>Gain[t_, g_] := Module[{in}, in = (1. + t)/2.;Return[2. PosGain[in, g] - 1.]]</code></pre>
+<pre class="in"><code>GainTurbulence[pt_Real, octaves_Integer] := ∑[i = 0 .. octaves - 1]  (1. Gain[N[MySinusoid[pt 2.^i]], .85])/(2.^i)</code></pre>
+<pre class="in"><code>Turbulence[pt_Real, octaves_Integer] := ∑[i = 0 .. octaves - 1]  MySinusoid[pt 2.^i]/(2.^i)</code></pre>
+<pre class="in"><code>HighFreq[pt_Real, octaves_Integer] := Return[(1. MySinusoid[pt 2.^octaves])/(2.^octaves)]</code></pre>
+<pre class="in"><code>low = -5;high = 70;</code></pre>
+<pre class="in"><code>theData = Table[{i, GetGradient[i]}, {i, low, high}];</code></pre>
+<pre class="in"><code>theGradientPoints = ListPlot[theData, PlotStyle -&gt; {PointSize[.01], RGBColor[1.0000, 0.4118, 0.7059]}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {-5., .0}, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;GradientPoints&quot;</span>, <span class="str">&quot;&quot;</span>}, Frame -&gt; True, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>theGradientLines = ListPlot[theData, PlotStyle -&gt; {Thickness[0.003], RGBColor[1., 0.4118, 0.7059]}, Joined -&gt; True, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;GradientLines&quot;</span>, <span class="str">&quot;&quot;</span>}, Frame -&gt; True, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>theSinusoid = Plot[MySinusoid[x], {x, low, high}, PlotStyle -&gt; {{Thickness[.003], RGBColor[0.0400, 0.7900, 0.1700]}}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Sin[x]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>theTurbulence = Plot[Turbulence[x, 4], {x, low, high}, PlotStyle -&gt; {{Thickness[.006], RGBColor[1, 0, 0]}}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Sin[x]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>lowBias = Plot[Bias[MySinusoid[x], .15], {x, low, high}, PlotStyle -&gt; {{Thickness[.001], RGBColor[0.0980, 0.0980, 0.4392]}}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Bias(.15)&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>highBias = Plot[Bias[MySinusoid[x], .85], {x, low, high}, PlotStyle -&gt; {{Thickness[.001], RGBColor[0.0980, 0.0980, 0.4392]}}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Bias(.85)]&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>lowGain = Plot[Gain[MySinusoid[x], .15], {x, low, high}, PlotStyle -&gt; {{Thickness[.001], RGBColor[0.8900, 0.1800, 0.1900]}}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Gain(.15)&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>highGain = Plot[Gain[MySinusoid[x], .85], {x, low, high}, PlotStyle -&gt; {{Thickness[.001], RGBColor[0.8900, 0.1800, 0.1900]}}, PlotRange -&gt; {{low, high}, {-1.5, 1.5}}, Axes -&gt; {True, False}, AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Gain(.85)&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<p class="subtitle">Bias plots in blue. Gain plots in red. Original signal in green.</p>
+<pre class="in"><code>Show[theSinusoid, theTurbulence, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f01"><img src="../figures/sinusoid-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>Show[theSinusoid, lowBias, highBias, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f02"><img src="../figures/sinusoid-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>Show[theSinusoid, lowGain, highGain, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f03"><img src="../figures/sinusoid-03.svg" alt="Figure 3"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

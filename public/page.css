@@ -1,0 +1,11 @@
+body{margin:0;background:#f8f7f3;color:#1c1c1a;font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 120px}
+.name{font-size:13px;color:#6b6a65;margin:0 0 32px}
+h2,h3,h4{font-size:16px;font-weight:600;margin:32px 0 8px}.subtitle{margin:24px 0 8px}
+pre{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+pre code{font:inherit}pre.in .com{color:#6b6a65}
+.out{color:#555;overflow-x:auto;margin:14px 0 14px 24px}pre.out{white-space:pre}
+.message,.lost{font-size:12px;color:#6b6a65}
+figure{margin:28px 0;scroll-margin-top:30vh}figure img{display:block;max-width:100%;mix-blend-mode:multiply}
+#key{scroll-margin-top:30vh}math{font-family:'STIX Two Math',math}
+table{border-collapse:collapse}.also{margin-top:64px;font-size:13px;color:#6b6a65}a{color:inherit}

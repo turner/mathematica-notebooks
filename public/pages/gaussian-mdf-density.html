@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gaussian MDF density.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Gaussian MDF density.nb</p>
+<p class="subtitle">The limits of integration are listed in curly braces {}.  They are listed from outer to inner, left to right.</p>
+<p class="subtitle">We now compute the probability distribution function (P).</p>
+<pre class="in"><code>P = Simplify[ Integrate[(Exp[-(r*r)]/(2Pi))*r, {r, 0, rho}, {t, 0, theta}]]</code></pre>
+<pre class="out">          2
+       rho
+(-1 + E    ) theta
+------------------
+          2
+       rho
+    4 E     Pi</pre>
+<p class="subtitle">We then compute the marginal density Pb(PI).  This is P at the limits of integration of one of the integrands, in this case 2*PI for theta, since theta ranges from 0 to 2*PI.</p>
+<pre class="in"><code>Pb = Simplify[ Integrate[(Exp[-(r*r)]/(2Pi))*r, {r, 0, rho}, {t, 0, 2Pi}]]</code></pre>
+<pre class="out">1      1
+- - -------
+2         2
+       rho
+    2 E</pre>
+<p class="subtitle">We are now ready to find the mapping between two random variables in the rectangular 0 to 1 space (z1, z2) and two random variables in the  polar distribution space (rho, theta)</p>
+<p class="subtitle">We invert Pb to get the mapping for z2:</p>
+<pre class="in"><code>Solve[Pb == z2, rho]</code></pre>
+<pre class="message">Solve::ifun: Warning: Inverse functions are being used by Solve, so some solutions may not be found.</pre>
+<pre class="out">                     1                              1
+{{rho -&gt; Sqrt[Log[--------]]}, {rho -&gt; -Sqrt[Log[--------]]}}
+                  1 - 2 z2                       1 - 2 z2</pre>
+<p class="subtitle">We get the mapping for z1 by dividing P by Pb:</p>
+<pre class="in"><code>PoverPb = Simplify[ P/Pb ]</code></pre>
+<pre class="out">theta
+-----
+2 Pi</pre>
+<pre class="in"><code>Solve[PoverPb == z1, theta]</code></pre>
+<pre class="out">{{theta -&gt; 2 Pi z1}}</pre>
+<p class="subtitle">The final results are:<br>theta = 2PI * z1<br>rho= Sqrt[ Log[ Power[(1 - 2*z2), -1]]]</p>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

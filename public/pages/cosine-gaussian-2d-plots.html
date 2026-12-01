@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>cosine &amp; gaussian 2D plots</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">cosine &amp; gaussian 2D plots</p>
+<pre class="in"><code>&lt;&lt;Graphics`Graphics`</code></pre>
+<pre class="in"><code>Plot[Cos[x], {x, -Pi/2, Pi/2}, AspectRatio-&gt;1/2, Frame-&gt;True]</code></pre>
+<figure id="f01"><img src="../figures/cosine-gaussian-2d-plots-01.svg" alt="Figure 1"></figure>
+<pre class="out">-Graphics-</pre>
+<pre class="in"><code>PolarPlot[Cos[t], {t,-Pi/2,Pi/2}, AspectRatio-&gt;1, Frame-&gt;True];</code></pre>
+<figure id="f02"><img src="../figures/cosine-gaussian-2d-plots-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>Plot[Cos[x]^32, {x, -Pi/2, Pi/2}, PlotRange-&gt;{0, 1}, AspectRatio-&gt;1, Frame-&gt;True];</code></pre>
+<figure id="f03"><img src="../figures/cosine-gaussian-2d-plots-03.svg" alt="Figure 3"></figure>
+<pre class="in"><code>PolarPlot[Cos[t]^32, {t,-Pi/2, Pi/2}, AspectRatio-&gt;1, Frame-&gt;True];</code></pre>
+<figure id="f04"><img src="../figures/cosine-gaussian-2d-plots-04.svg" alt="Figure 4"></figure>
+<pre class="in"><code>Plot[Exp[-(x*x)/2]/(2Pi), {x, -4, 4}]</code></pre>
+<figure id="f05"><img src="../figures/cosine-gaussian-2d-plots-05.svg" alt="Figure 5"></figure>
+<pre class="out">-Graphics-</pre>
+<pre class="in"><code>PolarPlot[Exp[-(t*t)/2]/(2Pi), {t,-Pi,Pi}, AspectRatio-&gt;1, Frame-&gt;True];</code></pre>
+<figure id="f06"><img src="../figures/cosine-gaussian-2d-plots-06.svg" alt="Figure 6"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

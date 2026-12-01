@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>image location calcs..nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">image location calcs..nb</p>
+<p class="text">Conversion to/from inches/millimeters.</p>
+<pre class="in"><code>toMillimeter = 25.4;</code></pre>
+<pre class="in"><code>toInch = .03937;</code></pre>
+<p class="text">These are the dimensions of the Kodak DCS200 CCD.</p>
+<pre class="in"><code>widthPixels = 1524.;</code></pre>
+<pre class="in"><code>heightPixels = 1012.;</code></pre>
+<pre class="in"><code>widthMillimeter = 14.;</code></pre>
+<pre class="in"><code>heightMillimeter = 9.3;</code></pre>
+<p class="text">The CCD cells are square so the following is true for x and y calculations.</p>
+<pre class="in"><code>pixelsPerMillimeter = widthPixels/widthMillimeter;</code></pre>
+<p class="text">The size of a 35mm frame in pixels.</p>
+<pre class="in"><code>pixelsPerMillimeter*36</code></pre>
+<pre class="out">3918.86</pre>
+<pre class="in"><code>pixelsPerMillimeter*24</code></pre>
+<pre class="out">2612.57</pre>
+<p class="text">Origin centered location of landmarks on image plane in millimeters.</p>
+<pre class="in"><code>Exe[x_] := 
+(x/widthPixels)*widthMillimeter - (widthMillimeter/2.)</code></pre>
+<pre class="in"><code>Wye[y_] := 
+((((heightPixels) - y)/heightPixels)*heightMillimeter) - (heightMillimeter/2.)</code></pre>
+<p class="text">Calculation of Image Plane locations</p>
+<p class="text">One (1)</p>
+<pre class="in"><code>Exe[684]</code></pre>
+<pre class="out">-0.716535</pre>
+<pre class="in"><code>Wye[458]</code></pre>
+<pre class="out">0.441107</pre>
+<p class="text">Two (2)</p>
+<pre class="in"><code>Exe[782]</code></pre>
+<pre class="out">0.183727</pre>
+<pre class="in"><code>Wye[459]</code></pre>
+<pre class="out">0.431917</pre>
+<p class="text">Three (3)</p>
+<pre class="in"><code>Exe[781]</code></pre>
+<pre class="out">0.174541</pre>
+<pre class="in"><code>Wye[561]</code></pre>
+<pre class="out">-0.505435</pre>
+<p class="text">Four (4)</p>
+<pre class="in"><code>Exe[683]</code></pre>
+<pre class="out">-0.725722</pre>
+<pre class="in"><code>Wye[559]</code></pre>
+<pre class="out">-0.487055</pre>
+<p class="text">Results.</p>
+<pre class="in"><code>iterations(8)
+
+omega(-1.11538) phi(14.669) kapppa(0.859076)
+
+m00(0.967296), m01(-0.0145044), m02(0.253234), Lx(129.06)
+
+m10(0.0100614), m11(0.999772), m12(0.0188314), Ly(70.3017)
+
+m20(-0.25345), m21(-0.0156676), m22(0.967222), Lz(292.129)</code></pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>reading.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">reading.nb</p>
+<pre class="in"><code>sample = 
+  {
+  <span class="com">(*			
+          Each line lists a 2  D xy pair \((the target location              			
+              in image space when projected and recorded on the              			
+              digitized film and a 3  D xyz triple \((the target
+                  			location in world space
+		\)\)*)</span>  
+    {{Random[], Random[]}, 
+      {Random[] * 100, Random[] * 10, Random[] * 5}},  
+    {{Random[], Random[]}, 
+      {Random[] * 100, Random[] * 10, Random[] * 5}},  
+    {{Random[], Random[]}, 
+      {Random[] * 100, Random[] * 10, Random[] * 5}},  
+    {{Random[], Random[]}, {Random[] * 100, Random[] * 10, Random[] * 5}}      
+}</code></pre>
+<div class="out">{{{0.880117105339167871, 0.790938754745410577}, {
+      94.0678059899412133, 5.57323412153184882, 
+      2.05671272932964122}}, {{0.553141784903694322, 
+      0.581731586693422642}, {20.3019453907303715, 
+      8.75453824604536912, 0.460375939331257555}}, {{
+      0.937142942963289726, 0.117272249938323214}, {
+      62.5349553016237535, 9.84239968985582258, 
+      2.93204959442984058}}, {{0.757913411270883763, 
+      0.225888543709446265}, {58.5917494324089638, 
+      1.11527085929459945, 0.0852850597278433042}}}</div>
+<pre class="in"><code>Put[sample, <span class="str">&quot;sampleFile&quot;</span>]</code></pre>
+<pre class="in"><code>! ! sampleFile</code></pre>
+<pre class="in"><code>foobar = Get[<span class="str">&quot;sampleFile&quot;</span>]</code></pre>
+<div class="out">{{{0.880117105339167693, 0.790938754745410577}, {94.0678059899412133, 5.57323412153184793, 2.05671272932964122}}, {{0.553141784903694233, 0.581731586693422642}, {20.3019453907303715, 8.75453824604536912, 0.460375939331257466}}, {{0.937142942963289726, 0.117272249938323214}, {62.5349553016237447, 9.84239968985582258, 2.93204959442984005}}, {{0.757913411270883763, 0.225888543709446176}, {58.5917494324089638, 1.11527085929459901, 0.0852850597278432864}}}</div>
+<pre class="in"><code>image = Table[
+  foobar[[ i, 1]], {i, 4}
+];</code></pre>
+<pre class="in"><code>world = Table[
+  foobar[[ i, 2]], {i, 4}
+];</code></pre>
+<pre class="in"><code>TableForm[image]</code></pre>
+<div class="out"><math><mrow><mtable><mtr><mtd><mrow><mn>0.880117105339167693</mn></mrow></mtd><mtd><mrow><mn>0.790938754745410577</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>0.553141784903694233</mn></mrow></mtd><mtd><mrow><mn>0.581731586693422642</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>0.937142942963289726</mn></mrow></mtd><mtd><mrow><mn>0.117272249938323214</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>0.757913411270883763</mn></mrow></mtd><mtd><mrow><mn>0.225888543709446176</mn></mrow></mtd></mtr></mtable></mrow></math></div>
+<pre class="in"><code>TableForm[world]</code></pre>
+<div class="out"><math><mrow><mtable><mtr><mtd><mrow><mn>94.0678059899412133</mn></mrow></mtd><mtd><mrow><mn>5.57323412153184793</mn></mrow></mtd><mtd><mrow><mn>2.05671272932964122</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>20.3019453907303715</mn></mrow></mtd><mtd><mrow><mn>8.75453824604536912</mn></mrow></mtd><mtd><mrow><mn>0.460375939331257466</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>62.5349553016237447</mn></mrow></mtd><mtd><mrow><mn>9.84239968985582258</mn></mrow></mtd><mtd><mrow><mn>2.93204959442984005</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>58.5917494324089638</mn></mrow></mtd><mtd><mrow><mn>1.11527085929459901</mn></mrow></mtd><mtd><mrow><mn>0.0852850597278432864</mn></mrow></mtd></mtr></mtable></mrow></math></div>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

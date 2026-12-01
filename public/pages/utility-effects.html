@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>utility effects.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">utility effects.nb</p>
+<pre class="in"><code>Bias[p_, b_] := p/((1./b - 2.)*(1. - p) + 1.)</code></pre>
+<pre class="in"><code>Gain[p_, g_] := 
+If[p &lt; .5, 
+Return[p/((1./g - 2.)*(1. - 2.*p) + 1.)], 
+Return[((1./g - 2.)*(1. - 2.*p) - p)/((1./g - 2.)*(1. - 2.*p) - 1.)]
+]</code></pre>
+<pre class="in"><code>CookedCosine[c_] := 1. - (1. + Cos[Pi * c]) / 2.</code></pre>
+<pre class="in"><code>CookedSine[s_] := (1. + Sin[2 * Pi * s]) / 2.</code></pre>
+<pre class="in"><code>AbsSine[s_] := Abs[ Sin[2 * Pi * s] ]</code></pre>
+<pre class="in"><code>Step[a_, s_] := If[ s &lt; a, Return[0.], Return[1.] ]</code></pre>
+<pre class="in"><code>Pulse[a_, b_, p_] := Step[a, p] - Step[b, p]</code></pre>
+<pre class="in"><code>SmoothStep[a_, b_, s_] := 
+Module[{ r },  		
+  	If[s &lt; a, Return[  0. ]];  		
+  	If[s &gt;= b, Return[  1. ]];  	
+  	r = (x - a) / (b - a);  		
+  	Return[ r * r * (3. - 2. * r)]
+]</code></pre>
+<pre class="in"><code>Quantize[q_, s_] := Return[  Floor[q * s] / q ]</code></pre>
+<pre class="in"><code>linearPlot = Plot[x, {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;linear(x)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>abssineplot = Plot[ -AbsSine[x], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {-1., 1.}}, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;abs( sin(x) )&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[abssineplot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f01"><img src="../figures/utility-effects-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>Show[linearPlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f02"><img src="../figures/utility-effects-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>quantizePlot = Plot[Quantize[5, x], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;quantize(5)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[quantizePlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f03"><img src="../figures/utility-effects-03.svg" alt="Figure 3"></figure>
+<pre class="in"><code>biasPlot25 = Plot[Bias[x, .25], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;bias(.25)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[biasPlot25, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f04"><img src="../figures/utility-effects-04.svg" alt="Figure 4"></figure>
+<pre class="in"><code>biasPlot75 = Plot[Bias[x, .75], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;bias(.75)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[biasPlot75, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f05"><img src="../figures/utility-effects-05.svg" alt="Figure 5"></figure>
+<pre class="in"><code>gainPlot15 = Plot[Gain[x, .15], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;gain(.15)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[gainPlot15, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f06"><img src="../figures/utility-effects-06.svg" alt="Figure 6"></figure>
+<pre class="in"><code>gainPlot85 = Plot[Gain[x, .85], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;gain(.85)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[gainPlot85, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f07"><img src="../figures/utility-effects-07.svg" alt="Figure 7"></figure>
+<pre class="in"><code>cosinePlot = Plot[CookedCosine[x], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;cos(x)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[cosinePlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f08"><img src="../figures/utility-effects-08.svg" alt="Figure 8"></figure>
+<pre class="in"><code>sinePlot = Plot[ CookedSine[x], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;sin(x)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[sinePlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f09"><img src="../figures/utility-effects-09.svg" alt="Figure 9"></figure>
+<pre class="in"><code>stepPlot = Plot[Step[.25, x], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;step(.25)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[stepPlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f10"><img src="../figures/utility-effects-10.svg" alt="Figure 10"></figure>
+<pre class="in"><code>pulsePlot = Plot[Pulse[.250, .675, x], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;pulse(.250, .675)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[pulsePlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f11"><img src="../figures/utility-effects-11.svg" alt="Figure 11"></figure>
+<pre class="in"><code>smoothStepPlot19 = Plot[SmoothStep[.1, .9, x], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;smoothstep(.1, .9)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[smoothStepPlot19, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f12"><img src="../figures/utility-effects-12.svg" alt="Figure 12"></figure>
+<pre class="in"><code>smoothStepPlot375 = Plot[SmoothStep[.375, .675, x], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;smoothstep(.375, .675)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[smoothStepPlot375, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f13"><img src="../figures/utility-effects-13.svg" alt="Figure 13"></figure>
+<pre class="in"><code>foo = Plot[SmoothStep[.45, .55, x], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;smoothstep(.51, .52)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	Frame -&gt; True, FrameTicks -&gt; None, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[foo, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f14"><img src="../figures/utility-effects-14.svg" alt="Figure 14"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

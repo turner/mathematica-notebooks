@@ -1,0 +1,40 @@
+@use 'tokens' as *;
+* { box-sizing: border-box; }
+:root { --cols: 12; --gap: 16px; --bulge: 1.08; }
+body { margin: 0; background: $paper; color: $ink; font-family: $sans; }
+#grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gap); padding: var(--gap); }
+.cell { aspect-ratio: 1; min-width: 0; overflow: hidden; display: grid; place-items: center; color: inherit; text-decoration: none; outline: none;
+  img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  position: relative;
+  > * { transition: scale 120ms ease-out; }                       // on the content: on the cell it would isolate the blend
+  &:hover > *, &:focus-visible > * { scale: var(--bulge); }
+  &:hover, &:focus-visible { overflow: visible; }
+  .code { font: 9.5px/1.35 $mono; overflow-wrap: anywhere; max-height: 100%; overflow: hidden; }
+  &.rest { display: none; &.found { display: grid; } }
+}
+// dim the contents, not the cell: opacity on the cell would isolate the blend and show the paper as a box
+.cell.miss > * { opacity: .1; }
+#card { position: absolute; cursor: grab; touch-action: none; user-select: none; -webkit-user-drag: none;
+  &.held { cursor: grabbing; box-shadow: 0 6px 18px rgba(0, 0, 0, .16); }      // lifted only while in the hand
+  background: #fff; border: 1px solid $rule; border-radius: 6px;
+  #sheet { display: block; box-sizing: content-box; padding: 22px; border-radius: 6px; color: inherit; text-decoration: none; cursor: inherit; -webkit-user-drag: none; }
+  z-index: 2;
+  box-sizing: content-box;
+  display: block; &[hidden] { display: none; }
+  .pic { display: grid; place-items: center; min-height: 80px; }
+  img { display: block; }
+  .code { font: 15px/1.5 $mono; overflow-wrap: anywhere; padding: 20px 4px; }
+  .line { margin-top: 10px; font: 11px/1.4 $mono; color: $quiet; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; white-space: pre-line; }
+}
+#query { position: fixed; left: 12px; bottom: 12px; font: 13px/1 $mono; z-index: 3; &:not(:empty) { background: $paper; padding: 6px 8px; } white-space: pre; }
+
+// At rest a small open circle in the corner; pointed at, it grows and shows its cross. The target is larger than the mark.
+#close { position: absolute; top: 0; right: 0; width: 34px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 6px; outline: none;
+  svg { width: 20px; height: 20px; overflow: visible; fill: none; stroke: $quiet; scale: .45; transition: scale 120ms ease-out; }
+  circle { vector-effect: non-scaling-stroke; stroke-width: 1px; opacity: .7; }
+  path { stroke-width: 1.5px; stroke-linecap: round; opacity: 0; transition: opacity 120ms; }
+  &:hover svg, &:focus-visible svg { scale: 1; stroke: $ink; }
+  &:hover circle, &:focus-visible circle { opacity: 1; }
+  &:hover path, &:focus-visible path { opacity: 1; }
+}
+@media (hover: none) { #close { width: 44px; height: 44px; svg { scale: 1; } path { opacity: 1; } } }    // touch cannot point, so the cross is always shown

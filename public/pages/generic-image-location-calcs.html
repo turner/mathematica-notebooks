@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generic Image Location Calcs.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Generic Image Location Calcs.nb</p>
+<p class="text">Conversion to/from inches/millimeters.</p>
+<pre class="in"><code>toMillimeter = 25.4;</code></pre>
+<pre class="in"><code>toInch = .03937;</code></pre>
+<p class="text">These are the dimensions of the Kodak DCS200 CCD.</p>
+<pre class="in"><code>widthPixels = 1524.;</code></pre>
+<pre class="in"><code>heightPixels = 1012.;</code></pre>
+<pre class="in"><code>widthMillimeter = 14.;</code></pre>
+<pre class="in"><code>heightMillimeter = 9.3;</code></pre>
+<p class="text">The CCD cells are square so the following is true for x and y calculations.</p>
+<pre class="in"><code>pixelsPerMillimeter = widthPixels/widthMillimeter;</code></pre>
+<p class="text">The size of a 35mm frame in pixels.</p>
+<pre class="in"><code>pixelsPerMillimeter*36</code></pre>
+<pre class="out">3918.86</pre>
+<pre class="in"><code>pixelsPerMillimeter*24</code></pre>
+<pre class="out">2612.57</pre>
+<p class="text">Origin centered location of landmarks on image plane in millimeters.</p>
+<pre class="in"><code>Exe[x_] := 
+(x/widthPixels)*widthMillimeter - (widthMillimeter/2.)</code></pre>
+<pre class="in"><code>Wye[y_] := 
+((((heightPixels) - y)/heightPixels)*heightMillimeter) - (heightMillimeter/2.)</code></pre>
+<p class="text">Test No. 1</p>
+<p class="text">Measured position of the camera is x = 92.5, y = -113., z = 66.5<br>Camera focal length is 28mm</p>
+<p class="text">One (1)</p>
+<pre class="in"><code>Exe[515]</code></pre>
+<pre class="out">-2.26903</pre>
+<pre class="in"><code>Wye[314]</code></pre>
+<pre class="out">1.76443</pre>
+<p class="text">Two (2)</p>
+<pre class="in"><code>Exe[915]</code></pre>
+<pre class="out">1.40551</pre>
+<pre class="in"><code>Wye[298]</code></pre>
+<pre class="out">1.91146</pre>
+<p class="text">Three (3)</p>
+<pre class="in"><code>Exe[918]</code></pre>
+<pre class="out">1.43307</pre>
+<pre class="in"><code>Wye[774]</code></pre>
+<pre class="out">-2.46285</pre>
+<p class="text">Four (4)</p>
+<pre class="in"><code>Exe[516]</code></pre>
+<pre class="out">-2.25984</pre>
+<pre class="in"><code>Wye[756]</code></pre>
+<pre class="out">-2.29743</pre>
+<p class="text">Results.</p>
+<pre class="in"><code>iterations(10)
+
+m00(0.899422), m01(0.00283108), m02(0.437072), Lx(90.0707)
+
+m10(0.437063), m11(0.00333883), m12(-0.899425), Ly(-108.157)
+
+m20(-0.00400565), m21(0.99999), m22(0.00176566), Lz(66.6049)</code></pre>
+<p class="text">Test No. 2</p>
+<p class="text">Measured position of the camera is x = 93.5, y = -138.5, z = 66.5<br>Camera focal length is 50mm</p>
+<p class="text">One (1)</p>
+<pre class="in"><code>Exe[482]</code></pre>
+<pre class="out">-2.57218</pre>
+<pre class="in"><code>Wye[267]</code></pre>
+<pre class="out">2.19634</pre>
+<p class="text">Two (2)</p>
+<pre class="in"><code>Exe[1001]</code></pre>
+<pre class="out">2.19554</pre>
+<pre class="in"><code>Wye[263]</code></pre>
+<pre class="out">2.2331</pre>
+<p class="text">Three (3)</p>
+<pre class="in"><code>Exe[995]</code></pre>
+<pre class="out">2.14042</pre>
+<pre class="in"><code>Wye[832]</code></pre>
+<pre class="out">-2.99585</pre>
+<p class="text">Four (4)</p>
+<pre class="in"><code>Exe[475]</code></pre>
+<pre class="out">-2.63648</pre>
+<pre class="in"><code>Wye[814]</code></pre>
+<pre class="out">-2.83043</pre>
+<p class="text">Results.</p>
+<pre class="in"><code>iterations(10)
+
+m00(0.945784), m01(-0.0101522), m02(0.324636), Lx(91.7096)
+
+m10(0.324582), m11(-0.00667471), m12(-0.945834), Ly(-134.412)
+
+m20(0.0117691), m21(0.999926), m22(-0.00301763), Lz(66.3126)</code></pre>
+<p class="text">Test No. 3</p>
+<p class="text">Measured position of the camera is x = 195.5, y = -148.5, z = 66.5<br>Camera focal length is 70mm</p>
+<p class="text">One (1)</p>
+<pre class="in"><code>Exe[643]</code></pre>
+<pre class="out">-1.09318</pre>
+<pre class="in"><code>Wye[374]</code></pre>
+<pre class="out">1.21304</pre>
+<p class="text">Two (2)</p>
+<pre class="in"><code>Exe[850]</code></pre>
+<pre class="out">0.808399</pre>
+<pre class="in"><code>Wye[369]</code></pre>
+<pre class="out">1.25899</pre>
+<p class="text">Three (3)</p>
+<pre class="in"><code>Exe[849]</code></pre>
+<pre class="out">0.799213</pre>
+<pre class="in"><code>Wye[770]</code></pre>
+<pre class="out">-2.42609</pre>
+<p class="text">Four (4)</p>
+<pre class="in"><code>Exe[639]</code></pre>
+<pre class="out">-1.12992</pre>
+<pre class="in"><code>Wye[757]</code></pre>
+<pre class="out">-2.30662</pre>
+<p class="text">Results.</p>
+<pre class="in"><code>iterations(8)
+
+m00(0.56802), m01(-0.00353582), m02(0.823007), Lx(194.21)
+
+m10(0.822989), m11(-0.00545078), m12(-0.568031), Ly(-148.777)
+
+m20(0.00649448), m21(0.999979), m22(-0.000186212), Lz(67.2281)</code></pre>
+<p class="text">Test No. 4</p>
+<p class="text">Measured position of the camera is x = 161.5, y = -235.5, z = 66.5<br>Camera focal length is 50mm</p>
+<p class="text">One (1)</p>
+<pre class="in"><code>Exe[661]</code></pre>
+<pre class="out">-0.927822</pre>
+<pre class="in"><code>Wye[396]</code></pre>
+<pre class="out">1.01087</pre>
+<p class="text">Two (2)</p>
+<pre class="in"><code>Exe[858]</code></pre>
+<pre class="out">0.88189</pre>
+<pre class="in"><code>Wye[395]</code></pre>
+<pre class="out">1.02006</pre>
+<p class="text">Three (3)</p>
+<pre class="in"><code>Exe[858]</code></pre>
+<pre class="out">0.88189</pre>
+<pre class="in"><code>Wye[627]</code></pre>
+<pre class="out">-1.11196</pre>
+<p class="text">Four (4)</p>
+<pre class="in"><code>Exe[659]</code></pre>
+<pre class="out">-0.946194</pre>
+<pre class="in"><code>Wye[623]</code></pre>
+<pre class="out">-1.0752</pre>
+<p class="text">Results.</p>
+<pre class="in"><code>iterations(10)
+
+m00(0.882346), m01(-0.00592073), m02(0.470564), Lx(155.376)
+
+m10(0.47058), m11(0.0014476), m12(-0.882356), Ly(-228.041)
+
+m20(0.004543), m21(0.999981), m22(0.00406346), Lz(66.9195)</code></pre>
+<p class="text">Test No. 5</p>
+<p class="text">Measured position of the camera is x = xx.x, y = -xx.x, z = xx.x<br>Camera focal length is 28mm</p>
+<p class="text">One (1)</p>
+<pre class="in"><code>Exe[672]</code></pre>
+<pre class="out">-0.826772</pre>
+<pre class="in"><code>Wye[431]</code></pre>
+<pre class="out">0.689229</pre>
+<p class="text">Two (2)</p>
+<pre class="in"><code>Exe[837]</code></pre>
+<pre class="out">0.688976</pre>
+<pre class="in"><code>Wye[433]</code></pre>
+<pre class="out">0.67085</pre>
+<p class="text">Three (3)</p>
+<pre class="in"><code>Exe[833]</code></pre>
+<pre class="out">0.652231</pre>
+<pre class="in"><code>Wye[615]</code></pre>
+<pre class="out">-1.00168</pre>
+<p class="text">Four (4)</p>
+<pre class="in"><code>Exe[667]</code></pre>
+<pre class="out">-0.872703</pre>
+<pre class="in"><code>Wye[609]</code></pre>
+<pre class="out">-0.946542</pre>
+<p class="text">Results.</p>
+<pre class="in"><code>iterations(15)
+
+m00(0.935006), m01(-0.0206485), m02(0.354031), Lx(114.365)
+
+m10(0.353738), m11(-0.0165535), m12(-0.935198), Ly(-187.217)
+
+m20(0.0251709), m21(0.99965), m22(-0.00817341), Lz(65.6139)</code></pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

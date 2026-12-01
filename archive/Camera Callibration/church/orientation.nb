@@ -1,0 +1,204 @@
+(***********************************************************************
+
+                    Mathematica-Compatible Notebook
+
+This notebook can be used on any computer system with Mathematica 3.0,
+MathReader 3.0, or any compatible application. The data for the notebook 
+starts with the line of stars above.
+
+To get the notebook into a Mathematica-compatible application, do one of 
+the following:
+
+* Save the data starting with the line of stars above into a file
+  with a name ending in .nb, then open the file inside the application;
+
+* Copy the data starting with the line of stars above to the
+  clipboard, then use the Paste menu command inside the application.
+
+Data for notebooks contains only printable 7-bit ASCII and can be
+sent directly in email or through ftp in text mode.  Newlines can be
+CR, LF or CRLF (Unix, Macintosh or MS-DOS style).
+
+NOTE: If you modify the data for this notebook not in a Mathematica-
+compatible application, you must delete the line below containing the 
+word CacheID, otherwise Mathematica-compatible applications may try to 
+use invalid cache data.
+
+For more information on notebooks and Mathematica-compatible 
+applications, contact Wolfram Research:
+  web: http://www.wolfram.com
+  email: info@wolfram.com
+  phone: +1-217-398-0700 (U.S.)
+
+Notebook reader applications are available free of charge from 
+Wolfram Research.
+***********************************************************************)
+
+(*CacheID: 232*)
+
+
+(*NotebookFileLineBreakTest
+NotebookFileLineBreakTest*)
+(*NotebookOptionsPosition[      4244,        142]*)
+(*NotebookOutlinePosition[      5112,        172]*)
+(*  CellTagsIndexPosition[      5068,        168]*)
+(*WindowFrame->Normal*)
+
+
+
+Notebook[{
+Cell[BoxData[
+    \(Off[General::"\<spell\>"]\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(maL = \(-\(xa\/La\)\); naL = \(-\(ya\/La\)\); kaL = fov\/La; \)], 
+  "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(mbL = \(-\(xb\/Lb\)\); nbL = \(-\(yb\/Lb\)\); kbL = fov\/Lb; \)], 
+  "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(mcL = \(-\(xc\/Lc\)\); ncL = \(-\(yc\/Lc\)\); kcL = fov\/Lc; \)], 
+  "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(LA = 
+      \@\(\((X - XA)\)\ \((X - XA)\) + \((Y - YA)\)\ \((Y - YA)\) + 
+          \((Z - ZA)\)\ \((Z - ZA)\)\); \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(LB = 
+      \@\(\((X - XB)\)\ \((X - XB)\) + \((Y - YB)\)\ \((Y - YB)\) + 
+          \((Z - ZB)\)\ \((Z - ZB)\)\); \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(LC = 
+      \@\(\((X - XC)\)\ \((X - XC)\) + \((Y - YC)\)\ \((Y - YC)\) + 
+          \((Z - ZC)\)\ \((Z - ZC)\)\); \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(MAL = \(X - XA\)\/LA; NAL = \(Y - YA\)\/LA; KAL = \(Z - ZA\)\/LA; \)], 
+  "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(MBL = \(X - XB\)\/LB; NBL = \(Y - YB\)\/LB; KBL = \(Z - ZB\)\/LB; \)], 
+  "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(MCL = \(X - XC\)\/LC; NCL = \(Y - YC\)\/LC; KCL = \(Z - ZC\)\/LC; \)], 
+  "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(eq0 = MAL == maL\ mX + naL\ nX + kaL\ kX; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(eq1 = MBL == mbL\ mX + nbL\ nX + kbL\ kX; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(eq2 = MCL == mcL\ mX + ncL\ nX + kcL\ kX; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(eq3 = NAL == maL\ mY + naL\ nY + kaL\ kY; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(eq4 = NBL == mbL\ mY + nbL\ nY + kbL\ kY; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(eq5 = NCL == mcL\ mY + ncL\ nY + kcL\ kY; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(eq6 = KAL == maL\ mZ + naL\ nZ + kaL\ kZ; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(eq7 = KBL == mbL\ mZ + nbL\ nZ + kbL\ kZ; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(eq8 = KCL == mcL\ mZ + ncL\ nZ + kcL\ kZ; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(Solve[{eq0, eq1, eq2, eq3, eq4, eq5, eq6, eq7, eq8}, {mX, mY, mZ, nX, 
+        nY, nZ, kX, kY, kZ}]\)], "Input",
+  AspectRatioFixed->True]
+},
+FrontEndVersion->"Microsoft Windows 3.0",
+ScreenRectangle->{{0, 1152}, {0, 808}},
+WindowToolbars->{},
+CellGrouping->Automatic,
+WindowSize->{499, 703},
+WindowMargins->{{10, Automatic}, {Automatic, 15}},
+PrivateNotebookOptions->{"ColorPalette"->{RGBColor, 128}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False}
+]
+
+
+(***********************************************************************
+Cached data follows.  If you edit this Notebook file directly, not using
+Mathematica, you must remove the line containing CacheID at the top of 
+the file.  The cache data will then be recreated when you save this file 
+from within Mathematica.
+***********************************************************************)
+
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+
+(*NotebookFileOutline
+Notebook[{
+Cell[1709, 49, 84, 2, 30, "Input"],
+Cell[1796, 53, 123, 3, 42, "Input"],
+Cell[1922, 58, 123, 3, 42, "Input"],
+Cell[2048, 63, 123, 3, 42, "Input"],
+Cell[2174, 68, 178, 4, 32, "Input"],
+Cell[2355, 74, 178, 4, 32, "Input"],
+Cell[2536, 80, 178, 4, 32, "Input"],
+Cell[2717, 86, 128, 3, 42, "Input"],
+Cell[2848, 91, 128, 3, 42, "Input"],
+Cell[2979, 96, 128, 3, 42, "Input"],
+Cell[3110, 101, 105, 2, 30, "Input"],
+Cell[3218, 105, 105, 2, 30, "Input"],
+Cell[3326, 109, 105, 2, 30, "Input"],
+Cell[3434, 113, 105, 2, 30, "Input"],
+Cell[3542, 117, 105, 2, 30, "Input"],
+Cell[3650, 121, 105, 2, 30, "Input"],
+Cell[3758, 125, 105, 2, 30, "Input"],
+Cell[3866, 129, 105, 2, 30, "Input"],
+Cell[3974, 133, 105, 2, 30, "Input"],
+Cell[4082, 137, 158, 3, 50, "Input"]
+}
+]
+*)
+
+
+
+
+(***********************************************************************
+End of Mathematica Notebook file.
+***********************************************************************)
+

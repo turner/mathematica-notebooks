@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beckmann MDF plot</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Beckmann MDF plot</p>
+<pre class="in"><code>&lt;&lt;Graphics`Graphics`</code></pre>
+<pre class="in"><code>&lt;&lt;Graphics`Graphics3D`</code></pre>
+<pre class="in"><code>&lt;&lt;Graphics`ParametricPlot3D`</code></pre>
+<pre class="in"><code>ca = Cos[theta];</code></pre>
+<pre class="in"><code>ta = Tan[theta];</code></pre>
+<pre class="in"><code>MDF = Exp[-(ta*ta)/(m*m)]/(m*m*Power[ca,4]);</code></pre>
+<pre class="in"><code>m = .2;</code></pre>
+<pre class="in"><code>Plot[{MDF}, {theta, -(.9*Pi/2), (.9*Pi/2)}, PlotRange-&gt;{0, 1.1}, Frame-&gt;True];</code></pre>
+<figure id="f01"><img src="../figures/beckmann-mdf-plot-01.svg" alt="Figure 1"></figure>
+<p class="subtitle">When Beta = 47.7019  deg. the gaussian has the canonical shape</p>
+<pre class="in"><code>Solve[Sqrt[Log[2]]/a == 1, a]</code></pre>
+<pre class="out">{{a -&gt; Sqrt[Log[2]]}}</pre>
+<pre class="in"><code>N[Sqrt[Log[2]]*(180/Pi)]</code></pre>
+<pre class="out">47.7019</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

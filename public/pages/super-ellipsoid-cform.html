@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>super-ellipsoid-cform.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">super-ellipsoid-cform.nb</p>
+<pre class="in"><code>Click[w_, m_] := Cos[w ]^m</code></pre>
+<pre class="in"><code>Snap[w_, m_] := Sin[w ]^m</code></pre>
+<pre class="in"><code>x = Click[vParam, fNorthSouth] Click[uParam, fEastWest];</code></pre>
+<pre class="message">General::&quot;spell1&quot; : 
+  &quot;Possible spelling error: new symbol name &quot;uParam&quot; is similar to existing symbol &quot;vParam&quot;.&quot;</pre>
+<pre class="in"><code>y = Click[vParam, fNorthSouth] Snap[uParam, fEastWest];</code></pre>
+<pre class="in"><code>z = Snap[vParam, fNorthSouth];</code></pre>
+<pre class="in"><code>P = {x, y, z, 1};</code></pre>
+<pre class="in"><code>xform
+   = {{fM00, fM01, fM02, fM03}, {fM10, fM11, fM12, fM13}, {fM20, fM21, 
+      fM22, fM23}};</code></pre>
+<pre class="message">General::&quot;spell1&quot; : 
+  &quot;Possible spelling error: new symbol name &quot;fM10&quot; is similar to existing symbol &quot;fM01&quot;.&quot;</pre>
+<pre class="message">General::&quot;spell1&quot; : 
+  &quot;Possible spelling error: new symbol name &quot;fM20&quot; is similar to existing symbol &quot;fM02&quot;.&quot;</pre>
+<pre class="message">General::&quot;spell1&quot; : 
+  &quot;Possible spelling error: new symbol name &quot;fM21&quot; is similar to existing symbol &quot;fM12&quot;.&quot;</pre>
+<pre class="message">General::&quot;stop&quot; : 
+  &quot;Further output of General :: \&quot;spell1\&quot; will be suppressed during this calculation.&quot;</pre>
+<pre class="in"><code>Q = xform.P;</code></pre>
+<pre class="in"><code>a = Q[[1]];</code></pre>
+<pre class="in"><code>b = Q[[2]];</code></pre>
+<pre class="in"><code>c = Q[[3]];</code></pre>
+<pre class="in"><code>au = CForm[Subscript[∂, uParam] a]</code></pre>
+<pre class="out">-(fEastWest*fM00*Power(Cos(uParam),-1 + fEastWest)*
+      Power(Cos(vParam),fNorthSouth)*Sin(uParam)) + 
+   fEastWest*fM01*Cos(uParam)*
+    Power(Cos(vParam),fNorthSouth)*
+    Power(Sin(uParam),-1 + fEastWest)</pre>
+<pre class="in"><code>bu = CForm[Subscript[∂, uParam] b]</code></pre>
+<pre class="out">-(fEastWest*fM10*Power(Cos(uParam),-1 + fEastWest)*
+      Power(Cos(vParam),fNorthSouth)*Sin(uParam)) + 
+   fEastWest*fM11*Cos(uParam)*
+    Power(Cos(vParam),fNorthSouth)*
+    Power(Sin(uParam),-1 + fEastWest)</pre>
+<pre class="in"><code>cu = CForm[Subscript[∂, uParam] c]</code></pre>
+<pre class="out">-(fEastWest*fM20*Power(Cos(uParam),-1 + fEastWest)*
+      Power(Cos(vParam),fNorthSouth)*Sin(uParam)) + 
+   fEastWest*fM21*Cos(uParam)*
+    Power(Cos(vParam),fNorthSouth)*
+    Power(Sin(uParam),-1 + fEastWest)</pre>
+<pre class="in"><code>av = CForm[Subscript[∂, vParam] a]</code></pre>
+<pre class="out">-(fM00*fNorthSouth*Power(Cos(uParam),fEastWest)*
+      Power(Cos(vParam),-1 + fNorthSouth)*Sin(vParam)) - 
+   fM01*fNorthSouth*Power(Cos(vParam),-1 + fNorthSouth)*
+    Power(Sin(uParam),fEastWest)*Sin(vParam) + 
+   fM02*fNorthSouth*Cos(vParam)*
+    Power(Sin(vParam),-1 + fNorthSouth)</pre>
+<pre class="in"><code>bv = CForm[Subscript[∂, vParam] b]</code></pre>
+<pre class="out">-(fM10*fNorthSouth*Power(Cos(uParam),fEastWest)*
+      Power(Cos(vParam),-1 + fNorthSouth)*Sin(vParam)) - 
+   fM11*fNorthSouth*Power(Cos(vParam),-1 + fNorthSouth)*
+    Power(Sin(uParam),fEastWest)*Sin(vParam) + 
+   fM12*fNorthSouth*Cos(vParam)*
+    Power(Sin(vParam),-1 + fNorthSouth)</pre>
+<pre class="in"><code>cv = CForm[Subscript[∂, vParam] c]</code></pre>
+<pre class="out">-(fM20*fNorthSouth*Power(Cos(uParam),fEastWest)*
+      Power(Cos(vParam),-1 + fNorthSouth)*Sin(vParam)) - 
+   fM21*fNorthSouth*Power(Cos(vParam),-1 + fNorthSouth)*
+    Power(Sin(uParam),fEastWest)*Sin(vParam) + 
+   fM22*fNorthSouth*Cos(vParam)*
+    Power(Sin(vParam),-1 + fNorthSouth)</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

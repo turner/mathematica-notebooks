@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loop Basis plots.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Loop Basis plots.nb</p>
+<pre class="in"><code>BasisZero[t_] := ((1.-t)*(1.-t))/2.</code></pre>
+<pre class="in"><code>BasisOne[t_] := (0.5) + t - t*t</code></pre>
+<pre class="in"><code>BasisTwo[t_] := (t*t)/2.</code></pre>
+<pre class="in"><code>b0 = Plot[ BasisZero[x], {x, 0., 1.}, 
+PlotStyle-&gt;{ { Thickness[.003], RGBColor[1.0, 0.0, 0.0] } },
+PlotRange-&gt;{{0., 1.},{0., 1.}},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;b0 = ((1-t)*(1-t))/2&quot;</span>, <span class="str">&quot;&quot;</span> },
+AspectRatio-&gt;1,
+DisplayFunction-&gt;Identity];</code></pre>
+<pre class="in"><code>b1 = Plot[BasisOne[x], {x, 0., 1.}, 
+PlotStyle-&gt;{ { Thickness[.003], RGBColor[0.0, 1.0, 0.0] } },
+PlotRange-&gt;{{0., 1.},{0., 1.}},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;b1 = (1/2 + t - t*t)&quot;</span>, <span class="str">&quot;&quot;</span> },
+AspectRatio-&gt;1,
+DisplayFunction-&gt;Identity];</code></pre>
+<pre class="in"><code>b2 = Plot[BasisTwo[x], {x, 0., 1.}, 
+PlotStyle-&gt;{ { Thickness[.003], RGBColor[0.0, 0.0, 1.0] } },
+PlotRange-&gt;{{0., 1.},{0., 1.}},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;b2 = (t*t)/2&quot;</span>, <span class="str">&quot;&quot;</span> },
+AspectRatio-&gt;1,
+DisplayFunction-&gt;Identity];</code></pre>
+<pre class="in"><code>Show[b0, b1, b2, DisplayFunction :&gt; $DisplayFunction];</code></pre>
+<figure id="f01"><img src="../figures/loop-basis-plots-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>Show[GraphicsArray[ { b0, b1, b2 } ] ];</code></pre>
+<figure id="f02"><img src="../figures/loop-basis-plots-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>theSize = 4;</code></pre>
+<pre class="in"><code>low = 0.; high = 1.*theSize;</code></pre>
+<pre class="in"><code>Chart[c_Real] := 
+Module[{ basis },
+
+	basis = { 0., 0., 0. };
+	Part[basis, 1] = BasisZero[ (c + 0.5) - Round[c] ];
+	Part[basis, 2] =  BasisOne[ (c + 0.5) - Round[c] ];
+	Part[basis, 3] =  BasisTwo[ (c + 0.5) - Round[c] ];
+	
+	Return[ Sum[Part[basis, i+2], {i, -1, 1}] ]
+]</code></pre>
+<pre class="in"><code>B0 = Plot[BasisZero[ (x + 0.5) - Round[x] ],
+{x, low, high},
+PlotStyle-&gt;{ { Thickness[.003], RGBColor[1.0, 0.0, 0.0] } },
+PlotRange-&gt;{{low, high}, {0., 1.}},
+Axes-&gt;{True, False},
+AxesOrigin-&gt;{0., 0.},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Chart[x]&quot;</span>, <span class="str">&quot;&quot;</span> },
+DisplayFunction-&gt;Identity];</code></pre>
+<pre class="in"><code>B1 = Plot[BasisOne[ (x + 0.5) - Round[x] ],
+{x, low, high},
+PlotStyle-&gt;{ { Thickness[.003], RGBColor[0.0, 1.0, 0.0] } },
+PlotRange-&gt;{{low, high}, {0., 1.}},
+Axes-&gt;{True, False},
+AxesOrigin-&gt;{0., 0.},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Chart[x]&quot;</span>, <span class="str">&quot;&quot;</span> },
+DisplayFunction-&gt;Identity];</code></pre>
+<pre class="in"><code>B2 = Plot[BasisTwo[ (x + 0.5) - Round[x] ],
+{x, low, high},
+PlotStyle-&gt;{ { Thickness[.003], RGBColor[0.0, 0.0, 1.0] } },
+PlotRange-&gt;{{low, high}, {0., 1.}},
+Axes-&gt;{True, False},
+AxesOrigin-&gt;{0., 0.},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Chart[x]&quot;</span>, <span class="str">&quot;&quot;</span> },
+DisplayFunction-&gt;Identity];</code></pre>
+<pre class="in"><code>Show[B0, B1, B2, DisplayFunction :&gt; $DisplayFunction];</code></pre>
+<figure id="f03"><img src="../figures/loop-basis-plots-03.svg" alt="Figure 3"></figure>
+<pre class="in"><code>x = 1.875</code></pre>
+<pre class="out">1.875</pre>
+<pre class="in"><code>(x + 0.5)</code></pre>
+<pre class="out">2.375</pre>
+<pre class="in"><code>Round[x]</code></pre>
+<pre class="out">2</pre>
+<pre class="in"><code>(x + 0.5) - Round[x]</code></pre>
+<pre class="out">0.375</pre>
+<pre class="in"><code>BasisZero[ (x + 0.5) - Round[x] ]</code></pre>
+<pre class="out">0.195312</pre>
+
+<p class="also">The same figures appear in <a href="loop-plots.html">Loop Plots.nb</a>.</p></main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

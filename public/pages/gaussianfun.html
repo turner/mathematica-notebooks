@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GaussianFun.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">GaussianFun.nb</p>
+<h2>Here is the definition of the Gaussian bell curve (after [Heckbert[89]).</h2>
+<h2>Here is the Mathematica code. Note that I base the parameterized Gaussian on a normalized Gaussian. By normalized I mean that the mean is zero (0) and that the standardard deviation (sigma) is one (1).</h2>
+<pre class="in"><code>NormalGaussian[x_] := (1/Sqrt[2*Pi])*Exp[-x^2/2]</code></pre>
+<pre class="in"><code>Gaussian[mean_, sigma_, x_] := (1/sigma)*NormalGaussian[(x-mean)/sigma]</code></pre>
+<h2>Here are some test values.</h2>
+<pre class="in"><code>mean=25; sigma=.4; max = 1/(sigma*Sqrt[2*Pi]);</code></pre>
+<h2>Here is the 1D plot.</h2>
+<pre class="in"><code>Plot[Gaussian[mean, sigma,x], {x, mean-(5*sigma), mean+(5*sigma)}, PlotRange-&gt;{0, max*max}]</code></pre>
+<figure id="f01"><img src="../figures/gaussianfun-01.svg" alt="Figure 1"></figure>
+<pre class="out">-Graphics-</pre>
+
+<p class="also">The same figures appear in <a href="gaussianfun-2.html">GaussianFun.new.nb</a>.</p></main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

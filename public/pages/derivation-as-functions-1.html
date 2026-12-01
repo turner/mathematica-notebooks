@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>derivation as functions 1.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">derivation as functions 1.nb</p>
+<pre class="in"><code>&lt;&lt; <span class="str">&quot;LinearAlgebra`MatrixManipulation`&quot;</span></code></pre>
+<pre class="in"><code>Off[General::<span class="str">&quot;spell&quot;</span>]</code></pre>
+<h3>Derivation of linearized collinearity equations as functions .</h3>
+<pre class="in"><code>F[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  imageY (
+        (-cameraZ + worldZ) Cos[omega] Cos[phi] - 
+          (-cameraY + worldY) Cos[phi] Sin[omega] + 
+          (-cameraX + worldX) Sin[phi]) + 
+    focalLength 
+      (-(-cameraX + worldX) Cos[phi] Sin[kappa] + 
+          (-cameraZ + worldZ) 
+            (Cos[kappa] Sin[omega] + Cos[omega] Sin[kappa] Sin[phi])
+              + (-cameraY + worldY) 
+            (Cos[kappa] Cos[omega] - Sin[kappa] Sin[omega] Sin[phi])
+              )</code></pre>
+<pre class="in"><code>G[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  imageY (
+        (-cameraZ + worldZ) Cos[omega] Cos[phi] - 
+          (-cameraY + worldY) Cos[phi] Sin[omega] + 
+          (-cameraX + worldX) Sin[phi]) + 
+    focalLength 
+      (-(-cameraX + worldX) Cos[phi] Sin[kappa] + 
+          (-cameraZ + worldZ) 
+            (Cos[kappa] Sin[omega] + Cos[omega] Sin[kappa] Sin[phi])
+              + (-cameraY + worldY) 
+            (Cos[kappa] Cos[omega] - Sin[kappa] Sin[omega] Sin[phi])
+              )</code></pre>
+<pre class="in"><code>dFdx[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  (-cameraZ + worldZ) Cos[omega] Cos[phi] - 
+    (-cameraY + worldY) Cos[phi] Sin[omega] + 
+    (-cameraX + worldX) Sin[phi]</code></pre>
+<pre class="in"><code>dGdy[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  (-cameraZ + worldZ) Cos[omega] Cos[phi] - 
+    (-cameraY + worldY) Cos[phi] Sin[omega] + 
+    (-cameraX + worldX) Sin[phi]</code></pre>
+<pre class="in"><code>dFdomega[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  imageX (
+        -(-cameraY + worldY) Cos[omega] Cos[phi] - 
+          (-cameraZ + worldZ) Cos[phi] Sin[omega]) + 
+    focalLength 
+      ((-cameraY + worldY) 
+            (-Sin[kappa] Sin[omega] + 
+                Cos[kappa] Cos[omega] Sin[phi]) + 
+          (-cameraZ + worldZ) 
+            (Cos[omega] Sin[kappa] + Cos[kappa] Sin[omega] Sin[phi])
+              )</code></pre>
+<pre class="in"><code>dGdomega[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  imageY (
+        -(-cameraY + worldY) Cos[omega] Cos[phi] - 
+          (-cameraZ + worldZ) Cos[phi] Sin[omega]) + 
+    focalLength 
+      ((-cameraY + worldY) 
+            (-Cos[kappa] Sin[omega] - 
+                Cos[omega] Sin[kappa] Sin[phi]) + 
+          (-cameraZ + worldZ) 
+            (Cos[kappa] Cos[omega] - Sin[kappa] Sin[omega] Sin[phi])
+              )</code></pre>
+<pre class="in"><code>dFdphi[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  focalLength 
+      (-(-cameraZ + worldZ) Cos[kappa] Cos[omega] 
+            Cos[phi] + 
+          (-cameraY + worldY) Cos[kappa] Cos[phi] Sin[omega] - 
+          (-cameraX + worldX) Cos[kappa] Sin[phi]) + 
+    imageX (
+        (-cameraX + worldX) Cos[phi] - 
+          (-cameraZ + worldZ) Cos[omega] Sin[phi] + 
+          (-cameraY + worldY) Sin[omega] Sin[phi])</code></pre>
+<pre class="in"><code>dGdphi[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  focalLength 
+      ((-cameraZ + worldZ) Cos[omega] Cos[phi] Sin[kappa] - 
+          (-cameraY + worldY) Cos[phi] Sin[kappa] Sin[omega] + 
+          (-cameraX + worldX) Sin[kappa] Sin[phi]) + 
+    imageY (
+        (-cameraX + worldX) Cos[phi] - 
+          (-cameraZ + worldZ) Cos[omega] Sin[phi] + 
+          (-cameraY + worldY) Sin[omega] Sin[phi])</code></pre>
+<pre class="in"><code>dFdkappa[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  focalLength 
+    (-(-cameraX + worldX) Cos[phi] Sin[kappa] + 
+        (-cameraZ + worldZ) 
+          (Cos[kappa] Sin[omega] + Cos[omega] Sin[kappa] Sin[phi])
+            + (-cameraY + worldY) 
+          (Cos[kappa] Cos[omega] - Sin[kappa] Sin[omega] Sin[phi]))</code></pre>
+<pre class="in"><code>dGdkappa[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  focalLength 
+    (-(-cameraX + worldX) Cos[kappa] Cos[phi] + 
+        (-cameraZ + worldZ) 
+          (-Sin[kappa] Sin[omega] + 
+              Cos[kappa] Cos[omega] Sin[phi]) + 
+        (-cameraY + worldY) 
+          (-Cos[omega] Sin[kappa] - 
+              Cos[kappa] Sin[omega] Sin[phi]))</code></pre>
+<pre class="in"><code>dFdcameraX[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  -focalLength Cos[kappa] Cos[phi] - imageX Sin[phi]</code></pre>
+<pre class="in"><code>dGdcameraX[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  focalLength Cos[phi] Sin[kappa] - imageY Sin[phi]</code></pre>
+<pre class="in"><code>dFdcameraY[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  imageX Cos[phi] Sin[omega] + 
+    focalLength 
+      (-Cos[omega] Sin[kappa] - Cos[kappa] Sin[omega] Sin[phi])</code></pre>
+<pre class="in"><code>dGdcameraY[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  imageY Cos[phi] Sin[omega] + 
+    focalLength 
+      (-Cos[kappa] Cos[omega] + Sin[kappa] Sin[omega] Sin[phi])</code></pre>
+<pre class="in"><code>dFdcameraZ[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  -imageX Cos[omega] Cos[phi] + 
+    focalLength 
+      (-Sin[kappa] Sin[omega] + Cos[kappa] Cos[omega] Sin[phi])</code></pre>
+<pre class="in"><code>dGdcameraZ[imageX_, imageY_, worldX_, worldY_, worldZ_] := 
+  -imageY Cos[omega] Cos[phi] + 
+    focalLength 
+      (-Cos[kappa] Sin[omega] - Cos[omega] Sin[kappa] Sin[phi])</code></pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

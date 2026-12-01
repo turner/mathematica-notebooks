@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C. Schlick - bias &amp; gain.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">C. Schlick - bias &amp; gain.nb</p>
+<pre class="in"><code>Bias[p_, b_] := p/((1./b - 2.)*(1. - p) + 1.)</code></pre>
+<pre class="in"><code>Gain[p_, g_] := 
+If[p &lt; .5, 
+Return[p/((1./g - 2.)*(1. - 2.*p) + 1.)], 
+Return[((1./g - 2.)*(1. - 2.*p) - p)/((1./g - 2.)*(1. - 2.*p) - 1.)]
+]</code></pre>
+<pre class="in"><code>linearPlot = Plot[x, {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[0.0, 0.0, 1.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	Frame -&gt; True, 
+  	FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;f(x), bias(x), and gain(x)&quot;</span>, <span class="str">&quot;&quot;</span> }, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>biasPlot = Plot[Bias[x, .45], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[1.0, 0.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	Frame -&gt; True, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>gainPlot = Plot[Gain[x, .45], {x, 0., 1.}, 
+  	AspectRatio -&gt; 1, 
+  	AxesOrigin -&gt; {0., 0.}, 
+  	PlotStyle -&gt; { { Thickness[.01], RGBColor[0.0, 1.0, 0.0] } } , 
+  	PlotRange -&gt; {{0., 1.}, {0., 1.}}, 
+  	Frame -&gt; True, 
+  	DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>Show[linearPlot, biasPlot, gainPlot, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<figure id="f01"><img src="../figures/c-schlick-bias-gain-01.svg" alt="Figure 1"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

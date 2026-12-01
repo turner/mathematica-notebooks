@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>calculator.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">calculator.nb</p>
+<h3>What is the angle of view for a given focal length ?</h3>
+<p class="text">Focal length ( f, millimeters).</p>
+<pre class="in"><code>f = 15;</code></pre>
+<p class="text">Diagonal of a 35mm frame of film and the corresponding angle of view (degrees). <b>Note: Camera is in landscape orientation.</b></p>
+<pre class="in"><code>diagonal = Sqrt[24. 24. + 36. 36.];</code></pre>
+<pre class="in"><code>diagonalFOV = N[(2. ArcTan[diagonal/(2. f)])/Degree]</code></pre>
+<div class="out">110.5270374374841</div>
+<p class="text">Vertical angle of view (degrees).</p>
+<pre class="in"><code>verticalFOV = N[(2. ArcTan[36./(2. f)])/Degree]</code></pre>
+<div class="out">100.38885781546962</div>
+<p class="text">Horizontal angle of view (degrees).</p>
+<pre class="in"><code>horizontalFOV = N[(2. ArcTan[24./(2. f)])/Degree]</code></pre>
+<div class="out">77.31961650818019</div>
+<h3>Given a lense focal length,  what is the overlap between frames for a given number of frames ?</h3>
+<p class="text">Number of frames shot (sectors).</p>
+<pre class="in"><code>sectors = 12;</code></pre>
+<pre class="in"><code>Show[Graphics[{Thickness[0.004], Dashing[{0.02, 0.01}], Table[{Hue[RandomReal[{0.25, 0.55}], RandomReal[{0.2, 0.75}], RandomReal[{0.7, 0.75}]], Disk[{0, 0}, 1.15, {(-(j 360)/sectors - 360/(sectors 2)) °, (-(j 360)/sectors - 360/(sectors 2) + 360/sectors) °}]}, {j, 0, sectors - 1}], Table[{GrayLevel[0.25], Line[{{0, 0}, 1.25 {Cos[(2 π (-j))/sectors], Sin[(2 π (-j))/sectors]}}]}, {j, 0, sectors - 1}], Table[{Hue[RandomReal[{0.5, 0.55}], RandomReal[{0.5, 0.55}], RandomReal[{0.2, 0.25}]], Line[{{0, 0}, (1.-(j 0.5)/(sectors - 1)) {Cos[(2 π (-j))/sectors - (verticalFOV °)/2], Sin[(2 π (-j))/sectors - (verticalFOV °)/2]}}], Line[{{0, 0}, (1.-(j 0.5)/(sectors - 1)) {Cos[(2 π (-j))/sectors + (verticalFOV °)/2], Sin[(2 π (-j))/sectors + (verticalFOV °)/2]}}], Circle[{0, 0}, 1.-(j 0.5)/(sectors - 1), {(-(j 360)/sectors - verticalFOV/2) °, (-(j 360)/sectors - verticalFOV/2 + verticalFOV) °}]}, {j, 0, sectors - 1}]}], PlotRange -&gt; {{-1.25, 1.25}, {-1.25, 1.25}}, AspectRatio -&gt; 1]</code></pre>
+<figure id="f01"><img src="../figures/calculator-01.svg" alt="Figure 1"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

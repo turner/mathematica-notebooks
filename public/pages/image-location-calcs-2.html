@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>image location calcs..nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">image location calcs..nb</p>
+<p class="text">Conversion to/from inches/millimeters.</p>
+<pre class="in"><code>toMillimeter = 25.4;</code></pre>
+<pre class="in"><code>toInch = .03937;</code></pre>
+<p class="text">These are the dimensions of the Kodak DCS200 CCD.</p>
+<pre class="in"><code>widthPixels = 1524.;</code></pre>
+<pre class="in"><code>heightPixels = 1012.;</code></pre>
+<pre class="in"><code>widthMillimeter = 14.;</code></pre>
+<pre class="in"><code>heightMillimeter = 9.3;</code></pre>
+<p class="text">The CCD cells are square so the following is true for x and y calculations.</p>
+<pre class="in"><code>pixelsPerMillimeter = widthPixels/widthMillimeter;</code></pre>
+<p class="text">The size of a 35mm frame in pixels.</p>
+<pre class="in"><code>pixelsPerMillimeter 36</code></pre>
+<div class="out">3918.857142857142</div>
+<pre class="in"><code>pixelsPerMillimeter 24</code></pre>
+<div class="out">2612.571428571429</div>
+<p class="text">Origin centered location of landmarks on image plane in millimeters.</p>
+<pre class="in"><code>Exe[x_] := (x widthMillimeter)/widthPixels - widthMillimeter/2.</code></pre>
+<pre class="in"><code>Wye[y_] := 
+  ((heightPixels - y) heightMillimeter)/heightPixels - 
+    heightMillimeter/2.</code></pre>
+<p class="text">Image Landmarks (clockwise starting at upper left of PhotoShop image)</p>
+<p class="text">One (1)</p>
+<pre class="in"><code>Exe[876]</code></pre>
+<div class="out">1.047244094488189</div>
+<pre class="in"><code>Wye[449]</code></pre>
+<div class="out">0.5238142292490116</div>
+<p class="text">Two (2)</p>
+<pre class="in"><code>Exe[1302]</code></pre>
+<div class="out">4.960629921259843</div>
+<pre class="in"><code>Wye[640]</code></pre>
+<div class="out">-1.231422924901186</div>
+<p class="text">Three (3)</p>
+<pre class="in"><code>Exe[863]</code></pre>
+<div class="out">0.927821522309711</div>
+<pre class="in"><code>Wye[877]</code></pre>
+<div class="out">-3.409387351778657</div>
+<p class="text">Four (4)</p>
+<pre class="in"><code>Exe[206]</code></pre>
+<div class="out">-5.107611548556431</div>
+<pre class="in"><code>Wye[729]</code></pre>
+<div class="out">-2.049308300395257</div>
+<p class="text">Image Space Landmarks</p>
+<p class="text">Iterations(6)<br><br>Actual focal length = (28) KODAK DCS focal length(times 2.6) = (72.8)<br><br>Actual vertical fov(46.3972) KODAK DCS fov(18.7204)<br><br>omega(-20.7827) phi(-41.3692) kapppa(-13.9545)<br><br>m00(0.728319), m01(0.180977), m02(-0.660908), Lx(76.345)<br><br>m10(0.00212412), m11(0.963892), m12(0.266284), Ly(29.0697)<br><br>m20(0.685235), m21(-0.195343), m22(0.701636), Lz(150.296)</p>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

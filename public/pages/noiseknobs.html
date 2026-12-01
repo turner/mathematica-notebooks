@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NoiseKnobs.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">NoiseKnobs.nb</p>
+<pre class="in"><code>c0 = {0,0,0};
+d0 = Table[Random[]/10^0, {2^0}];
+d1 = Table[Random[]/10^1, {2^1}];
+d2 = Table[Random[]/10^2, {2^2}];
+d3 = Table[Random[]/10^3, {2^3}];
+d4 = Table[Random[]/10^4, {2^4}];</code></pre>
+<h3>Play with values of f0...f4 and plot results</h3>
+<pre class="in"><code>f0 = 0;
+f1 = 0;
+f2 = 0;
+f3 = 0;
+f4 = Power[2, 2];
+
+c5 =  Synthesize[Synthesize[Synthesize[Synthesize[Synthesize[c0, f0*d0], f1*d1], f2*d2], f3*d3], f4*d4];</code></pre>
+<pre class="in"><code>theSignalPoints = ListPlot[c5,
+PlotStyle-&gt;{ PointSize[.01], RGBColor[1.0, 0.0, 0.0] },
+Axes-&gt;{True, False},
+AxesOrigin-&gt;{0., 0.},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Wavelet Based Multi-Frequency Signal&quot;</span>, <span class="str">&quot;&quot;</span> },
+DisplayFunction-&gt;Identity];</code></pre>
+<pre class="message">ListPlot::lpn: &quot;Synthesize[Synthesize[Synthesize[Synthesize[Synthesize[{0, 0, 0}, {0.`}], {0.`, 0.`}], {0.`, 0.`, 0.`, 0.`}], {0.`, 0.`, 0.`, 0.`, 0.`, 0.`, 0.`, 0.`}], {0.000041163249351254073`, 0.00005669142111483766`, 0.00004516098555757829`, 0.000055327637323654626`, 0.0003700085222606647`, 0.00024624020621913004`, 0.000051573852718876937`, 0.00011610553142943246`, 0.000020853275928397547`, 0.0002233545668897815`, 0.00022563658190693424`, 0.00032739150228677853`, 0.0000471379158046373`, 0.0002788639390329974`, 0.00035138929911837923`, 0.0001192651776099316`}] is not a list of numbers or pairs of numbers. »&quot;</pre>
+<pre class="in"><code>theSignalCurve = ListPlot[c5,
+PlotStyle-&gt;{ PointSize[.01], RGBColor[0.0, 0.0, 1.0] },
+PlotJoined-&gt;True,
+Axes-&gt;{True, False},
+AxesOrigin-&gt;{0., 0.},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Wavelet Based Multi-Frequency Signal&quot;</span>, <span class="str">&quot;&quot;</span> },
+DisplayFunction-&gt;Identity];</code></pre>
+<pre class="message">ListLinePlot::lpn: &quot;Synthesize[Synthesize[Synthesize[Synthesize[Synthesize[{0, 0, 0}, {0.`}], {0.`, 0.`}], {0.`, 0.`, 0.`, 0.`}], {0.`, 0.`, 0.`, 0.`, 0.`, 0.`, 0.`, 0.`}], {0.000041163249351254073`, 0.00005669142111483766`, 0.00004516098555757829`, 0.000055327637323654626`, 0.0003700085222606647`, 0.00024624020621913004`, 0.000051573852718876937`, 0.00011610553142943246`, 0.000020853275928397547`, 0.0002233545668897815`, 0.00022563658190693424`, 0.00032739150228677853`, 0.0000471379158046373`, 0.0002788639390329974`, 0.00035138929911837923`, 0.0001192651776099316`}] is not a list of numbers or pairs of numbers. »&quot;</pre>
+<pre class="in"><code>Show[theSignalCurve, theSignalPoints, DisplayFunction :&gt; $DisplayFunction];</code></pre>
+<pre class="message">Show::gcomb: &quot;Could not combine the graphics objects in Show[ListPlot[Synthesize[Synthesize[Synthesize[Synthesize[Synthesize[{« 3 »}, {« 1 »}], {0.`, 0.`}], {0.`, 0.`, 0.`, 0.`}], {0.`, 0.`, 0.`, 0.`, 0.`, 0.`, 0.`, 0.`}], {0.000041163249351254073`, 0.00005669142111483766`, 0.00004516098555757829`, 0.000055327637323654626`, 0.0003700085222606647`, 0.00024624020621913004`, 0.000051573852718876937`, 0.00011610553142943246`, 0.000020853275928397547`, 0.0002233545668897815`, 0.00022563658190693424`, 0.00032739150228677853`, 0.0000471379158046373`, 0.0002788639390329974`, 0.00035138929911837923`, 0.0001192651776099316`}], PlotStyle → {PointSize[0.01`], RGBColor[0.`, 0.`, 1.`]}, « 4 », FrameLabel → {\&quot;\&quot;, \&quot;\&quot;, \&quot;Wavelet Based Multi-Frequency Signal\&quot;, \&quot;\&quot;}, DisplayFunction → Identity], « 1 », « 15 » ⧴ « 16 »]. »&quot;</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

@@ -1,0 +1,334 @@
+(***********************************************************************
+
+                    Mathematica-Compatible Notebook
+
+This notebook can be used on any computer system with Mathematica 3.0,
+MathReader 3.0, or any compatible application. The data for the notebook 
+starts with the line of stars above.
+
+To get the notebook into a Mathematica-compatible application, do one of 
+the following:
+
+* Save the data starting with the line of stars above into a file
+  with a name ending in .nb, then open the file inside the application;
+
+* Copy the data starting with the line of stars above to the
+  clipboard, then use the Paste menu command inside the application.
+
+Data for notebooks contains only printable 7-bit ASCII and can be
+sent directly in email or through ftp in text mode.  Newlines can be
+CR, LF or CRLF (Unix, Macintosh or MS-DOS style).
+
+NOTE: If you modify the data for this notebook not in a Mathematica-
+compatible application, you must delete the line below containing the 
+word CacheID, otherwise Mathematica-compatible applications may try to 
+use invalid cache data.
+
+For more information on notebooks and Mathematica-compatible 
+applications, contact Wolfram Research:
+  web: http://www.wolfram.com
+  email: info@wolfram.com
+  phone: +1-217-398-0700 (U.S.)
+
+Notebook reader applications are available free of charge from 
+Wolfram Research.
+***********************************************************************)
+
+(*CacheID: 232*)
+
+
+(*NotebookFileLineBreakTest
+NotebookFileLineBreakTest*)
+(*NotebookOptionsPosition[      6716,        239]*)
+(*NotebookOutlinePosition[      7632,        270]*)
+(*  CellTagsIndexPosition[      7588,        266]*)
+(*WindowFrame->Normal*)
+
+
+
+Notebook[{
+Cell[BoxData[
+    \(Click[w_, m_] := Cos[w]\^m\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(Snap[w_, m_] := Sin[w]\^m\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(\(x = Click[vParam, fNorthSouth]\ Click[uParam, fEastWest]; \)\)], 
+  "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(General::"spell1" \( : \ \) 
+      "Possible spelling error: new symbol name \"\!\(uParam\)\" is similar \
+to existing symbol \"\!\(vParam\)\"."\)], "Message"]
+}, Open  ]],
+
+Cell[BoxData[
+    \(\(y = Click[vParam, fNorthSouth]\ Snap[uParam, fEastWest]; \)\)], 
+  "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(z = Snap[vParam, fNorthSouth]; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(P = {x, y, z, 1}; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(\(xform
+       = {{fM00, fM01, fM02, fM03}, {fM10, fM11, fM12, fM13}, {fM20, fM21, 
+          fM22, fM23}}; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(General::"spell1" \( : \ \) 
+      "Possible spelling error: new symbol name \"\!\(fM10\)\" is similar to \
+existing symbol \"\!\(fM01\)\"."\)], "Message"],
+
+Cell[BoxData[
+    \(General::"spell1" \( : \ \) 
+      "Possible spelling error: new symbol name \"\!\(fM20\)\" is similar to \
+existing symbol \"\!\(fM02\)\"."\)], "Message"],
+
+Cell[BoxData[
+    \(General::"spell1" \( : \ \) 
+      "Possible spelling error: new symbol name \"\!\(fM21\)\" is similar to \
+existing symbol \"\!\(fM12\)\"."\)], "Message"],
+
+Cell[BoxData[
+    \(General::"stop" \( : \ \) 
+      "Further output of \!\(General :: \"spell1\"\) will be suppressed \
+during this calculation."\)], "Message"]
+}, Open  ]],
+
+Cell[BoxData[
+    \(\(Q = xform.P; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(a = Q\[LeftDoubleBracket]1\[RightDoubleBracket]; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(b = Q\[LeftDoubleBracket]2\[RightDoubleBracket]; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[BoxData[
+    \(\(c = Q\[LeftDoubleBracket]3\[RightDoubleBracket]; \)\)], "Input",
+  AspectRatioFixed->True],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(au = CForm[\[PartialD]\_uParam a]\)], "Input",
+  AspectRatioFixed->True],
+
+Cell["\<\
+-(fEastWest*fM00*Power(Cos(uParam),-1 + fEastWest)*
+      Power(Cos(vParam),fNorthSouth)*Sin(uParam)) + 
+   fEastWest*fM01*Cos(uParam)*
+    Power(Cos(vParam),fNorthSouth)*
+    Power(Sin(uParam),-1 + fEastWest)\
+\>", "Output",
+  Evaluatable->False,
+  LineSpacing->{1, 0},
+  AspectRatioFixed->True]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(bu = CForm[\[PartialD]\_uParam b]\)], "Input",
+  AspectRatioFixed->True],
+
+Cell["\<\
+-(fEastWest*fM10*Power(Cos(uParam),-1 + fEastWest)*
+      Power(Cos(vParam),fNorthSouth)*Sin(uParam)) + 
+   fEastWest*fM11*Cos(uParam)*
+    Power(Cos(vParam),fNorthSouth)*
+    Power(Sin(uParam),-1 + fEastWest)\
+\>", "Output",
+  Evaluatable->False,
+  LineSpacing->{1, 0},
+  AspectRatioFixed->True]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(cu = CForm[\[PartialD]\_uParam c]\)], "Input",
+  AspectRatioFixed->True],
+
+Cell["\<\
+-(fEastWest*fM20*Power(Cos(uParam),-1 + fEastWest)*
+      Power(Cos(vParam),fNorthSouth)*Sin(uParam)) + 
+   fEastWest*fM21*Cos(uParam)*
+    Power(Cos(vParam),fNorthSouth)*
+    Power(Sin(uParam),-1 + fEastWest)\
+\>", "Output",
+  Evaluatable->False,
+  LineSpacing->{1, 0},
+  AspectRatioFixed->True]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(av = CForm[\[PartialD]\_vParam a]\)], "Input",
+  AspectRatioFixed->True],
+
+Cell["\<\
+-(fM00*fNorthSouth*Power(Cos(uParam),fEastWest)*
+      Power(Cos(vParam),-1 + fNorthSouth)*Sin(vParam)) - 
+   fM01*fNorthSouth*Power(Cos(vParam),-1 + fNorthSouth)*
+    Power(Sin(uParam),fEastWest)*Sin(vParam) + 
+   fM02*fNorthSouth*Cos(vParam)*
+    Power(Sin(vParam),-1 + fNorthSouth)\
+\>", "Output",
+  Evaluatable->False,
+  LineSpacing->{1, 0},
+  AspectRatioFixed->True]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(bv = CForm[\[PartialD]\_vParam b]\)], "Input",
+  AspectRatioFixed->True],
+
+Cell["\<\
+-(fM10*fNorthSouth*Power(Cos(uParam),fEastWest)*
+      Power(Cos(vParam),-1 + fNorthSouth)*Sin(vParam)) - 
+   fM11*fNorthSouth*Power(Cos(vParam),-1 + fNorthSouth)*
+    Power(Sin(uParam),fEastWest)*Sin(vParam) + 
+   fM12*fNorthSouth*Cos(vParam)*
+    Power(Sin(vParam),-1 + fNorthSouth)\
+\>", "Output",
+  Evaluatable->False,
+  LineSpacing->{1, 0},
+  AspectRatioFixed->True]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(cv = CForm[\[PartialD]\_vParam c]\)], "Input",
+  AspectRatioFixed->True],
+
+Cell["\<\
+-(fM20*fNorthSouth*Power(Cos(uParam),fEastWest)*
+      Power(Cos(vParam),-1 + fNorthSouth)*Sin(vParam)) - 
+   fM21*fNorthSouth*Power(Cos(vParam),-1 + fNorthSouth)*
+    Power(Sin(uParam),fEastWest)*Sin(vParam) + 
+   fM22*fNorthSouth*Cos(vParam)*
+    Power(Sin(vParam),-1 + fNorthSouth)\
+\>", "Output",
+  Evaluatable->False,
+  LineSpacing->{1, 0},
+  AspectRatioFixed->True]
+}, Open  ]]
+},
+FrontEndVersion->"Microsoft Windows 3.0",
+ScreenRectangle->{{0, 1024}, {0, 712}},
+WindowToolbars->{},
+CellGrouping->Automatic,
+WindowSize->{903, 637},
+WindowMargins->{{80, Automatic}, {Automatic, 5}},
+PrivateNotebookOptions->{"ColorPalette"->{RGBColor, 128}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+CharacterEncoding->"MacintoshAutomaticEncoding"
+]
+
+
+(***********************************************************************
+Cached data follows.  If you edit this Notebook file directly, not using
+Mathematica, you must remove the line containing CacheID at the top of 
+the file.  The cache data will then be recreated when you save this file 
+from within Mathematica.
+***********************************************************************)
+
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+
+(*NotebookFileOutline
+Notebook[{
+Cell[1709, 49, 85, 2, 30, "Input"],
+Cell[1797, 53, 84, 2, 30, "Input"],
+
+Cell[CellGroupData[{
+Cell[1906, 59, 124, 3, 30, "Input"],
+Cell[2033, 64, 179, 3, 25, "Message"]
+}, Open  ]],
+Cell[2227, 70, 123, 3, 30, "Input"],
+Cell[2353, 75, 94, 2, 30, "Input"],
+Cell[2450, 79, 81, 2, 30, "Input"],
+
+Cell[CellGroupData[{
+Cell[2556, 85, 169, 4, 30, "Input"],
+Cell[2728, 91, 175, 3, 25, "Message"],
+Cell[2906, 96, 175, 3, 25, "Message"],
+Cell[3084, 101, 175, 3, 25, "Message"],
+Cell[3262, 106, 161, 3, 25, "Message"]
+}, Open  ]],
+Cell[3438, 112, 76, 2, 30, "Input"],
+Cell[3517, 116, 112, 2, 30, "Input"],
+Cell[3632, 120, 112, 2, 30, "Input"],
+Cell[3747, 124, 112, 2, 30, "Input"],
+
+Cell[CellGroupData[{
+Cell[3884, 130, 92, 2, 30, "Input"],
+Cell[3979, 134, 306, 9, 101, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[4322, 148, 92, 2, 30, "Input"],
+Cell[4417, 152, 306, 9, 101, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[4760, 166, 92, 2, 30, "Input"],
+Cell[4855, 170, 306, 9, 101, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[5198, 184, 92, 2, 30, "Input"],
+Cell[5293, 188, 381, 10, 116, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[5711, 203, 92, 2, 30, "Input"],
+Cell[5806, 207, 381, 10, 116, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[6224, 222, 92, 2, 30, "Input"],
+Cell[6319, 226, 381, 10, 116, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+
+
+
+(***********************************************************************
+End of Mathematica Notebook file.
+***********************************************************************)
+

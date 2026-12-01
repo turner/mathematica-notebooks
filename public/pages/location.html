@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>location</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">location</p>
+<pre class="in"><code>Off[General::spell]</code></pre>
+<pre class="in"><code>xa = 0.5; ya = 0.5;</code></pre>
+<pre class="in"><code>xb =-0.5; yb = 0.5;</code></pre>
+<pre class="in"><code>xc =-0.5; yc =-0.5;</code></pre>
+<pre class="in"><code>fov = 1.0;</code></pre>
+<pre class="in"><code>XA = 16.0; YA = 16.0; ZA =-16.0;</code></pre>
+<pre class="in"><code>XB =-16.0; YB = 16.0; ZB =-16.0;</code></pre>
+<pre class="in"><code>XC =-16.0; YC =-16.0; ZC =-16.0;</code></pre>
+<pre class="in"><code>La = Sqrt[xa*xa + ya*ya + fov*fov];</code></pre>
+<pre class="in"><code>Lb = Sqrt[xb*xb + yb*yb + fov*fov];</code></pre>
+<pre class="in"><code>Lc = Sqrt[xc*xc + yc*yc + fov*fov];</code></pre>
+<pre class="in"><code>cosaLb = (xa*xb + ya*yb + fov*fov)/(La*Lb);</code></pre>
+<pre class="in"><code>cosbLc = (xb*xc + yb*yc + fov*fov)/(Lb*Lc);</code></pre>
+<pre class="in"><code>coscLa = (xc*xa + yc*ya + fov*fov)/(Lc*La);</code></pre>
+<pre class="in"><code>dxa = X - XA; dya = Y - YA; dza = Z - ZA;</code></pre>
+<pre class="in"><code>dxb = X - XB; dyb = Y - YB; dzb = Z - ZB;</code></pre>
+<pre class="in"><code>dxc = X - XC; dyc = Y - YC; dzc = Z - ZC;</code></pre>
+<pre class="in"><code>fAB = (dxa*dxb + dya*dyb + dza*dzb)/(Sqrt[dxa*dxa + dya*dya + dza*dza]*Sqrt[dxb*dxb + dyb*dyb + dzb*dzb]);</code></pre>
+<pre class="in"><code>fBC = (dxb*dxc + dyb*dyc + dzb*dzc)/(Sqrt[dxb*dxb + dyb*dyb + dzb*dzb]*Sqrt[dxc*dxc + dyc*dyc + dzc*dzc]);</code></pre>
+<pre class="in"><code>fCA = (dxc*dxa + dyc*dya + dzc*dza)/(Sqrt[dxc*dxc + dyc*dyc + dzc*dzc]*Sqrt[dxa*dxa + dya*dya + dza*dza]);</code></pre>
+<pre class="in"><code>m00 = D[fAB, X]; m01 = D[fAB, Y]; m02 = D[fAB, Z];</code></pre>
+<pre class="in"><code>m10 = D[fBC, X]; m11 = D[fBC, Y]; m12 = D[fBC, Z];</code></pre>
+<pre class="in"><code>m20 = D[fCA, X]; m21 = D[fCA, Y]; m22 = D[fCA, Z];</code></pre>
+<pre class="in"><code>X = 2.0 + (-1.16759) + (-0.785345) + (-0.0470939)</code></pre>
+<pre class="out">-0.0000289</pre>
+<pre class="in"><code>Y =-2.0 + (1.16759) + (0.785345) + (0.0470939)</code></pre>
+<pre class="out">0.0000289</pre>
+<pre class="in"><code>Z = 10.0 + (5.27077) + (0.736536) + (-0.00723814)</code></pre>
+<pre class="out">16.0001</pre>
+<pre class="in"><code>e0 = cosaLb - fAB</code></pre>
+<pre class="out">           -7
+-7.41805 10</pre>
+<pre class="in"><code>e1 = cosbLc - fBC</code></pre>
+<pre class="out">           -7
+-7.41805 10</pre>
+<pre class="in"><code>e2 = coscLa - fCA</code></pre>
+<pre class="out">         -6
+-1.885 10</pre>
+<pre class="in"><code>Solve[{m00*dX + m01*dY + m02*dZ == e0, m10*dX + m11*dY + m12*dZ == e1, m20*dX + m21*dY + m22*dZ == e2}, {dX, dY, dZ}]</code></pre>
+<pre class="out">{{dX -&gt; 0.0000289002, dY -&gt; -0.0000289002, dZ -&gt; -0.0000678601}}</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

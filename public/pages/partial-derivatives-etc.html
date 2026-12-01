@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>partial derivatives etc..nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">partial derivatives etc..nb</p>
+<pre class="in"><code>Off[General::<span class="str">&quot;spell&quot;</span>]</code></pre>
+<pre class="in"><code>m11 = Cos[phi] Cos[kappa];</code></pre>
+<pre class="in"><code>m12 = Sin[omega] Sin[phi] Cos[kappa] + Cos[omega] Sin[kappa];</code></pre>
+<pre class="in"><code>m13 = -Cos[omega] Sin[phi] Cos[kappa] + Sin[omega] Sin[kappa];</code></pre>
+<pre class="in"><code>m21 = -Cos[phi] Sin[kappa];</code></pre>
+<pre class="in"><code>m22 = -Sin[omega] Sin[phi] Sin[kappa] + Cos[omega] Cos[kappa];</code></pre>
+<pre class="in"><code>m23 = Cos[omega] Sin[phi] Sin[kappa] + Sin[omega] Cos[kappa];</code></pre>
+<pre class="in"><code>m31 = Sin[phi];</code></pre>
+<pre class="in"><code>m32 = -Sin[omega] Cos[phi];</code></pre>
+<pre class="in"><code>m33 = Cos[omega] Cos[phi];</code></pre>
+<pre class="in"><code>qa = m31 (XA - XL) + m32 (YA - YL) + m33 (ZA - ZL);</code></pre>
+<pre class="in"><code>ra = m11 (XA - XL) + m12 (YA - YL) + m13 (ZA - ZL);</code></pre>
+<pre class="in"><code>sa = m21 (XA - XL) + m22 (YA - YL) + m23 (ZA - ZL);</code></pre>
+<pre class="in"><code>dXA = XA - XL; dYA = YA - YL; dZA = ZA - ZL;</code></pre>
+<pre class="in"><code>F = qa xa + ra f;</code></pre>
+<pre class="in"><code>Ffunc = CForm[Simplify[F]];</code></pre>
+<pre class="in"><code>dFdxa = CForm[Simplify[Subscript[∂, xa] F]];</code></pre>
+<pre class="in"><code>dFdomega = CForm[Simplify[Subscript[∂, omega] F]];</code></pre>
+<pre class="in"><code>dFdphi = CForm[Simplify[Subscript[∂, phi] F]];</code></pre>
+<pre class="in"><code>dFdkappa = CForm[Simplify[Subscript[∂, kappa] F]];</code></pre>
+<pre class="in"><code>dFdXL = CForm[Simplify[Subscript[∂, XL] F]];</code></pre>
+<pre class="in"><code>dFdYL = CForm[Simplify[Subscript[∂, YL] F]];</code></pre>
+<pre class="message">General::&quot;spell1&quot; : 
+  &quot;Possible spelling error: new symbol name &quot;dFdYL&quot; is similar to existing symbol &quot;dFdXL&quot;.&quot;</pre>
+<pre class="in"><code>dFdZL = CForm[Simplify[Subscript[∂, ZL] F]];</code></pre>
+<pre class="message">General::&quot;spell&quot; : 
+  &quot;Possible spelling error: new symbol name &quot;dFdZL&quot; is similar to existing symbols {dFdXL, dFdYL}.&quot;</pre>
+<pre class="in"><code>G = qa ya + sa f;</code></pre>
+<pre class="in"><code>Gfunc = CForm[Simplify[G]];</code></pre>
+<pre class="message">General::&quot;spell1&quot; : 
+  &quot;Possible spelling error: new symbol name &quot;Gfunc&quot; is similar to existing symbol &quot;Ffunc&quot;.&quot;</pre>
+<pre class="in"><code>dGdya = CForm[Simplify[Subscript[∂, ya] G]];</code></pre>
+<pre class="in"><code>dGdomega = CForm[Simplify[Subscript[∂, omega] G]];</code></pre>
+<pre class="message">General::spell1: Possible spelling error: new symbol name &quot;dGdomega&quot; is similar to existing symbol &quot;dFdomega&quot;.</pre>
+<pre class="in"><code>dGdphi = CForm[Simplify[Subscript[∂, phi] G]];</code></pre>
+<pre class="message">General::spell1: Possible spelling error: new symbol name &quot;dGdphi&quot; is similar to existing symbol &quot;dFdphi&quot;.</pre>
+<pre class="in"><code>dGdkappa = CForm[Simplify[Subscript[∂, kappa] G]];</code></pre>
+<pre class="message">General::spell1: Possible spelling error: new symbol name &quot;dGdkappa&quot; is similar to existing symbol &quot;dFdkappa&quot;.</pre>
+<pre class="in"><code>dGdXL = CForm[Simplify[Subscript[∂, XL] G]];</code></pre>
+<pre class="message">General::spell1: Possible spelling error: new symbol name &quot;dGdXL&quot; is similar to existing symbol &quot;dFdXL&quot;.</pre>
+<pre class="in"><code>dGdYL = CForm[Simplify[Subscript[∂, YL] G]];</code></pre>
+<pre class="message">General::spell: Possible spelling error: new symbol name &quot;dGdYL&quot; is similar to existing symbols {dFdYL, dGdXL}.</pre>
+<pre class="in"><code>dGdZL = CForm[Simplify[Subscript[∂, ZL] G]];</code></pre>
+<pre class="message">General::spell: Possible spelling error: new symbol name &quot;dGdZL&quot; is similar to existing symbols {dFdZL, dGdXL, dGdYL}.</pre>
+<pre class="in"><code>Ffunc</code></pre>
+<div class="out">xa (
+    (ZA - ZL) Cos omega Cos phi - 
+      (YA - YL) Cos phi Sin omega + (XA - XL) Sin phi) + 
+  f ((XA - XL) Cos kappa Cos phi + 
+      (ZA - ZL) 
+        (Sin kappa Sin omega - Cos kappa Cos omega Sin phi) + 
+      (YA - YL) 
+        (Cos omega Sin kappa + Cos kappa Sin omega Sin phi))
+    </div>
+<pre class="in"><code>dFdxa</code></pre>
+<div class="out">(ZA - ZL) Cos omega Cos phi - 
+  (YA - YL) Cos phi Sin omega + (XA - XL) Sin phi</div>
+<pre class="in"><code>dFdomega</code></pre>
+<div class="out">xa (
+    (-YA + YL) Cos omega Cos phi + 
+      (-ZA + ZL) Cos phi Sin omega) + 
+  f ((YA - YL) 
+        (-(Sin kappa Sin omega) + 
+            Cos kappa Cos omega Sin phi) + 
+      (ZA - ZL) 
+        (Cos omega Sin kappa + Cos kappa Sin omega Sin phi))
+    </div>
+<pre class="in"><code>dFdphi</code></pre>
+<div class="out">f (
+    (-ZA + ZL) Cos kappa Cos omega Cos phi + 
+      (YA - YL) Cos kappa Cos phi Sin omega + 
+      (-XA + XL) Cos kappa Sin phi) + 
+  xa ((XA - XL) Cos phi - (ZA - ZL) Cos omega Sin phi + 
+      (YA - YL) Sin omega Sin phi)</div>
+<pre class="in"><code>dFdkappa</code></pre>
+<div class="out">f (
+  (-XA + XL) Cos phi Sin kappa + 
+    (ZA - ZL) 
+      (Cos kappa Sin omega + Cos omega Sin kappa Sin phi) + 
+    (YA - YL) 
+      (Cos kappa Cos omega - Sin kappa Sin omega Sin phi))
+  </div>
+<pre class="in"><code>dFdXL</code></pre>
+<div class="out">-(f Cos kappa Cos phi) - xa Sin phi</div>
+<pre class="in"><code>dFdYL</code></pre>
+<div class="out">xa Cos phi Sin omega + 
+  f (-(Cos omega Sin kappa) - 
+      Cos kappa Sin omega Sin phi)</div>
+<pre class="in"><code>dFdZL</code></pre>
+<div class="out">-(xa Cos omega Cos phi) + 
+  f (-(Sin kappa Sin omega) + 
+      Cos kappa Cos omega Sin phi)</div>
+<pre class="in"><code>Gfunc</code></pre>
+<div class="out">ya (
+    (ZA - ZL) Cos omega Cos phi - 
+      (YA - YL) Cos phi Sin omega + (XA - XL) Sin phi) + 
+  f ((-XA + XL) Cos phi Sin kappa + 
+      (ZA - ZL) 
+        (Cos kappa Sin omega + Cos omega Sin kappa Sin phi) + 
+      (YA - YL) 
+        (Cos kappa Cos omega - Sin kappa Sin omega Sin phi))
+    </div>
+<pre class="in"><code>dGdya</code></pre>
+<div class="out">(ZA - ZL) Cos omega Cos phi - 
+  (YA - YL) Cos phi Sin omega + (XA - XL) Sin phi</div>
+<pre class="in"><code>dGdomega</code></pre>
+<div class="out">ya (
+    (-YA + YL) Cos omega Cos phi + 
+      (-ZA + ZL) Cos phi Sin omega) + 
+  f ((YA - YL) 
+        (-(Cos kappa Sin omega) - 
+            Cos omega Sin kappa Sin phi) + 
+      (ZA - ZL) 
+        (Cos kappa Cos omega - Sin kappa Sin omega Sin phi))
+    </div>
+<pre class="in"><code>dGdphi</code></pre>
+<div class="out">f (
+    (ZA - ZL) Cos omega Cos phi Sin kappa - 
+      (YA - YL) Cos phi Sin kappa Sin omega + 
+      (XA - XL) Sin kappa Sin phi) + 
+  ya ((XA - XL) Cos phi - (ZA - ZL) Cos omega Sin phi + 
+      (YA - YL) Sin omega Sin phi)</div>
+<pre class="in"><code>dGdkappa</code></pre>
+<div class="out">f (
+  (-XA + XL) Cos kappa Cos phi + 
+    (ZA - ZL) 
+      (-(Sin kappa Sin omega) + 
+          Cos kappa Cos omega Sin phi) + 
+    (YA - YL) 
+      (-(Cos omega Sin kappa) - 
+          Cos kappa Sin omega Sin phi))</div>
+<pre class="in"><code>dGdXL</code></pre>
+<div class="out">f Cos phi Sin kappa - ya Sin phi</div>
+<pre class="in"><code>dGdYL</code></pre>
+<div class="out">ya Cos phi Sin omega + 
+  f (-(Cos kappa Cos omega) + 
+      Sin kappa Sin omega Sin phi)</div>
+<pre class="in"><code>dGdZL</code></pre>
+<div class="out">-(ya Cos omega Cos phi) + 
+  f (-(Cos kappa Sin omega) - 
+      Cos omega Sin kappa Sin phi)</div>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

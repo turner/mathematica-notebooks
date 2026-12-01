@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pixel kernal density</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">pixel kernal density</p>
+<p class="subtitle">The limits of integration are listed in curly braces {}.  They are listed from outer to inner, left to right.</p>
+<p class="subtitle">We now compute the probability distribution function for the reconstruction kernal presented by Peter Shirley in his thesis p. 68.<br>The kernal is: (1 - |X|)*(1 - |Y|) for (X,Y) over (-1, 1). Because it is separable, we need only find the mapping for one canonical random number. The kernal has unit volume.</p>
+<pre class="in"><code>Plot[(1-Abs[x]), {x,-1,1}]</code></pre>
+<figure id="f01"><img src="../figures/pixel-kernal-density-01.svg" alt="Figure 1"></figure>
+<pre class="out">-Graphics-</pre>
+<pre class="in"><code>Plot3D[(1-Abs[x])(1-Abs[y]), {x,-1,1}, {y,-1,1}]</code></pre>
+<figure id="f02"><img src="../figures/pixel-kernal-density-02.svg" alt="Figure 2"></figure>
+<pre class="out">-SurfaceGraphics-</pre>
+<p class="subtitle">The density for one half of P:</p>
+<pre class="in"><code>P = Integrate[x+1, {x, a, b} ]</code></pre>
+<pre class="out">      2        2
+     a        b
+-a - -- + b + --
+     2        2</pre>
+<p class="subtitle">We then compute the marginal density Pb(PI):</p>
+<pre class="in"><code>Pb = Integrate[x+1, {x, -1, b} ]</code></pre>
+<pre class="out">         2
+1       b
+- + b + --
+2       2</pre>
+<p class="subtitle">We invert Pb to get the mapping for z:</p>
+<pre class="in"><code>Simplify[Solve[Pb == z, b]]</code></pre>
+<pre class="out">{{b -&gt; -1 + Sqrt[2] Sqrt[z]}, {b -&gt; -1 - Sqrt[2] Sqrt[z]}}</pre>
+<p class="subtitle">The density for the other half of P:</p>
+<pre class="in"><code>P = Integrate[1 - x, {x, c, d} ]</code></pre>
+<pre class="out">      2        2
+     c        d
+-c + -- + d - --
+     2        2</pre>
+<p class="subtitle">We then compute the marginal density Pb(PI):</p>
+<pre class="in"><code>Pb = Integrate[1 - x, {x, .00001, d} ]</code></pre>
+<pre class="out">                     2
+           -6       d
+-9.99995 10   + d - --
+                    2</pre>
+<p class="subtitle">We invert Pb to get the mapping for z:</p>
+<pre class="in"><code>Simplify[Solve[Pb == q, d]]</code></pre>
+<pre class="out">{{d -&gt; 1. + 1.41421 Sqrt[0.49999 - q]}, {d -&gt; 1. - 1.41421 Sqrt[0.49999 - q]}}</pre>
+<p class="subtitle">The final mapping for z is:<br>x = -1  + Sqrt[2 * z]      for z &lt; 0.5<br>x =  1   - Sqrt[2* (1 - z)]      for z &gt;= 0.5</p>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

@@ -1,0 +1,2082 @@
+(***********************************************************************
+
+                    Mathematica-Compatible Notebook
+
+This notebook can be used on any computer system with Mathematica 3.0,
+MathReader 3.0, or any compatible application. The data for the notebook 
+starts with the line of stars above.
+
+To get the notebook into a Mathematica-compatible application, do one of 
+the following:
+
+* Save the data starting with the line of stars above into a file
+  with a name ending in .nb, then open the file inside the application;
+
+* Copy the data starting with the line of stars above to the
+  clipboard, then use the Paste menu command inside the application.
+
+Data for notebooks contains only printable 7-bit ASCII and can be
+sent directly in email or through ftp in text mode.  Newlines can be
+CR, LF or CRLF (Unix, Macintosh or MS-DOS style).
+
+NOTE: If you modify the data for this notebook not in a Mathematica-
+compatible application, you must delete the line below containing the 
+word CacheID, otherwise Mathematica-compatible applications may try to 
+use invalid cache data.
+
+For more information on notebooks and Mathematica-compatible 
+applications, contact Wolfram Research:
+  web: http://www.wolfram.com
+  email: info@wolfram.com
+  phone: +1-217-398-0700 (U.S.)
+
+Notebook reader applications are available free of charge from 
+Wolfram Research.
+***********************************************************************)
+
+(*CacheID: 232*)
+
+
+(*NotebookFileLineBreakTest
+NotebookFileLineBreakTest*)
+(*NotebookOptionsPosition[    100299,       2016]*)
+(*NotebookOutlinePosition[    101016,       2041]*)
+(*  CellTagsIndexPosition[    100972,       2037]*)
+(*WindowFrame->Normal*)
+
+
+
+Notebook[{
+Cell[BoxData[
+    \(\(EaseInArray\  = \ Array[EaseIn, \ {4, \ 2}]; \)\)], "Input"],
+
+Cell[BoxData[
+    \(\(EaseOutArray\  = \ Array[EaseOut, \ {4, \ 2}]; \)\)], "Input"],
+
+Cell[BoxData[
+    \(EaseInEaseOut[i_Real, \ o_Real, \ t_Real]\  := \n\t
+      Module[\ {\ \ numer, \ denom, \ U, \ M, \ r\ \ }, \n\t\t\n\t\t\t\t
+        numer\  = \ 1.; \n\t\t\t\t
+        denom\  = \ 
+          \((\((o\  + \ \((1.\  - \ o)\)/3.)\)\  - \ \((2./3.)\)*i)\); \n\t\t
+        \n\t\t\t\tEaseIn[1, \ 1]\  = \ 0.; \n\t\t\t\tEaseIn[1, \ 2]\  = \ 0.; 
+        \n\t\t\n\t\t\t\tEaseIn[2, \ 1]\  = \ \((1./3.)\)\ *\ i; \n\t\t\t\t
+        EaseIn[2, \ 2]\  = \ 0.; \n\t\t\n\t\t\t\t
+        EaseIn[3, \ 1]\  = \((2./3.)\)\ *\ i; \n\t\t\t\t
+        EaseIn[3, \ 2]\  = \ 0.; \n\t\t\n\t\t\t\tEaseIn[4, \ 1]\  = \ i; \n
+        \t\t\t\tEaseIn[4, \ 2]\  = 
+          \((\((i\  - \ \((2./3.)\)*i)\)*numer)\)/denom; \n\t\t\n\t\t\t\t
+        EaseOut[1, \ 1]\  = o; \n\t\t\t\t
+        EaseOut[1, \ 2]\  = \((\((o\  - \ \((2./3.)\)*i)\)*numer)\)/denom; \n
+        \t\t\n\t\t\t\t
+        EaseOut[2, \ 1]\  = o\  + \ \((1./3.)\)*\((1.\  - \ o)\); \n\t\t\t\t
+        EaseOut[2, \ 2]\  = 1.; \n\t\t\n\t\t\t\t
+        EaseOut[3, \ 1]\  = o\  + \((2./3.)\)*\((1.\  - \ o)\); \n\t\t\t\t
+        EaseOut[3, \ 2]\  = \ 1.; \n\t\t\n\t\t\t\tEaseOut[4, \ 1]\  = \ 1.; \n
+        \t\t\t\tEaseOut[4, \ 2]\  = \ 1.; \n\t\n\t\t\t\tr\  = \ {0., \ 0.}; \n
+        \t\t\t\tU\  = \ {0., \ 0., \ 0., \ 0.\ }; \n\t\t\t\t
+        M\  = {{1., \ 0., \ 0., \ 0.}, \ {\(-3.\), \ 3., \ 0., \ 0.}, 
+            \ {3., \ \(-6.\), \ 3., \ 0.}, 
+            \ {\(-1.\), \ 3., \ \(-3.\), \ 1.}}; \n\t\t\t\t\n\t\t\t\t
+        If[t\  < i, \ \n\t\t\t\t\t\t
+          Module[{u}, \n\t\t\t\t\t\t\t\tu\  = \ \((t/i)\); \n
+            \t\t\t\t\t\t\t\t\ U\  = \ {1., u, \ u*u, \ u*u*u\ }; \n
+            \t\t\t\t\t\t\t\tr\  = \ U\ .\ M\ .\ EaseInArray; \n
+            \t\t\t\t\t\t\t\tReturn[\ \ r[\([2]\)]\ \ ]\n\t\t\t\t\t\ ]\ \n
+          \t\t\t\t]; \n\t\t\n\t\t\t\t
+        If[t\  > \ o, \ \n\t\t\t\t\t\t
+          Module[{u}, \n\t\t\t\t\t\t\t\t
+            u\  = \ \((\((t\  - \ o)\)/\((1.\  - \ o)\))\); \n
+            \t\t\t\t\t\t\t\t\ U\  = \ {1., u, \ u*u, \ u*u*u\ }; \n
+            \t\t\t\t\t\t\t\tr\  = \ U\ .\ M\ .\ EaseOutArray; \n
+            \t\t\t\t\t\t\t\tReturn[\ \ r[\([2]\)]\ \ ]\n\t\t\t\t\t\ ]\ \n
+          \t\t\t\t]; \n\t\t\n\t\t\t\t
+        Return[\ \((t\  - \ \((2./3.)\)*i)\)\ *\ \((numer/denom)\)]\n\t\t]\)],
+   "Input",
+  PageBreakAbove->True],
+
+Cell[BoxData[
+    \(SimplifiedEaseInEaseOut[i_, \ o_, \ t_]\  := \n\t
+      Module[\ {\ \ numer, \ denom, i42, \ o12\ }, \n\t\t\n\t\t\t\t
+        numer\  = \ 1.; \n\t\t\t\t
+        denom\  = \ 
+          \((\((o\  + \ \((1.\  - \ o)\)/3.)\)\  - \ \((2./3.)\)*i)\); \n\t\t
+        \n\t\t\t\ti42\  = \((\((i\  - \ \((2./3.)\)*i)\)*numer)\)/denom; \n
+        \t\t\t\to12\  = \((\((o\  - \ \((2./3.)\)*i)\)*numer)\)/denom; \n\n
+        \t\t\t\tIf[t\  < i, \ \n\t\t\t\t\t\t
+          Module[{u}, \n\t\t\t\t\t\t\t\tu\  = \ \((t/i)\); \n\t\t\t\t\t\t\t\t
+            Return[\ \ u*u*u*i42\ ]\n\t\t\t\t\t\ ]\ \n\t\t\t\t]; \n\t\t\n
+        \t\t\t\tIf[t\  > \ o, \ \n\t\t\t\t\t\t
+          Module[{u}, \n\t\t\t\t\t\t\t\t
+            u\  = \ \((\((t\  - \ o)\)/\((1.\  - \ o)\))\); \n\t\t\t\t\t\t\t\t
+            Return[\ \ 
+              u*\((3.\  + \ u*\((u\  - \ 3.)\))\)*\((1.\  - \ o12)\)\  + \ \ 
+                o12]\n\t\t\t\t\t\ ]\ \n\t\t\t\t]; \n\t\t\n\t\t\t\t
+        Return[\ \((t\  - \ \((2./3.)\)*i)\)\ *\ \((numer/denom)\)]\n\t\t]\)],
+   "Input",
+  PageBreakAbove->True],
+
+Cell[BoxData[
+    \(\(theLinearPlot\  = \ 
+      Plot[x, \ {x, \ 0., \ 1.}, \n\tAspectRatio -> 1, \n\t
+        AxesOrigin -> {0., \ 0.}, \n\t
+        PlotStyle
+           -> {\ {\ Dashing[{.03, \ .02}], \ Thickness[.01], \ 
+              RGBColor[0.0, 0.0, \ 1.0]\ }\ }\ , \n\t
+        PlotRange -> {{0., \ 1.}, {0., \ 1.}}, \n\tFrame -> True, \ 
+        FrameTicks -> None, \n\t
+        FrameLabel -> {"\<\>", \ "\<\>", \ "\<\>", \ "\<\>"\ }, \n\t
+        DisplayFunction -> Identity]; \)\)], "Input",
+  PageBreakAbove->True],
+
+Cell[BoxData[
+    \(\(EaseInEaseOutPlot\  = \ 
+      Plot[EaseInEaseOut[.25, \ .75, \ \ x], \ {x, \ 0., \ 1.}, \n\t
+        AspectRatio -> 1, \n\tAxesOrigin -> {0., \ 0.}, \n\t
+        PlotStyle
+           -> {\ {\ Thickness[.01], \ RGBColor[0.0, \ 0.0, \ 1.0]\ }\ }\ , \n
+        \tPlotRange -> {{0., \ 1.}, {0., \ 1.}}, \n\tFrame -> True, \ 
+        FrameTicks -> None, \n\t
+        FrameLabel
+           -> {"\<\>", \ "\<\>", \ "\<EaseInEaseOut(in, out, t)\>", \ 
+            "\<\>"\ }, \n\tDisplayFunction -> Identity]; \)\)], "Input",
+  PageBreakAbove->Automatic],
+
+Cell[BoxData[
+    \(\(sp0\  = \ 
+      Plot[SimplifiedEaseInEaseOut[.15, \ .85, \ \ x], \ {x, \ 0., \ 1.}, \n\t
+        AspectRatio -> 1, \n\tAxesOrigin -> {0., \ 0.}, \n\t
+        PlotStyle
+           -> {\ {\ Thickness[.01], \ RGBColor[1.0, \ 0.0, \ 0.0]\ }\ }\ , \n
+        \tPlotRange -> {{0., \ 1.}, {0., \ 1.}}, \n\tFrame -> True, \ 
+        FrameTicks -> None, \n\t
+        FrameLabel -> {"\<\>", \ "\<\>", \ "\<\>", \ "\<\>"\ }, \n\t
+        DisplayFunction -> Identity]; \)\)], "Input",
+  PageBreakAbove->False],
+
+Cell[BoxData[
+    \(\(sp1\  = \ 
+      Plot[SimplifiedEaseInEaseOut[.45, \ .55, \ \ x], \ {x, \ 0., \ 1.}, \n\t
+        AspectRatio -> 1, \n\tAxesOrigin -> {0., \ 0.}, \n\t
+        PlotStyle
+           -> {\ {\ Thickness[.01], \ RGBColor[1.0, \ 0.0, \ 0.0]\ }\ }\ , \n
+        \tPlotRange -> {{0., \ 1.}, {0., \ 1.}}, \n\tFrame -> True, \ 
+        FrameTicks -> None, \n\t
+        FrameLabel -> {"\<\>", \ "\<\>", \ "\<\>", \ "\<\>"\ }, \n\t
+        DisplayFunction -> Identity]; \)\)], "Input",
+  PageBreakAbove->Automatic],
+
+Cell[BoxData[
+    \(\(sp2\  = \ 
+      Plot[SimplifiedEaseInEaseOut[.45, \ .90, \ \ x], \ {x, \ 0., \ 1.}, \n\t
+        AspectRatio -> 1, \n\tAxesOrigin -> {0., \ 0.}, \n\t
+        PlotStyle
+           -> {\ {\ Thickness[.01], \ RGBColor[1.0, \ 0.0, \ 0.0]\ }\ }\ , \n
+        \tPlotRange -> {{0., \ 1.}, {0., \ 1.}}, \n\tFrame -> True, \ 
+        FrameTicks -> None, \n\t
+        FrameLabel -> {"\<\>", \ "\<\>", \ "\<\>", \ "\<\>"\ }, \n\t
+        DisplayFunction -> Identity]; \)\)], "Input",
+  PageBreakAbove->False],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Show[theLinearPlot, sp0, sp1, sp2, DisplayFunction :> \
+$DisplayFunction];\
+\>", "Input",
+  PageBreakAbove->True,
+  AspectRatioFixed->True],
+
+Cell[GraphicsData["PostScript", "\<\
+%!
+%%Creator: Mathematica
+%%AspectRatio: 1 
+MathPictureStart
+/Mabs {
+Mgmatrix idtransform
+Mtmatrix dtransform
+} bind def
+/Mabsadd { Mabs
+3 -1 roll add
+3 1 roll add
+exch } bind def
+%% Graphics
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+0 1 0 1 [
+[ 0 0 -0.125 0 ]
+[ 0 0 -0.125 0 ]
+[ 0 1 .125 0 ]
+[ 1 0 .125 0 ]
+[ 0 0 0 0 ]
+[ 1 1 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 g
+.25 Mabswid
+0 0 m
+1 0 L
+s
+0 0 m
+0 1 L
+s
+0 1 m
+1 1 L
+s
+1 0 m
+1 1 L
+s
+0 0 m
+1 0 L
+1 1 L
+0 1 L
+closepath
+clip
+newpath
+0 0 1 r
+.01 w
+[ .03 .02 ] 0 setdash
+0 0 m
+.04057 .04057 L
+.08481 .08481 L
+.12636 .12636 L
+.16632 .16632 L
+.20885 .20885 L
+.2498 .2498 L
+.29331 .29331 L
+.33524 .33524 L
+.37557 .37557 L
+.41848 .41848 L
+.4598 .4598 L
+.49953 .49953 L
+.54183 .54183 L
+.58254 .58254 L
+.62583 .62583 L
+.66752 .66752 L
+.70762 .70762 L
+.7503 .7503 L
+.79139 .79139 L
+.83505 .83505 L
+.87712 .87712 L
+.9176 .9176 L
+.96065 .96065 L
+1 1 L
+s
+1 0 0 r
+[ ] 0 setdash
+0 0 m
+.00123 0 L
+.00236 0 L
+.00365 0 L
+.00488 0 L
+.00601 0 L
+.00706 1e-005 L
+.00821 1e-005 L
+.00942 2e-005 L
+.01065 2e-005 L
+.01196 3e-005 L
+.01434 5e-005 L
+.01579 7e-005 L
+.01716 9e-005 L
+.01975 .00014 L
+.02225 .0002 L
+.02491 .00029 L
+.0297 .00049 L
+.03264 .00064 L
+.0354 .00082 L
+.04057 .00124 L
+.04595 .0018 L
+.05164 .00255 L
+.06182 .00438 L
+.07278 .00714 L
+.08481 .0113 L
+.09552 .01614 L
+.10529 .02162 L
+.12725 .03816 L
+.14729 .05918 L
+.16909 .08636 L
+.21191 .13989 L
+.25314 .19143 L
+.29278 .24098 L
+.33499 .29374 L
+.37562 .34452 L
+.41881 .39852 L
+.46042 .45052 L
+.50043 .50054 L
+.54302 .55378 L
+.58402 .60502 L
+.62759 .65949 L
+.66957 .71197 L
+.70996 .76245 L
+.75293 .81616 L
+.7943 .86787 L
+.83408 .9176 L
+.85621 .94495 L
+.87644 .96507 L
+.88644 .97288 L
+Mistroke
+.89735 .97997 L
+.90758 .98538 L
+.9172 .98949 L
+.92807 .99311 L
+.9379 .99557 L
+.94849 .99747 L
+.95446 .99825 L
+.95994 .99881 L
+.96471 .99919 L
+.96983 .99949 L
+.97231 .99961 L
+.97465 .9997 L
+.97905 .99983 L
+.98158 .99988 L
+.98427 .99993 L
+.98656 .99996 L
+.98787 .99997 L
+.98909 .99998 L
+.99043 .99998 L
+.99183 .99999 L
+.99303 .99999 L
+.99434 1 L
+.99509 1 L
+.99576 1 L
+.99654 1 L
+.99728 1 L
+.99858 1 L
+.99932 1 L
+1 1 L
+Mfstroke
+0 0 m
+.00123 0 L
+.00236 0 L
+.00365 0 L
+.00488 0 L
+.00601 0 L
+.00706 0 L
+.00821 0 L
+.00942 0 L
+.01065 0 L
+.01196 1e-005 L
+.01434 1e-005 L
+.01579 2e-005 L
+.01716 2e-005 L
+.01975 3e-005 L
+.02225 5e-005 L
+.02491 6e-005 L
+.0297 .00011 L
+.03264 .00014 L
+.0354 .00018 L
+.04057 .00027 L
+.04595 .0004 L
+.05164 .00057 L
+.06182 .00097 L
+.07278 .00159 L
+.08481 .00251 L
+.09552 .00359 L
+.10529 .0048 L
+.12725 .00848 L
+.14729 .01315 L
+.16909 .0199 L
+.18985 .02816 L
+.21191 .03916 L
+.25155 .0655 L
+.29376 .10433 L
+.33439 .15386 L
+.37758 .22153 L
+.41919 .30313 L
+.4592 .39801 L
+.50179 .50448 L
+.54279 .60697 L
+.58636 .70876 L
+.62834 .78874 L
+.66873 .8504 L
+.7117 .90139 L
+.75307 .93804 L
+.79285 .96342 L
+.81327 .97321 L
+.83521 .98158 L
+.85744 .98808 L
+Mistroke
+.87855 .99263 L
+.88864 .99432 L
+.89939 .99581 L
+.90945 .99695 L
+.91871 .99779 L
+.92953 .99856 L
+.93511 .99888 L
+.94123 .99916 L
+.95154 .99953 L
+.95717 .99968 L
+.96242 .99978 L
+.96727 .99986 L
+.96982 .99989 L
+.97253 .99991 L
+.97489 .99993 L
+.9775 .99995 L
+.9799 .99997 L
+.98209 .99998 L
+.98426 .99998 L
+.98654 .99999 L
+.98883 .99999 L
+.99013 1 L
+.99133 1 L
+.99247 1 L
+.99353 1 L
+.99449 1 L
+.99553 1 L
+.99666 1 L
+.99786 1 L
+.99888 1 L
+1 1 L
+Mfstroke
+0 0 m
+.00123 0 L
+.00236 0 L
+.00365 0 L
+.00488 0 L
+.00601 0 L
+.00706 0 L
+.00821 0 L
+.00942 0 L
+.01065 0 L
+.01196 0 L
+.01434 1e-005 L
+.01579 1e-005 L
+.01716 1e-005 L
+.01975 2e-005 L
+.02225 3e-005 L
+.02491 4e-005 L
+.0297 7e-005 L
+.03264 9e-005 L
+.0354 .00012 L
+.04057 .00017 L
+.04595 .00025 L
+.05164 .00036 L
+.06182 .00061 L
+.07278 .001 L
+.08481 .00159 L
+.09552 .00227 L
+.10529 .00303 L
+.12725 .00536 L
+.14729 .00831 L
+.16909 .01257 L
+.18985 .01779 L
+.21191 .02473 L
+.25155 .04137 L
+.29376 .06589 L
+.33439 .09718 L
+.37758 .13991 L
+.41919 .19145 L
+.4592 .25137 L
+.50179 .31862 L
+.54279 .38335 L
+.58636 .45215 L
+.62834 .51844 L
+.66873 .58221 L
+.7117 .65005 L
+.75307 .71537 L
+.79285 .77819 L
+.83521 .84507 L
+.87597 .90943 L
+.89671 .94217 L
+Mistroke
+.90766 .95856 L
+.91931 .97235 L
+.93068 .98247 L
+.94098 .98918 L
+.94595 .99169 L
+.95133 .99393 L
+.95637 .99563 L
+.96106 .99689 L
+.96543 .99783 L
+.9701 .99859 L
+.97277 .99894 L
+.97529 .99921 L
+.98001 .99958 L
+.98243 .99971 L
+.98499 .99982 L
+.98718 .99989 L
+.98842 .99992 L
+.98959 .99994 L
+.99087 .99996 L
+.99221 .99998 L
+.99335 .99998 L
+.9946 .99999 L
+.99596 1 L
+.99671 1 L
+.9974 1 L
+.99874 1 L
+1 1 L
+Mfstroke
+% End of Graphics
+MathPictureEnd
+\
+\>"], "Graphics",
+  ImageSize->{288, 288},
+  ImageMargins->{{43, 0}, {0, 0}},
+  ImageRegion->{{0, 1}, {0, 1}},
+  ImageCache->GraphicsData["Bitmap", "\<\
+CF5dJ6E]HGAYHf4PAg9QL6QYHg<PAVmbKF5d0`40004P000182000`400?l00000o`00003o00<0003o
+0?ooo`3oool02`3oool00`3o0000oooo0?ooo`070?ooo`030?l0003oool0oooo0080oooo0P3o003o
+0?ooo`80oooo000U0?l00?X000000@3oool002/0o`00l`3oool100000040oooo000010000000003o
+0000o`000?l=0?ooo`P0o`0000<0oooo0?l0003o00005@3o003]0?ooo`4000000@3oool000030000
+003oool0003o0080003o3`3oool80?l000P0oooo403o003Z0?ooo`4000000@3oool000030000003o
+ool0oooo00<0003o4P3oool50?l000d0oooo3@3o003W0?ooo`4000000@3oool000040000003oool0
+oooo0?ooo`<0003o503oool40?l000h0oooo3@3o003T0?ooo`4000000@3oool000030000003oool0
+oooo0080oooo0`000?lD0?ooo`@0o`00403oool50?l000030?ooo`3o0000o`0000D0o`00h@3oool1
+00000040oooo00000`000000oooo0?ooo`030?ooo`030000o`3oool0oooo01D0oooo0`3o000A0?oo
+o`D0o`000P3oool70?l00=h0oooo0@0000010?ooo`0000<000000?ooo`3oool0703oool40?l00140
+oooo1@3o00030?ooo`L0o`00f`3oool100000040oooo00000`000000oooo0?ooo`070?ooo`030000
+o`3oool0oooo01<0oooo103o000B0?ooo`D0o`00103oool70?l00=P0oooo0@0000010?ooo`0000<0
+00000?ooo`3oool01P3oool30000oaH0oooo0`3o000C0?ooo`D0o`001@3oool70?l00=D0oooo0@00
+00010?ooo`0000<000000?ooo`3oool01`3oool30000oaH0oooo0`3o000D0?ooo`D0o`001P3oool6
+0?l00=<0oooo0@0000010?ooo`0000<000000?ooo`3oool0203oool30000oaH0oooo0`3o000E0?oo
+o`@0o`00203oool40?l00=80oooo0@0000010?ooo`0000<000000?ooo`3oool02@3oool30000oaH0
+oooo0`3o000F0?ooo`@0o`00203oool40?l00=00oooo0@0000010?ooo`0000<000000?ooo`3oool0
+2P3oool30000oaH0oooo0`3o000F0?ooo`D0o`001`3oool40?l00<l0oooo0@0000010?ooo`0000<0
+00000?ooo`3oool02`3oool30000oaH0oooo0`3o000G0?ooo`D0o`001`3oool30?l00<h0oooo0@00
+00010?ooo`0000<000000?ooo`3oool0303oool30000oaH0oooo0`3o000H0?ooo`@0o`001`3oool4
+0?l00<`0oooo0@0000010?ooo`0000<000000?ooo`3oool03@3oool00`000?l0oooo0?ooo`0F0?oo
+o`<0o`006@3oool40?l000H0oooo103o003;0?ooo`4000000@3oool000030000003oool0oooo02L0
+oooo0`3o000I0?ooo`@0o`001`3oool40?l00<T0oooo0@0000010?ooo`0000<000000?ooo`3oool0
+4@3oool00`000?l0oooo0?ooo`0D0?ooo`<0o`006P3oool30?l000L0oooo1@3o00370?ooo`400000
+0@3oool000030000003oool0oooo0100oooo0`000?lF0?ooo`80o`006`3oool30?l000P0oooo103o
+00360?ooo`4000000@3oool000030000003oool0oooo0140oooo0`000?lF0?ooo`80o`006`3oool3
+0?l000T0oooo103o00340?ooo`4000000@3oool000030000003oool0oooo0180oooo0`000?lE0?oo
+o`<0o`006`3oool30?l000T0oooo103o00330?ooo`4000000@3oool000030000003oool0oooo01<0
+oooo0`000?lE0?ooo`<0o`006`3oool30?l000X0oooo0`3o00320?ooo`4000000@3oool000030000
+003oool0oooo01@0oooo0`000?lE0?ooo`80o`00703oool30?l000X0oooo103o00300?ooo`400000
+0@3oool000030000003oool0oooo01D0oooo0`000?lE0?ooo`80o`00703oool30?l000X0oooo103o
+002o0?ooo`4000000@3oool000030000003oool0oooo01H0oooo0`000?lE0?ooo`80o`00703oool3
+0?l000/0oooo103o002m0?ooo`4000000@3oool000030000003oool0oooo01L0oooo00<0003o0?oo
+o`3oool05@3oool20?l001`0oooo0`3o000;0?ooo`@0o`00_03oool100000040oooo00000`000000
+oooo0?ooo`0`0?ooo`030?l0003oool0oooo01/0oooo0`3o000<0?ooo`<0o`00^`3oool100000040
+oooo00000`000000oooo0?ooo`0K0?ooo`030000o`3oool0oooo0180oooo0P3o000M0?ooo`<0o`00
+303oool30?l00;X0oooo0@0000010?ooo`0000<000000?ooo`3oool06P3oool30000oa@0oooo0P3o
+000M0?ooo`<0o`00303oool30?l00;T0oooo0@0000010?ooo`0000<000000?ooo`3oool06`3oool3
+0000oa@0oooo0P3o000M0?ooo`<0o`00303oool30?l00;P0oooo0@0000010?ooo`0000<000000?oo
+o`3oool0703oool30000oa@0oooo00<0o`000?ooo`3oool0703oool30?l000`0oooo0`3o002g0?oo
+o`4000000@3oool000030000003oool0oooo01d0oooo0`000?lC0?ooo`80o`007P3oool20?l000d0
+oooo0P3o002g0?ooo`4000000@3oool000030000003oool0oooo01h0oooo0`000?lC0?ooo`80o`00
+7P3oool20?l000d0oooo0P3o002f0?ooo`4000000@3oool000030000003oool0oooo01l0oooo0`00
+0?lC0?ooo`80o`007@3oool30?l000`0oooo0`3o002e0?ooo`4000000@3oool000030000003oool0
+oooo0200oooo0`000?lC0?ooo`030?l0003oool0oooo01`0oooo0`3o000<0?ooo`<0o`00]03oool1
+00000040oooo00000`000000oooo0?ooo`0Q0?ooo`030000o`3oool0oooo0180oooo0P3o000N0?oo
+o`<0o`00303oool30?l00;<0oooo0@0000010?ooo`0000<000000?ooo`3oool0=`3oool20?l001h0
+oooo0`3o000<0?ooo`<0o`00/P3oool100000040oooo00000`000000oooo0?ooo`0U0?ooo`030000
+o`3oool0oooo0100oooo0P3o000N0?ooo`<0o`00303oool30?l00;40oooo0@0000010?ooo`0000<0
+00000?ooo`3oool0903oool30000oa40oooo0`3o000N0?ooo`80o`003@3oool30?l00;00oooo0@00
+00010?ooo`0000<000000?ooo`3oool09@3oool30000oa40oooo0`3o000N0?ooo`80o`003@3oool3
+0?l00:l0oooo0@0000010?ooo`0000<000000?ooo`3oool09P3oool30000oa40oooo0P3o000N0?oo
+o`<0o`003@3oool20?l00:l0oooo0@0000010?ooo`0000<000000?ooo`3oool09`3oool30000oa40
+oooo0P3o000N0?ooo`<0o`003@3oool20?l00:h0oooo0@0000010?ooo`0000<000000?ooo`3oool0
+:03oool30000oa00oooo0`3o000N0?ooo`80o`003@3oool30?l00:d0oooo0@0000010?ooo`0000<0
+00000?ooo`3oool0:@3oool30000oa00oooo0`3o000N0?ooo`80o`003@3oool30?l00:`0oooo0@00
+00010?ooo`0000<000000?ooo`3oool0:P3oool30000oa00oooo0`3o000N0?ooo`80o`003@3oool3
+0?l00:/0oooo0@0000010?ooo`0000<000000?ooo`3oool0:`3oool00`000?l0oooo0?ooo`0@0?oo
+o`80o`007`3oool00`3o0000oooo0?ooo`0<0?ooo`80o`00Z`3oool100000040oooo00000`000000
+oooo0?ooo`0o0?ooo`80o`007P3oool20?l000h0oooo0P3o002Z0?ooo`4000000@3oool000030000
+003oool0oooo02l0oooo00<0003o0?ooo`3oool03@3oool30?l001h0oooo00<0o`000?ooo`3oool0
+303oool30?l00:T0oooo0@0000010?ooo`0000<000000?ooo`3oool0;P3oool30000o`l0oooo0`3o
+000M0?ooo`80o`003P3oool30?l00:P0oooo0@0000010?ooo`0000<000000?ooo`3oool0;`3oool3
+0000o`l0oooo0`3o000M0?ooo`80o`003P3oool30?l00:L0oooo0@0000010?ooo`0000<000000?oo
+o`3oool0<03oool30000o`l0oooo0P3o000N0?ooo`030?l0003oool0oooo00d0oooo0P3o002W0?oo
+o`4000000@3oool000030000003oool0oooo0340oooo0`000?l?0?ooo`80o`007@3oool20?l000l0
+oooo0P3o002V0?ooo`4000000@3oool000030000003oool0oooo0380oooo0`000?l>0?ooo`<0o`00
+7@3oool20?l000h0oooo0`3o002U0?ooo`4000000@3oool000030000003oool0oooo03<0oooo0`00
+0?l>0?ooo`<0o`007@3oool00`3o0000oooo0?ooo`0=0?ooo`80o`00Y@3oool100000040oooo0000
+0`000000oooo0?ooo`0d0?ooo`<0003o3P3oool30?l001`0oooo0P3o000?0?ooo`80o`00Y03oool1
+00000040oooo00000`000000oooo0?ooo`0e0?ooo`030000o`3oool0oooo00h0oooo0`3o000L0?oo
+o`80o`003`3oool20?l00:<0oooo0@0000010?ooo`0000<000000?ooo`3oool0A`3oool20?l001d0
+oooo00<0o`000?ooo`3oool03P3oool00`3o0000oooo0?ooo`2Q0?ooo`4000000@3oool000030000
+003oool0oooo03T0oooo00<0003o0?ooo`3oool0303oool20?l001`0oooo0P3o000?0?ooo`80o`00
+XP3oool100000040oooo00000`000000oooo0?ooo`0h0?ooo`<0003o3@3oool30?l001`0oooo00<0
+o`000?ooo`3oool03P3oool20?l00:40oooo0@0000010?ooo`0000<000000?ooo`3oool0>@3oool3
+0000o`d0oooo0`3o000K0?ooo`80o`00403oool00`3o0000oooo0?ooo`2O0?ooo`4000000@3oool0
+00030000003oool0oooo03X0oooo0`000?l=0?ooo`<0o`006`3oool20?l000l0oooo0P3o002P0?oo
+o`4000000@3oool000030000003oool0oooo03/0oooo0`000?l=0?ooo`<0o`006`3oool00`3o0000
+oooo0?ooo`0>0?ooo`030?l0003oool0oooo09h0oooo0@0000010?ooo`0000<000000?ooo`3oool0
+?03oool30000o`d0oooo0`3o000J0?ooo`80o`003`3oool20?l009l0oooo0@0000010?ooo`0000<0
+00000?ooo`3oool0?@3oool30000o`d0oooo0P3o000K0?ooo`030?l0003oool0oooo00h0oooo0P3o
+002N0?ooo`4000000@3oool000030000003oool0oooo03h0oooo0`000?l=0?ooo`80o`006P3oool2
+0?l00100oooo00<0o`000?ooo`3oool0W03oool100000040oooo00000`000000oooo0?ooo`0o0?oo
+o`<0003o303oool30?l001X0oooo00<0o`000?ooo`3oool03P3oool20?l009d0oooo0@0000010?oo
+o`0000<000000?ooo`3oool0@03oool00`000?l0oooo0?ooo`0<0?ooo`<0o`006@3oool20?l00100
+oooo0P3o002L0?ooo`4000000@3oool000030000003oool0oooo0500oooo0`3o000I0?ooo`030?l0
+003oool0oooo00l0oooo00<0o`000?ooo`3oool0VP3oool100000040oooo00000`000000oooo0?oo
+o`140?ooo`030000o`3oool0oooo00X0oooo0`3o000H0?ooo`80o`00403oool20?l009/0oooo0@00
+00010?ooo`0000<000000?ooo`3oool0@`3oool30000o``0oooo0P3o000I0?ooo`030?l0003oool0
+oooo00l0oooo0P3o002J0?ooo`4000000@3oool000030000003oool0oooo04@0oooo0`000?l<0?oo
+o`80o`00603oool20?l00140oooo00<0o`000?ooo`3oool0V03oool100000040oooo00000`000000
+oooo0?ooo`150?ooo`<0003o2`3oool30?l001P0oooo00<0o`000?ooo`3oool03`3oool20?l009T0
+oooo0@0000010?ooo`0000<000000?ooo`3oool0AP3oool30000o`/0oooo0`3o000G0?ooo`80o`00
+4@3oool20?l009P0oooo0@0000010?ooo`0000<000000?ooo`3oool0A`3oool30000o`/0oooo0`3o
+000G0?ooo`030?l0003oool0oooo0100oooo00<0o`000?ooo`3oool0UP3oool100000040oooo0000
+0`000000oooo0?ooo`180?ooo`<0003o2`3oool20?l001L0oooo0P3o000A0?ooo`80o`00U`3oool1
+00000040oooo00000`000000oooo0?ooo`190?ooo`<0003o2`3oool20?l001L0oooo00<0o`000?oo
+o`3oool0403oool20?l009H0oooo0@0000010?ooo`0000<000000?ooo`3oool0BP3oool00`000?l0
+oooo0?ooo`0:0?ooo`<0o`005P3oool20?l00180oooo00<0o`000?ooo`3oool0U03oool100000040
+oooo00000`000000oooo0?ooo`1H0?ooo`<0o`005P3oool00`3o0000oooo0?ooo`0@0?ooo`80o`00
+U@3oool100000040oooo00000`000000oooo0?ooo`1>0?ooo`030000o`3oool0oooo00P0oooo0`3o
+000E0?ooo`80o`004P3oool20?l009@0oooo0@0000010?ooo`0000<000000?ooo`3oool0C@3oool3
+0000o`X0oooo0P3o000F0?ooo`030?l0003oool0oooo0140oooo00<0o`000?ooo`3oool0TP3oool1
+00000040oooo00000`000000oooo0?ooo`1>0?ooo`<0003o2P3oool20?l001D0oooo0P3o000B0?oo
+o`80o`00T`3oool100000040oooo00000`000000oooo0?ooo`1?0?ooo`<0003o2@3oool30?l001D0
+oooo00<0o`000?ooo`3oool04@3oool20?l00980oooo0@0000010?ooo`0000<000000?ooo`3oool0
+D03oool30000o`T0oooo0`3o000D0?ooo`80o`004`3oool20?l00940oooo0@0000010?ooo`0000<0
+00000?ooo`3oool0D@3oool30000o`T0oooo0`3o000D0?ooo`030?l0003oool0oooo0180oooo00<0
+o`000?ooo`3oool0S`3oool100000040oooo00000`000000oooo0?ooo`1B0?ooo`<0003o2@3oool2
+0?l001@0oooo0P3o000C0?ooo`80o`00T03oool100000040oooo00000`000000oooo0?ooo`1C0?oo
+o`<0003o2@3oool20?l001<0oooo0`3o000C0?ooo`80o`00S`3oool100000040oooo00000`000000
+oooo0?ooo`1D0?ooo`030000o`3oool0oooo00P0oooo0`3o000C0?ooo`80o`00503oool00`3o0000
+oooo0?ooo`2=0?ooo`4000000@3oool000030000003oool0oooo0600oooo0`3o000B0?ooo`<0o`00
+4`3oool20?l008h0oooo0@0000010?ooo`0000<000000?ooo`3oool0F03oool00`000?l0oooo0?oo
+o`060?ooo`80o`004`3oool20?l001@0oooo0P3o002=0?ooo`4000000@3oool000030000003oool0
+oooo05L0oooo0`000?l80?ooo`80o`004P3oool20?l001D0oooo00<0o`000?ooo`3oool0R`3oool1
+00000040oooo00000`000000oooo0?ooo`1H0?ooo`<0003o1`3oool30?l00140oooo0`3o000D0?oo
+o`80o`00S03oool100000040oooo00000`000000oooo0?ooo`1I0?ooo`<0003o1`3oool30?l00140
+oooo0P3o000E0?ooo`030?l0003oool0oooo08X0oooo0@0000010?ooo`0000<000000?ooo`3oool0
+FP3oool30000o`L0oooo0`3o000@0?ooo`<0o`00503oool20?l008/0oooo0@0000010?ooo`0000<0
+00000?ooo`3oool0F`3oool30000o`L0oooo0P3o000A0?ooo`80o`005@3oool20?l008X0oooo0@00
+00010?ooo`0000<000000?ooo`3oool0G03oool30000o`L0oooo0P3o000@0?ooo`80o`005P3oool0
+0`3o0000oooo0?ooo`280?ooo`4000000@3oool000030000003oool0oooo05d0oooo0`000?l60?oo
+o`<0o`003`3oool30?l001D0oooo0P3o00290?ooo`4000000@3oool000030000003oool0oooo05h0
+oooo00<0003o0?ooo`3oool01P3oool30?l000l0oooo0P3o000F0?ooo`030?l0003oool0oooo08L0
+oooo0@0000010?ooo`0000<000000?ooo`3oool0J03oool30?l000h0oooo0`3o000E0?ooo`80o`00
+R03oool100000040oooo00000`000000oooo0?ooo`1R0?ooo`030000o`3oool0oooo00@0oooo0P3o
+000?0?ooo`80o`005P3oool00`3o0000oooo0?ooo`260?ooo`4000000@3oool000030000003oool0
+oooo0640oooo0`000?l60?ooo`80o`003P3oool20?l001H0oooo0P3o00270?ooo`4000000@3oool0
+00030000003oool0oooo0680oooo0`000?l50?ooo`<0o`003@3oool30?l001H0oooo0P3o00260?oo
+o`4000000@3oool000030000003oool0oooo06<0oooo0`000?l50?ooo`<0o`003@3oool20?l001L0
+oooo00<0o`000?ooo`3oool0Q03oool100000040oooo00000`000000oooo0?ooo`1T0?ooo`<0003o
+1@3oool30?l000`0oooo0`3o000F0?ooo`80o`00Q@3oool100000040oooo00000`000000oooo0?oo
+o`1U0?ooo`<0003o1@3oool20?l000d0oooo0P3o000G0?ooo`030?l0003oool0oooo08<0oooo0@00
+00010?ooo`0000<000000?ooo`3oool0IP3oool30000o`D0oooo0P3o000<0?ooo`80o`005`3oool2
+0?l008@0oooo0@0000010?ooo`0000<000000?ooo`3oool0I`3oool30000o`@0oooo0`3o000;0?oo
+o`<0o`005`3oool20?l008<0oooo0@0000010?ooo`0000<000000?ooo`3oool0J03oool00`000?l0
+oooo0?ooo`040?ooo`<0o`002`3oool20?l001P0oooo00<0o`000?ooo`3oool0P@3oool100000040
+oooo00000`000000oooo0?ooo`1`0?ooo`<0o`002P3oool30?l001L0oooo0P3o00220?ooo`400000
+0@3oool000030000003oool0oooo06`0oooo00<0003o0?ooo`3oool00P3oool30?l000X0oooo0P3o
+000H0?ooo`030?l0003oool0oooo0800oooo0@0000010?ooo`0000<000000?ooo`3oool0J`3oool3
+0000o`@0oooo0P3o000:0?ooo`80o`00603oool20?l00840oooo0@0000010?ooo`0000<000000?oo
+o`3oool0K03oool30000o`@0oooo0P3o00090?ooo`<0o`00603oool20?l00800oooo0@0000010?oo
+o`0000<000000?ooo`3oool0K@3oool30000o`<0oooo0`3o00090?ooo`80o`006@3oool00`3o0000
+oooo0?ooo`1n0?ooo`4000000@3oool000030000003oool0oooo06h0oooo0`000?l30?ooo`<0o`00
+203oool30?l001P0oooo0P3o001o0?ooo`4000000@3oool000030000003oool0oooo06l0oooo0`00
+0?l30?ooo`<0o`00203oool20?l001T0oooo0P3o001n0?ooo`4000000@3oool000030000003oool0
+oooo0700oooo0`000?l30?ooo`80o`00203oool30?l001T0oooo00<0o`000?ooo`3oool0O03oool1
+00000040oooo00000`000000oooo0?ooo`1a0?ooo`<0003o0`3oool20?l000P0oooo0P3o000I0?oo
+o`80o`00O@3oool100000040oooo00000`000000oooo0?ooo`1b0?ooo`030000o`3oool0oooo0080
+oooo0`3o00070?ooo`80o`006P3oool20?l007`0oooo0@0000010?ooo`0000<000000?ooo`3oool0
+N03oool30?l000H0oooo0`3o000J0?ooo`030?l0003oool0oooo07X0oooo0@0000010?ooo`0000<0
+00000?ooo`3oool0MP3oool00`000?l0oooo0?ooo`030?l000H0oooo0P3o000J0?ooo`80o`00N`3o
+ool100000040oooo00000`000000oooo0?ooo`1e0?ooo`<0003o0P3oool20?l000H0oooo0`3o000J
+0?ooo`80o`00NP3oool100000040oooo00000`000000oooo0?ooo`1f0?ooo`<0003o0P3oool20?l0
+00H0oooo0P3o000K0?ooo`80o`00N@3oool100000040oooo00000`000000oooo0?ooo`1g0?ooo`<0
+003o00@0oooo0?l0003o0000o`001@3oool30?l001/0oooo00<0o`000?ooo`3oool0M`3oool10000
+0040oooo00000`000000oooo0?ooo`1h0?ooo`<0003o00@0oooo0?l0003o0000o`001@3oool20?l0
+01/0oooo0P3o001h0?ooo`4000000@3oool000030000003oool0oooo07T0oooo0`000?l0103oool0
+o`000?l0003o00040?ooo`80o`00703oool20?l007L0oooo0@0000010?ooo`0000<000000?ooo`3o
+ool0NP3oool30000o`030?ooo`3o0000o`0000@0oooo0`3o000L0?ooo`030?l0003oool0oooo07D0
+oooo0@0000010?ooo`0000<000000?ooo`3oool0N`3oool30000o`030?ooo`3o0000o`0000@0oooo
+0P3o000L0?ooo`80o`00MP3oool100000040oooo00000`000000oooo0?ooo`1l0?ooo`030000o`3o
+ool0oooo00<0o`000`3oool30?l001`0oooo0P3o001e0?ooo`4000000@3oool000030000003oool0
+oooo0800oooo0`3o00030?ooo`80o`007@3oool00`3o0000oooo0?ooo`1c0?ooo`4000000@3oool0
+00030000003oool0oooo0800oooo00@0003o0?l0003o0000o`000P3oool30?l001`0oooo0P3o001d
+0?ooo`4000000@3oool000030000003oool0oooo07l0oooo0`000?l20?l000<0oooo0P3o000M0?oo
+o`80o`00L`3oool100000040oooo00000`000000oooo0?ooo`200?ooo`<0003o0P3o00020?ooo`<0
+o`007@3oool00`3o0000oooo0?ooo`1a0?ooo`4000000@3oool000030000003oool0oooo0840oooo
+0P000?l30?l00080oooo0P3o000M0?ooo`80o`00LP3oool100000040oooo00000`000000oooo0?oo
+o`220?ooo`80003o0`3o00000`3oool0o`000?l0000N0?ooo`030?l0003oool0oooo0700oooo0@00
+00010?ooo`0000<000000?ooo`3oool0P`3oool20000o`80o`0000@0oooo0?l0003o0000o`007@3o
+ool20?l00740oooo0@0000010?ooo`0000<000000?ooo`3oool0P`3oool30000o`80o`0000<0oooo
+0?l0003o00007P3oool20?l00700oooo0@0000010?ooo`0000<000000?ooo`3oool0Q03oool20000
+o`H0o`007P3oool00`3o0000oooo0?ooo`1^0?ooo`4000000@3oool000030000003oool0oooo08D0
+oooo0P000?l50?l001h0oooo0P3o001_0?ooo`4000000@3oool000030000003oool0oooo08H0oooo
+00<0003o0?ooo`3o0000103o000N0?ooo`80o`00KP3oool100000040oooo00000`000000oooo0?oo
+o`290?ooo`@0o`007`3oool00`3o0000oooo0?ooo`1/0?ooo`4000000@3oool000030000003oool0
+oooo08X0oooo0`3o000O0?ooo`80o`00K@3oool100000040oooo00000`000000oooo0?ooo`2:0?oo
+o`@0o`007`3oool20?l006`0oooo0@0000010?ooo`0000<000000?ooo`3oool0R`3oool30?l00200
+oooo00<0o`000?ooo`3oool0JP3oool100000040oooo00000`000000oooo0?ooo`2<0?ooo`<0o`00
+7`3oool20?l006/0oooo0@0000010?ooo`0000<000000?ooo`3oool0S@3oool20?l000030000o`3o
+ool0oooo01d0oooo00<0o`000?ooo`3oool0J@3oool100000040oooo00000`000000oooo0?ooo`2=
+0?ooo`<0o`0000<0003o0?ooo`3oool0703oool20?l006X0oooo0@0000010?ooo`0000<000000?oo
+o`3oool0S@3oool40?l000030000o`3oool0oooo01`0oooo0P3o001Y0?ooo`4000000@3oool00003
+0000003oool0oooo08h0oooo103o00000`000?l0oooo0?ooo`0L0?ooo`030?l0003oool0oooo06L0
+oooo0@0000010?ooo`0000<000000?ooo`3oool0SP3oool50?l001h0oooo0P3o001X0?ooo`400000
+0@3oool000030000003oool0oooo08h0oooo1@3o000O0?ooo`030?l0003oool0oooo06H0oooo0@00
+00010?ooo`0000<000000?ooo`3oool0S`3oool20?l000050?ooo`3o0000o`000?ooo`000?l0703o
+ool20?l006L0oooo0@0000010?ooo`0000<000000?ooo`3oool0S`3oool60?l00080003o703oool2
+0?l006H0oooo0@0000010?ooo`0000<000000?ooo`3oool0T03oool20?l000040?ooo`3o0000o`00
+0?l00080003o703oool00`3o0000oooo0?ooo`1T0?ooo`4000000@3oool000030000003oool0oooo
+0900oooo0P3o00020?ooo`<0o`000P000?lK0?ooo`80o`00I@3oool100000040oooo00000`000000
+oooo0?ooo`2@0?ooo`<0o`000P3oool20?l000<0003o6`3oool00`3o0000oooo0?ooo`1S0?ooo`40
+00000@3oool000030000003oool0oooo0940oooo0P3o00030?ooo`80o`000`000?lJ0?ooo`80o`00
+I03oool100000040oooo00000`000000oooo0?ooo`2A0?ooo`80o`000`3oool30?l000<0003o6P3o
+ool00`3o0000oooo0?ooo`1R0?ooo`4000000@3oool000030000003oool0oooo0940oooo0`3o0003
+0?ooo`<0o`000`000?lI0?ooo`80o`00H`3oool100000040oooo00000`000000oooo0?ooo`2B0?oo
+o`80o`00103oool30?l000030000o`3oool0oooo01T0oooo0P3o001R0?ooo`4000000@3oool00003
+0000003oool0oooo0980oooo0`3o00040?ooo`80o`007@3oool00`3o0000oooo0?ooo`1P0?ooo`40
+00000@3oool000030000003oool0oooo09<0oooo0P3o00050?ooo`80o`000`3oool00`000?l0oooo
+0?ooo`0F0?ooo`80o`00H@3oool100000040oooo00000`000000oooo0?ooo`2C0?ooo`80o`001@3o
+ool30?l000040?ooo`000?l0003o0000oaP0oooo00<0o`000?ooo`3oool0G`3oool100000040oooo
+00000`000000oooo0?ooo`2C0?ooo`<0o`001@3oool30?l000040?ooo`000?l0003o0000oaL0oooo
+0P3o001P0?ooo`4000000@3oool000030000003oool0oooo09@0oooo0P3o00060?ooo`<0o`0000@0
+oooo0000o`000?l0003o5`3oool20?l005l0oooo0@0000010?ooo`0000<000000?ooo`3oool0U03o
+ool20?l000L0oooo0P3o00020?ooo`<0003o5`3oool00`3o0000oooo0?ooo`1M0?ooo`4000000@3o
+ool000030000003oool0oooo09@0oooo0`3o00070?ooo`80o`000P3oool30000oaH0oooo0P3o001N
+0?ooo`4000000@3oool000030000003oool0oooo09D0oooo0P3o00070?ooo`<0o`000P3oool30000
+oaH0oooo00<0o`000?ooo`3oool0G03oool100000040oooo00000`000000oooo0?ooo`2E0?ooo`<0
+o`001`3oool30?l00080oooo0`000?lE0?ooo`80o`00G@3oool100000040oooo00000`000000oooo
+0?ooo`2F0?ooo`80o`00203oool30?l00080oooo00<0003o0?ooo`3oool05@3oool20?l005`0oooo
+0@0000010?ooo`0000<000000?ooo`3oool0UP3oool20?l000T0oooo0P3o000K0?ooo`030?l0003o
+ool0oooo05X0oooo0@0000010?ooo`0000<000000?ooo`3oool0UP3oool30?l000T0oooo0P3o0005
+0?ooo`030000o`3oool0oooo0180oooo0P3o001K0?ooo`4000000@3oool000030000003oool0oooo
+09L0oooo0P3o00090?ooo`<0o`000`3oool30000oa@0oooo0P3o001J0?ooo`4000000@3oool00003
+0000003oool0oooo09L0oooo0P3o000:0?ooo`<0o`000`3oool30000oa@0oooo00<0o`000?ooo`3o
+ool0F03oool100000040oooo00000`000000oooo0?ooo`2G0?ooo`<0o`002P3oool30?l000<0oooo
+0`000?lC0?ooo`80o`00F@3oool100000040oooo00000`000000oooo0?ooo`2H0?ooo`80o`002`3o
+ool20?l000@0oooo0`000?lC0?ooo`80o`00F03oool100000040oooo00000`000000oooo0?ooo`2I
+0?ooo`030?l0003oool0oooo00X0oooo0P3o00040?ooo`<0003o4`3oool00`3o0000oooo0?ooo`1F
+0?ooo`4000000@3oool000030000003oool0oooo09T0oooo0P3o000;0?ooo`<0o`00103oool30000
+oa80oooo0P3o001G0?ooo`4000000@3oool000030000003oool0oooo09X0oooo00<0o`000?ooo`3o
+ool02P3oool30?l000@0oooo0`000?lB0?ooo`80o`00EP3oool100000040oooo00000`000000oooo
+0?ooo`2J0?ooo`030?l0003oool0oooo00/0oooo0`3o00040?ooo`030000o`3oool0oooo0180oooo
+0P3o001E0?ooo`4000000@3oool000030000003oool0oooo09X0oooo0P3o000=0?ooo`80o`006P3o
+ool00`3o0000oooo0?ooo`1C0?ooo`4000000@3oool000030000003oool0oooo09/0oooo00<0o`00
+0?ooo`3oool0303oool20?l000L0oooo00<0003o0?ooo`3oool03`3oool20?l005@0oooo0@000001
+0?ooo`0000<000000?ooo`3oool0V`3oool20?l000d0oooo0`3o00050?ooo`<0003o4@3oool20?l0
+05<0oooo0@0000010?ooo`0000<000000?ooo`3oool0W03oool00`3o0000oooo0?ooo`0<0?ooo`<0
+o`001@3oool30000oa40oooo00<0o`000?ooo`3oool0D@3oool100000040oooo00000`000000oooo
+0?ooo`2L0?ooo`80o`003P3oool30?l000D0oooo0`000?l@0?ooo`80o`00DP3oool100000040oooo
+00000`000000oooo0?ooo`2M0?ooo`030?l0003oool0oooo00d0oooo0`3o00050?ooo`<0003o403o
+ool20?l00540oooo0@0000010?ooo`0000<000000?ooo`3oool0W@3oool20?l000l0oooo0P3o0006
+0?ooo`<0003o403oool00`3o0000oooo0?ooo`1?0?ooo`4000000@3oool000030000003oool0oooo
+09h0oooo00<0o`000?ooo`3oool03P3oool20?l000H0oooo0`000?l?0?ooo`80o`00D03oool10000
+0040oooo00000`000000oooo0?ooo`2N0?ooo`030?l0003oool0oooo00h0oooo0`3o00060?ooo`<0
+003o3`3oool20?l004l0oooo0@0000010?ooo`0000<000000?ooo`3oool0WP3oool20?l00100oooo
+0`3o00060?ooo`030000o`3oool0oooo00l0oooo00<0o`000?ooo`3oool0C@3oool100000040oooo
+00000`000000oooo0?ooo`2O0?ooo`030?l0003oool0oooo00l0oooo0`3o000G0?ooo`80o`00CP3o
+ool100000040oooo00000`000000oooo0?ooo`2O0?ooo`80o`004@3oool20?l000T0oooo00<0003o
+0?ooo`3oool0303oool00`3o0000oooo0?ooo`1<0?ooo`4000000@3oool000030000003oool0oooo
+0:00oooo00<0o`000?ooo`3oool0403oool20?l000L0oooo0`000?l=0?ooo`80o`00C@3oool10000
+0040oooo00000`000000oooo0?ooo`2P0?ooo`80o`004@3oool30?l000L0oooo0`000?l=0?ooo`80
+o`00C03oool100000040oooo00000`000000oooo0?ooo`2Q0?ooo`030?l0003oool0oooo0100oooo
+0`3o00070?ooo`<0003o3@3oool00`3o0000oooo0?ooo`1:0?ooo`4000000@3oool000030000003o
+ool0oooo0:40oooo0P3o000B0?ooo`<0o`001`3oool30000o``0oooo0P3o001;0?ooo`4000000@3o
+ool000030000003oool0oooo0:80oooo00<0o`000?ooo`3oool04@3oool20?l000P0oooo0`000?l<
+0?ooo`80o`00BP3oool100000040oooo00000`000000oooo0?ooo`2R0?ooo`80o`004`3oool20?l0
+00P0oooo0`000?l<0?ooo`030?l0003oool0oooo04P0oooo0@0000010?ooo`0000<000000?ooo`3o
+ool0X`3oool00`3o0000oooo0?ooo`0A0?ooo`<0o`00203oool30000o`/0oooo0P3o00190?ooo`40
+00000@3oool000030000003oool0oooo0:<0oooo00<0o`000?ooo`3oool04P3oool30?l000P0oooo
+00<0003o0?ooo`3oool02`3oool20?l004P0oooo0@0000010?ooo`0000<000000?ooo`3oool0X`3o
+ool20?l001@0oooo0`3o000F0?ooo`030?l0003oool0oooo04H0oooo0@0000010?ooo`0000<00000
+0?ooo`3oool0Y03oool00`3o0000oooo0?ooo`0C0?ooo`80o`002`3oool00`000?l0oooo0?ooo`08
+0?ooo`80o`00A`3oool100000040oooo00000`000000oooo0?ooo`2T0?ooo`80o`005@3oool20?l0
+00T0oooo0`000?l:0?ooo`030?l0003oool0oooo04D0oooo0@0000010?ooo`0000<000000?ooo`3o
+ool0Y@3oool00`3o0000oooo0?ooo`0C0?ooo`<0o`002@3oool30000o`T0oooo0P3o00160?ooo`40
+00000@3oool000030000003oool0oooo0:D0oooo0P3o000E0?ooo`<0o`002@3oool30000o`T0oooo
+0P3o00150?ooo`4000000@3oool000030000003oool0oooo0:H0oooo00<0o`000?ooo`3oool0503o
+ool30?l000T0oooo0`000?l90?ooo`030?l0003oool0oooo04<0oooo0@0000010?ooo`0000<00000
+0?ooo`3oool0YP3oool20?l001H0oooo0P3o000:0?ooo`<0003o203oool20?l004@0oooo0@000001
+0?ooo`0000<000000?ooo`3oool0Y`3oool00`3o0000oooo0?ooo`0E0?ooo`80o`002P3oool30000
+o`P0oooo0P3o00130?ooo`4000000@3oool000030000003oool0oooo0:L0oooo0P3o000F0?ooo`<0
+o`002P3oool30000o`P0oooo00<0o`000?ooo`3oool0@@3oool100000040oooo00000`000000oooo
+0?ooo`2X0?ooo`030?l0003oool0oooo01D0oooo0`3o000:0?ooo`030000o`3oool0oooo00L0oooo
+0P3o00120?ooo`4000000@3oool000030000003oool0oooo0:P0oooo0P3o000G0?ooo`80o`005@3o
+ool00`3o0000oooo0?ooo`100?ooo`4000000@3oool000030000003oool0oooo0:T0oooo00<0o`00
+0?ooo`3oool05P3oool20?l001@0oooo0P3o00110?ooo`4000000@3oool000030000003oool0oooo
+0:T0oooo0P3o000G0?ooo`<0o`00303oool00`000?l0oooo0?ooo`050?ooo`80o`00@03oool10000
+0040oooo00000`000000oooo0?ooo`2Z0?ooo`030?l0003oool0oooo01H0oooo0`3o000:0?ooo`<0
+003o1`3oool00`3o0000oooo0?ooo`0n0?ooo`4000000@3oool000030000003oool0oooo0:X0oooo
+0P3o000H0?ooo`<0o`002P3oool40000o`D0oooo0P3o000o0?ooo`4000000@3oool000030000003o
+ool0oooo0:/0oooo0P3o000H0?ooo`80o`002`3oool40000o`D0oooo00<0o`000?ooo`3oool0?@3o
+ool100000040oooo00000`000000oooo0?ooo`2/0?ooo`030?l0003oool0oooo01L0oooo0P3o000<
+0?ooo`<0003o103oool20?l003h0oooo0@0000010?ooo`0000<000000?ooo`3oool0[03oool20?l0
+01P0oooo0`3o000<0?ooo`<0003o103oool20?l003d0oooo0@0000010?ooo`0000<000000?ooo`3o
+ool0[@3oool00`3o0000oooo0?ooo`0G0?ooo`<0o`00303oool30000o`@0oooo00<0o`000?ooo`3o
+ool0>`3oool100000040oooo00000`000000oooo0?ooo`2]0?ooo`80o`006@3oool30?l000`0oooo
+0`000?l30?ooo`80o`00?03oool100000040oooo00000`000000oooo0?ooo`2^0?ooo`030?l0003o
+ool0oooo01P0oooo0P3o000=0?ooo`030000o`3oool0oooo00<0oooo00<0o`000?ooo`3oool0>P3o
+ool100000040oooo00000`000000oooo0?ooo`2^0?ooo`80o`006P3oool20?l00180oooo0P3o000k
+0?ooo`4000000@3oool000030000003oool0oooo0:l0oooo00<0o`000?ooo`3oool0603oool30?l0
+00l0oooo00<0003o0?ooo`3oool00P3o000j0?ooo`4000000@3oool000030000003oool0oooo0:l0
+oooo0P3o000J0?ooo`<0o`003@3oool30000o`80oooo00<0o`000?ooo`3oool0>03oool100000040
+oooo00000`000000oooo0?ooo`2`0?ooo`030?l0003oool0oooo01T0oooo0`3o000=0?ooo`<0003o
+00<0oooo0?l0003o0000>@3oool100000040oooo00000`000000oooo0?ooo`2`0?ooo`80o`006`3o
+ool20?l000h0oooo0`000?l00`3oool0o`000?l0000h0?ooo`4000000@3oool000030000003oool0
+oooo0;40oooo00<0o`000?ooo`3oool06P3oool20?l000h0oooo0`000?l00`3oool0o`000?ooo`0g
+0?ooo`4000000@3oool000030000003oool0oooo0;40oooo0P3o000K0?ooo`<0o`003P3oool30000
+o`80o`00=`3oool100000040oooo00000`000000oooo0?ooo`2b0?ooo`80o`006`3oool30?l000h0
+oooo0`000?l00`3o0000oooo0?ooo`0e0?ooo`4000000@3oool000030000003oool0oooo0;<0oooo
+00<0o`000?ooo`3oool06P3oool30?l000h0oooo0P000?l20?l003H0oooo0@0000010?ooo`0000<0
+00000?ooo`3oool0/`3oool20?l001`0oooo0`3o000>0?ooo`040000o`3oool0o`000?l003D0oooo
+0@0000010?ooo`0000<000000?ooo`3oool0]03oool20?l001`0oooo0P3o000A0?ooo`030?l0003o
+ool0oooo03<0oooo0@0000010?ooo`0000<000000?ooo`3oool0]@3oool00`3o0000oooo0?ooo`0K
+0?ooo`80o`00403oool20?l003@0oooo0@0000010?ooo`0000<000000?ooo`3oool0]@3oool20?l0
+01`0oooo0`3o000?0?ooo`030000o`3o0000o`0003<0oooo0@0000010?ooo`0000<000000?ooo`3o
+ool0]P3oool00`3o0000oooo0?ooo`0K0?ooo`<0o`003`3oool00`000?l0o`000000o`0b0?ooo`40
+00000@3oool000030000003oool0oooo0;H0oooo0P3o000M0?ooo`<0o`003`3oool20?l000030000
+o`3oool0oooo02l0oooo0@0000010?ooo`0000<000000?ooo`3oool0]`3oool20?l001d0oooo0P3o
+000@0?ooo`80o`0000<0003o0?ooo`3oool0;P3oool100000040oooo00000`000000oooo0?ooo`2h
+0?ooo`030?l0003oool0oooo01`0oooo0P3o000@0?ooo`030?l000000?l0003o02l0oooo0@000001
+0?ooo`0000<000000?ooo`3oool0^03oool20?l001d0oooo0`3o000?0?ooo`80o`000P000?l^0?oo
+o`4000000@3oool000030000003oool0oooo0;T0oooo0P3o000M0?ooo`<0o`003`3oool0103o0000
+003o0000o`000?l]0?ooo`4000000@3oool000030000003oool0oooo0;X0oooo00<0o`000?ooo`3o
+ool0703oool20?l000l0oooo0P3o00000`000?l0oooo0?ooo`0/0?ooo`4000000@3oool000030000
+003oool0oooo0;X0oooo0P3o000N0?ooo`80o`003`3oool20?l002h0oooo0@0000010?ooo`0000<0
+00000?ooo`3oool0^`3oool20?l001d0oooo0`3o000?0?ooo`050?l0003oool0oooo0?ooo`000?l0
+:P3oool100000040oooo00000`000000oooo0?ooo`2k0?ooo`<0o`007@3oool30?l000h0oooo0P3o
+0000103oool0003o0000o`000?lY0?ooo`4000000@3oool000030000003oool0oooo0;`0oooo0`3o
+000M0?ooo`<0o`003P3oool20?l000040?ooo`000?l0003o0000obP0oooo0@0000010?ooo`0000<0
+00000?ooo`3oool0_@3oool30?l001d0oooo0P3o000?0?ooo`030?l0003oool0oooo00<0003o9`3o
+ool100000040oooo00000`000000oooo0?ooo`2n0?ooo`80o`007P3oool20?l000h0oooo0P3o0002
+0?ooo`<0003o9P3oool100000040oooo00000`000000oooo0?ooo`2o0?ooo`80o`007@3oool30?l0
+00h0oooo0P3o00020?ooo`<0003o9@3oool100000040oooo00000`000000oooo0?ooo`2o0?ooo`<0
+o`007@3oool30?l000h0oooo00@0o`000?ooo`3oool0oooo0`000?lT0?ooo`4000000@3oool00003
+0000003oool0oooo0<00oooo0`3o000M0?ooo`<0o`003@3oool20?l000<0oooo0`000?lS0?ooo`40
+00000@3oool000030000003oool0oooo0<40oooo0`3o000M0?ooo`80o`003P3oool20?l000<0oooo
+00<0003o0?ooo`3oool08P3oool100000040oooo00000`000000oooo0?ooo`320?ooo`<0o`007@3o
+ool20?l000h0oooo00<0o`000?ooo`3oool09P3oool100000040oooo00000`000000oooo0?ooo`33
+0?ooo`<0o`00703oool30?l000d0oooo0P3o00060?ooo`030000o`3oool0oooo01h0oooo0@000001
+0?ooo`0000<000000?ooo`3oool0a03oool30?l001`0oooo0`3o000=0?ooo`80o`00103oool30000
+oal0oooo0@0000010?ooo`0000<000000?ooo`3oool0a@3oool20?l001d0oooo0`3o000=0?ooo`03
+0?l0003oool0oooo00<0oooo0`000?lN0?ooo`4000000@3oool000030000003oool0oooo0<H0oooo
+0P3o000M0?ooo`80o`003@3oool20?l000D0oooo0`000?lM0?ooo`4000000@3oool000030000003o
+ool0oooo0<H0oooo0`3o000M0?ooo`80o`003@3oool20?l000D0oooo0`000?lL0?ooo`4000000@3o
+ool000030000003oool0oooo0<L0oooo0`3o000L0?ooo`<0o`003@3oool00`3o0000oooo0?ooo`04
+0?ooo`<0003o6`3oool100000040oooo00000`000000oooo0?ooo`380?ooo`<0o`00703oool30?l0
+00`0oooo0P3o00060?ooo`<0003o6P3oool100000040oooo00000`000000oooo0?ooo`390?ooo`<0
+o`00703oool30?l000`0oooo0P3o00060?ooo`<0003o6@3oool100000040oooo00000`000000oooo
+0?ooo`3:0?ooo`<0o`00703oool20?l000d0oooo00<0o`000?ooo`3oool01@3oool00`000?l0oooo
+0?ooo`0H0?ooo`4000000@3oool000030000003oool0oooo0</0oooo0`3o000L0?ooo`80o`00303o
+ool20?l00240oooo0@0000010?ooo`0000<000000?ooo`3oool0c03oool30?l001/0oooo0`3o000<
+0?ooo`80o`002@3oool00`000?l0oooo0?ooo`0D0?ooo`4000000@3oool000030000003oool0oooo
+0<d0oooo103o000J0?ooo`80o`003@3oool00`3o0000oooo0?ooo`060?ooo`<0003o5@3oool10000
+0040oooo00000`000000oooo0?ooo`3>0?ooo`@0o`006P3oool20?l000`0oooo0P3o00080?ooo`<0
+003o503oool100000040oooo00000`000000oooo0?ooo`3@0?ooo`<0o`006P3oool20?l000`0oooo
+00<0o`000?ooo`3oool01`3oool30000oa<0oooo0@0000010?ooo`0000<000000?ooo`3oool0d@3o
+ool30?l001X0oooo0P3o000;0?ooo`80o`002@3oool30000oa80oooo0@0000010?ooo`0000<00000
+0?ooo`3oool0dP3oool30?l001X0oooo00<0o`000?ooo`3oool02P3oool00`3o0000oooo0?ooo`08
+0?ooo`<0003o4@3oool100000040oooo00000`000000oooo0?ooo`3C0?ooo`<0o`006@3oool20?l0
+00/0oooo0P3o000:0?ooo`<0003o403oool100000040oooo00000`000000oooo0?ooo`3D0?ooo`@0
+o`00603oool20?l000/0oooo0P3o000:0?ooo`<0003o3`3oool100000040oooo00000`000000oooo
+0?ooo`3E0?ooo`@0o`00603oool20?l000/0oooo00<0o`000?ooo`3oool02@3oool00`000?l0oooo
+0?ooo`0>0?ooo`4000000@3oool000030000003oool0oooo0=L0oooo103o000F0?ooo`<0o`002P3o
+ool20?l001/0oooo0@0000010?ooo`0000<000000?ooo`3oool0f03oool40?l001H0oooo0`3o000:
+0?ooo`80o`003@3oool00`000?l0oooo0?ooo`0:0?ooo`4000000@3oool000030000003oool0oooo
+0=X0oooo103o000E0?ooo`@0o`002@3oool20?l000/0oooo0`000?l;0?ooo`4000000@3oool00003
+0000003oool0oooo0=/0oooo103o000E0?ooo`@0o`002@3oool00`3o0000oooo0?ooo`0:0?ooo`<0
+003o2P3oool100000040oooo00000`000000oooo0?ooo`3M0?ooo`@0o`005@3oool30?l000P0oooo
+0P3o000<0?ooo`<0003o2@3oool100000040oooo00000`000000oooo0?ooo`3N0?ooo`D0o`00503o
+ool30?l000P0oooo0P3o000<0?ooo`<0003o203oool100000040oooo00000`000000oooo0?ooo`3P
+0?ooo`D0o`004`3oool30?l000P0oooo0P3o000<0?ooo`<0003o1`3oool100000040oooo00000`00
+0000oooo0?ooo`3R0?ooo`D0o`004P3oool30?l000L0oooo0`3o000<0?ooo`<0003o1P3oool10000
+0040oooo00000`000000oooo0?ooo`3T0?ooo`H0o`00403oool30?l000L0oooo0`3o000<0?ooo`<0
+003o1@3oool100000040oooo00000`000000oooo0?ooo`3V0?ooo`L0o`003P3oool40?l000H0oooo
+0`3o000<0?ooo`030000o`3oool0oooo00@0oooo0@0000010?ooo`0000<000000?ooo`3oool0j@3o
+ool70?l000`0oooo1P3o00040?ooo`<0o`004P3oool100000040oooo00000`000000oooo0?ooo`3/
+0?ooo`L0o`002`3oool70?l00080oooo103o000=0?ooo`040000o`3oool0oooo00000040oooo0000
+0`000000oooo0?ooo`3_0?ooo`/0o`001`3oool<0?l000X0oooo0`000?l10?ooo`4000000@3oool0
+00030000003oool0oooo0?80oooo2P3o00050?ooo`030?l0003oool0oooo00X0o`000P3oool00`3o
+0000oooo0?ooo`050?ooo`<0003o0@0000010?ooo`0000<000000?ooo`3oool0n@3oool<0?l00080
+oooo2`3o00070?ooo`<0003o0@3oool00?d000008P3o00010000o`00\
+\>"],
+  ImageRangeCache->{{{0, 287}, {287, 0}} -> {-0.000440924, -0.000440924, 
+  0.00348739, 0.00348739}}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(\(Show[GraphicsArray[\ {\ theLinearPlot, \ sp0, \ sp1, \ sp2\ }\ ]\ , \ 
+      DisplayFunction\  :> \ $DisplayFunction]; \)\)], "Input"],
+
+Cell[GraphicsData["PostScript", "\<\
+%!
+%%Creator: Mathematica
+%%AspectRatio: .23256 
+MathPictureStart
+/Mabs {
+Mgmatrix idtransform
+Mtmatrix dtransform
+} bind def
+/Mabsadd { Mabs
+3 -1 roll add
+3 1 roll add
+exch } bind def
+%% Graphics
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+0.0238095 0.238095 0.0055371 0.238095 [
+[ 0 0 0 0 ]
+[ 1 .23256 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 0 m
+1 0 L
+1 .23256 L
+0 .23256 L
+closepath
+clip
+newpath
+% Start of sub-graphic
+p
+0.0238095 0.0055371 0.245293 0.227021 MathSubStart
+%% Graphics
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+0 1 0 1 [
+[ 0 0 -0.125 0 ]
+[ 0 0 -0.125 0 ]
+[ 0 1 .125 0 ]
+[ 1 0 .125 0 ]
+[ 0 0 0 0 ]
+[ 1 1 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 g
+.25 Mabswid
+0 0 m
+1 0 L
+s
+0 0 m
+0 1 L
+s
+0 1 m
+1 1 L
+s
+1 0 m
+1 1 L
+s
+0 0 m
+1 0 L
+1 1 L
+0 1 L
+closepath
+clip
+newpath
+0 0 1 r
+.01 w
+[ .03 .02 ] 0 setdash
+0 0 m
+.04057 .04057 L
+.08481 .08481 L
+.12636 .12636 L
+.16632 .16632 L
+.20885 .20885 L
+.2498 .2498 L
+.29331 .29331 L
+.33524 .33524 L
+.37557 .37557 L
+.41848 .41848 L
+.4598 .4598 L
+.49953 .49953 L
+.54183 .54183 L
+.58254 .58254 L
+.62583 .62583 L
+.66752 .66752 L
+.70762 .70762 L
+.7503 .7503 L
+.79139 .79139 L
+.83505 .83505 L
+.87712 .87712 L
+.9176 .9176 L
+.96065 .96065 L
+1 1 L
+s
+MathSubEnd
+P
+% End of sub-graphic
+% Start of sub-graphic
+p
+0.267442 0.0055371 0.488926 0.227021 MathSubStart
+%% Graphics
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+0 1 0 1 [
+[ 0 0 -0.125 0 ]
+[ 0 0 -0.125 0 ]
+[ 0 1 .125 0 ]
+[ 1 0 .125 0 ]
+[ 0 0 0 0 ]
+[ 1 1 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 g
+.25 Mabswid
+0 0 m
+1 0 L
+s
+0 0 m
+0 1 L
+s
+0 1 m
+1 1 L
+s
+1 0 m
+1 1 L
+s
+0 0 m
+1 0 L
+1 1 L
+0 1 L
+closepath
+clip
+newpath
+1 0 0 r
+.01 w
+0 0 m
+.00123 0 L
+.00236 0 L
+.00365 0 L
+.00488 0 L
+.00601 0 L
+.00706 1e-005 L
+.00821 1e-005 L
+.00942 2e-005 L
+.01065 2e-005 L
+.01196 3e-005 L
+.01434 5e-005 L
+.01579 7e-005 L
+.01716 9e-005 L
+.01975 .00014 L
+.02225 .0002 L
+.02491 .00029 L
+.0297 .00049 L
+.03264 .00064 L
+.0354 .00082 L
+.04057 .00124 L
+.04595 .0018 L
+.05164 .00255 L
+.06182 .00438 L
+.07278 .00714 L
+.08481 .0113 L
+.09552 .01614 L
+.10529 .02162 L
+.12725 .03816 L
+.14729 .05918 L
+.16909 .08636 L
+.21191 .13989 L
+.25314 .19143 L
+.29278 .24098 L
+.33499 .29374 L
+.37562 .34452 L
+.41881 .39852 L
+.46042 .45052 L
+.50043 .50054 L
+.54302 .55378 L
+.58402 .60502 L
+.62759 .65949 L
+.66957 .71197 L
+.70996 .76245 L
+.75293 .81616 L
+.7943 .86787 L
+.83408 .9176 L
+.85621 .94495 L
+.87644 .96507 L
+.88644 .97288 L
+Mistroke
+.89735 .97997 L
+.90758 .98538 L
+.9172 .98949 L
+.92807 .99311 L
+.9379 .99557 L
+.94849 .99747 L
+.95446 .99825 L
+.95994 .99881 L
+.96471 .99919 L
+.96983 .99949 L
+.97231 .99961 L
+.97465 .9997 L
+.97905 .99983 L
+.98158 .99988 L
+.98427 .99993 L
+.98656 .99996 L
+.98787 .99997 L
+.98909 .99998 L
+.99043 .99998 L
+.99183 .99999 L
+.99303 .99999 L
+.99434 1 L
+.99509 1 L
+.99576 1 L
+.99654 1 L
+.99728 1 L
+.99858 1 L
+.99932 1 L
+1 1 L
+Mfstroke
+MathSubEnd
+P
+% End of sub-graphic
+% Start of sub-graphic
+p
+0.511074 0.0055371 0.732558 0.227021 MathSubStart
+%% Graphics
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+0 1 0 1 [
+[ 0 0 -0.125 0 ]
+[ 0 0 -0.125 0 ]
+[ 0 1 .125 0 ]
+[ 1 0 .125 0 ]
+[ 0 0 0 0 ]
+[ 1 1 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 g
+.25 Mabswid
+0 0 m
+1 0 L
+s
+0 0 m
+0 1 L
+s
+0 1 m
+1 1 L
+s
+1 0 m
+1 1 L
+s
+0 0 m
+1 0 L
+1 1 L
+0 1 L
+closepath
+clip
+newpath
+1 0 0 r
+.01 w
+0 0 m
+.00123 0 L
+.00236 0 L
+.00365 0 L
+.00488 0 L
+.00601 0 L
+.00706 0 L
+.00821 0 L
+.00942 0 L
+.01065 0 L
+.01196 1e-005 L
+.01434 1e-005 L
+.01579 2e-005 L
+.01716 2e-005 L
+.01975 3e-005 L
+.02225 5e-005 L
+.02491 6e-005 L
+.0297 .00011 L
+.03264 .00014 L
+.0354 .00018 L
+.04057 .00027 L
+.04595 .0004 L
+.05164 .00057 L
+.06182 .00097 L
+.07278 .00159 L
+.08481 .00251 L
+.09552 .00359 L
+.10529 .0048 L
+.12725 .00848 L
+.14729 .01315 L
+.16909 .0199 L
+.18985 .02816 L
+.21191 .03916 L
+.25155 .0655 L
+.29376 .10433 L
+.33439 .15386 L
+.37758 .22153 L
+.41919 .30313 L
+.4592 .39801 L
+.50179 .50448 L
+.54279 .60697 L
+.58636 .70876 L
+.62834 .78874 L
+.66873 .8504 L
+.7117 .90139 L
+.75307 .93804 L
+.79285 .96342 L
+.81327 .97321 L
+.83521 .98158 L
+.85744 .98808 L
+Mistroke
+.87855 .99263 L
+.88864 .99432 L
+.89939 .99581 L
+.90945 .99695 L
+.91871 .99779 L
+.92953 .99856 L
+.93511 .99888 L
+.94123 .99916 L
+.95154 .99953 L
+.95717 .99968 L
+.96242 .99978 L
+.96727 .99986 L
+.96982 .99989 L
+.97253 .99991 L
+.97489 .99993 L
+.9775 .99995 L
+.9799 .99997 L
+.98209 .99998 L
+.98426 .99998 L
+.98654 .99999 L
+.98883 .99999 L
+.99013 1 L
+.99133 1 L
+.99247 1 L
+.99353 1 L
+.99449 1 L
+.99553 1 L
+.99666 1 L
+.99786 1 L
+.99888 1 L
+1 1 L
+Mfstroke
+MathSubEnd
+P
+% End of sub-graphic
+% Start of sub-graphic
+p
+0.754707 0.0055371 0.97619 0.227021 MathSubStart
+%% Graphics
+/Courier findfont 10  scalefont  setfont
+% Scaling calculations
+0 1 0 1 [
+[ 0 0 -0.125 0 ]
+[ 0 0 -0.125 0 ]
+[ 0 1 .125 0 ]
+[ 1 0 .125 0 ]
+[ 0 0 0 0 ]
+[ 1 1 0 0 ]
+] MathScale
+% Start of Graphics
+1 setlinecap
+1 setlinejoin
+newpath
+0 g
+.25 Mabswid
+0 0 m
+1 0 L
+s
+0 0 m
+0 1 L
+s
+0 1 m
+1 1 L
+s
+1 0 m
+1 1 L
+s
+0 0 m
+1 0 L
+1 1 L
+0 1 L
+closepath
+clip
+newpath
+1 0 0 r
+.01 w
+0 0 m
+.00123 0 L
+.00236 0 L
+.00365 0 L
+.00488 0 L
+.00601 0 L
+.00706 0 L
+.00821 0 L
+.00942 0 L
+.01065 0 L
+.01196 0 L
+.01434 1e-005 L
+.01579 1e-005 L
+.01716 1e-005 L
+.01975 2e-005 L
+.02225 3e-005 L
+.02491 4e-005 L
+.0297 7e-005 L
+.03264 9e-005 L
+.0354 .00012 L
+.04057 .00017 L
+.04595 .00025 L
+.05164 .00036 L
+.06182 .00061 L
+.07278 .001 L
+.08481 .00159 L
+.09552 .00227 L
+.10529 .00303 L
+.12725 .00536 L
+.14729 .00831 L
+.16909 .01257 L
+.18985 .01779 L
+.21191 .02473 L
+.25155 .04137 L
+.29376 .06589 L
+.33439 .09718 L
+.37758 .13991 L
+.41919 .19145 L
+.4592 .25137 L
+.50179 .31862 L
+.54279 .38335 L
+.58636 .45215 L
+.62834 .51844 L
+.66873 .58221 L
+.7117 .65005 L
+.75307 .71537 L
+.79285 .77819 L
+.83521 .84507 L
+.87597 .90943 L
+.89671 .94217 L
+Mistroke
+.90766 .95856 L
+.91931 .97235 L
+.93068 .98247 L
+.94098 .98918 L
+.94595 .99169 L
+.95133 .99393 L
+.95637 .99563 L
+.96106 .99689 L
+.96543 .99783 L
+.9701 .99859 L
+.97277 .99894 L
+.97529 .99921 L
+.98001 .99958 L
+.98243 .99971 L
+.98499 .99982 L
+.98718 .99989 L
+.98842 .99992 L
+.98959 .99994 L
+.99087 .99996 L
+.99221 .99998 L
+.99335 .99998 L
+.9946 .99999 L
+.99596 1 L
+.99671 1 L
+.9974 1 L
+.99874 1 L
+1 1 L
+Mfstroke
+MathSubEnd
+P
+% End of sub-graphic
+% End of Graphics
+MathPictureEnd
+\
+\>"], "Graphics",
+  ImageSize->{713, 165.625},
+  ImageMargins->{{44, 0}, {0, 0}},
+  ImageRegion->{{0, 1}, {0, 1}},
+  ImageCache->GraphicsData["Bitmap", "\<\
+CF5dJ6E]HGAYHf4PAg9QL6QYHg<PAVmbKF5d0`4000;90000YB000`400?l00000o`00003oo`3ooooo
+0?oool/0oooo003o0?ooool0oooob`3oool00?l0ooooo`3oooo;0?ooo`00o`3ooooo0?oool/0oooo
+000C0?ooo`030000o`000000000009X000003`3oool:0?l009@000003P3oool?0?l008l000003`3o
+oolC0?l008X00000503oool001<0oooo00<000000000o`3oool0V@3oool00`000000oooo0?ooo`0=
+0?ooo`030000003oool0oooo00L0oooo0`3o002@0?ooo`030000003oool0oooo00`0oooo00<00000
+0?ooo`3oool0303oool70?l008L0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0@
+0?ooo`H0o`00P`3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0000o`2I0?oo
+o`030000003oool0oooo00d0oooo00<000000?ooo`3oool02P3oool30?l008d0oooo00<000000?oo
+o`3oool0303oool00`000000oooo0?ooo`0C0?ooo`@0o`00P`3oool00`000000oooo0?ooo`0=0?oo
+o`030000003oool0oooo01H0oooo103o001o0?ooo`030000003oool0oooo0180oooo000C0?ooo`04
+0000003oool0oooo0000oiP0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0=0?oo
+o`030?l0003oool0oooo08X0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`0G0?oo
+o`<0o`00P03oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo01X0oooo0`3o001l0?oo
+o`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo09T0oooo00<000000?ooo`3o
+ool03@3oool00`000000oooo0?ooo`0>0?ooo`80o`00RP3oool00`000000oooo0?ooo`0<0?ooo`03
+0000003oool0oooo01X0oooo0`3o001m0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3o
+ool07@3oool30?l007T0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0
+0P3oool00`000?l0oooo0?ooo`2D0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0
+403oool00`3o0000oooo0?ooo`270?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0
+7@3oool20?l007/0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0P0?ooo`<0o`00
+MP3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`030?ooo`030000o`3o
+ool0oooo09<0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0A0?ooo`030?l0003o
+ool0oooo08H0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`0O0?ooo`030?l0003o
+ool0oooo07P0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0S0?ooo`80o`00M03o
+ool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`040?ooo`030000o`3oool0
+oooo0980oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0B0?ooo`030?l0003oool0
+oooo08D0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`0P0?ooo`80o`00N03oool0
+0`000000oooo0?ooo`0=0?ooo`030000003oool0oooo02D0oooo0P3o001b0?ooo`030000003oool0
+oooo0180oooo000C0?ooo`030000003oool0oooo00@0oooo00<0003o0?ooo`3oool0TP3oool00`00
+0000oooo0?ooo`0=0?ooo`030000003oool0oooo01<0oooo00<0o`000?ooo`3oool0Q03oool00`00
+0000oooo0?ooo`0<0?ooo`030000003oool0oooo0280oooo00<0o`000?ooo`3oool0M@3oool00`00
+0000oooo0?ooo`0=0?ooo`030000003oool0oooo02L0oooo0P3o001`0?ooo`030000003oool0oooo
+0180oooo000C0?ooo`030000003oool0oooo00D0oooo00<0003o0?ooo`3oool0T@3oool00`000000
+oooo0?ooo`0=0?ooo`030000003oool0oooo01@0oooo00<0o`000?ooo`3oool0P`3oool00`000000
+oooo0?ooo`0<0?ooo`030000003oool0oooo02<0oooo0P3o001e0?ooo`030000003oool0oooo00d0
+oooo00<000000?ooo`3oool0:@3oool20?l006h0oooo00<000000?ooo`3oool04P3oool001<0oooo
+00<000000?ooo`3oool0V@3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo01D0oooo
+00<0o`000?ooo`3oool0PP3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo02D0oooo
+00<0o`000?ooo`3oool0LP3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo02/0oooo
+00<0o`000?ooo`3oool0J`3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?oo
+o`080?ooo`030000o`3oool0oooo08h0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?oo
+o`0F0?ooo`030?l0003oool0oooo0840oooo00<000000?ooo`3oool0303oool00`000000oooo0?oo
+o`0V0?ooo`030?l0003oool0oooo0740oooo00<000000?ooo`3oool03@3oool00`000000oooo0?oo
+o`0/0?ooo`030?l0003oool0oooo06X0oooo00<000000?ooo`3oool04P3oool001<0oooo00<00000
+0?ooo`3oool02@3oool00`000?l0oooo0?ooo`2=0?ooo`030000003oool0oooo00d0oooo00<00000
+0?ooo`3oool05P3oool00`3o0000oooo0?ooo`210?ooo`030000003oool0oooo00`0oooo00<00000
+0?ooo`3oool09`3oool00`3o0000oooo0?ooo`1`0?ooo`030000003oool0oooo00d0oooo00<00000
+0?ooo`3oool0;@3oool20?l006X0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?oo
+o`3oool02P3oool00`000?l0oooo0?ooo`2<0?ooo`030000003oool0oooo00d0oooo00<000000?oo
+o`3oool05`3oool00`3o0000oooo0?ooo`200?ooo`030000003oool0oooo00`0oooo00<000000?oo
+o`3oool0:03oool00`3o0000oooo0?ooo`1_0?ooo`030000003oool0oooo00d0oooo00<000000?oo
+o`3oool0;`3oool00`3o0000oooo0?ooo`1W0?ooo`030000003oool0oooo0180oooo000C0?ooo`03
+0000003oool0oooo00/0oooo00<0003o0?ooo`3oool0R`3oool00`000000oooo0?ooo`0=0?ooo`03
+0000003oool0oooo01P0oooo00<0o`000?ooo`3oool0O`3oool00`000000oooo0?ooo`0<0?ooo`03
+0000003oool0oooo02T0oooo00<0o`000?ooo`3oool0KP3oool00`000000oooo0?ooo`0=0?ooo`03
+0000003oool0oooo0300oooo00<0o`000?ooo`3oool0IP3oool00`000000oooo0?ooo`0B0?ooo`00
+4`3oool00`000000oooo0?ooo`2I0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0
+6@3oool00`3o0000oooo0?ooo`1n0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0
+:P3oool00`3o0000oooo0?ooo`1]0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0
+<@3oool00`3o0000oooo0?ooo`1U0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003o
+ool0oooo09T0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0I0?ooo`030?l0003o
+ool0oooo07h0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`0[0?ooo`030?l0003o
+ool0oooo06`0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0b0?ooo`030?l0003o
+ool0oooo06@0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool03@3oool0
+0`000?l0oooo0?ooo`290?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool06P3oool0
+0`3o0000oooo0?ooo`1m0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0;03oool0
+0`3o0000oooo0?ooo`1[0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0<`3oool0
+0`3o0000oooo0?ooo`1S0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo
+00h0oooo00<0003o0?ooo`3oool0R03oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+01/0oooo00<0o`000?ooo`3oool0O03oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo
+02d0oooo00<0o`000?ooo`3oool0JP3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+03@0oooo00<0o`000?ooo`3oool0HP3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000
+oooo0?ooo`0?0?ooo`030000o`3oool0oooo08L0oooo00<000000?ooo`3oool03@3oool00`000000
+oooo0?ooo`0L0?ooo`030?l0003oool0oooo07/0oooo00<000000?ooo`3oool0303oool00`000000
+oooo0?ooo`0^0?ooo`030?l0003oool0oooo06T0oooo00<000000?ooo`3oool03@3oool00`000000
+oooo0?ooo`0e0?ooo`030?l0003oool0oooo0640oooo00<000000?ooo`3oool04P3oool001<0oooo
+00<000000?ooo`3oool0403oool00`000?l0oooo0?ooo`260?ooo`030000003oool0oooo00d0oooo
+00<000000?ooo`3oool0703oool00`3o0000oooo0?ooo`1k0?ooo`030000003oool0oooo00`0oooo
+00<000000?ooo`3oool0;`3oool00`3o0000oooo0?ooo`1X0?ooo`030000003oool0oooo00d0oooo
+00<000000?ooo`3oool0=P3oool00`3o0000oooo0?ooo`1P0?ooo`030000003oool0oooo0180oooo
+000C0?ooo`030000003oool0oooo09T0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?oo
+o`0M0?ooo`030?l0003oool0oooo07X0oooo00<000000?ooo`3oool0303oool00`000000oooo0?oo
+o`0_0?ooo`030?l0003oool0oooo06P0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?oo
+o`0g0?ooo`030?l0003oool0oooo05l0oooo00<000000?ooo`3oool04P3oool001<0oooo00<00000
+0?ooo`3oool04`3oool00`000?l0oooo0?ooo`230?ooo`030000003oool0oooo00d0oooo00<00000
+0?ooo`3oool07P3oool00`3o0000oooo0?ooo`1i0?ooo`030000003oool0oooo00`0oooo00<00000
+0?ooo`3oool0<03oool00`3o0000oooo0?ooo`1W0?ooo`030000003oool0oooo00d0oooo00<00000
+0?ooo`3oool0>03oool00`3o0000oooo0?ooo`1N0?ooo`030000003oool0oooo0180oooo000C0?oo
+o`030000003oool0oooo01@0oooo00<0003o0?ooo`3oool0PP3oool00`000000oooo0?ooo`0=0?oo
+o`030000003oool0oooo01l0oooo00<0o`000?ooo`3oool0N03oool00`000000oooo0?ooo`0<0?oo
+o`030000003oool0oooo0340oooo00<0o`000?ooo`3oool0IP3oool00`000000oooo0?ooo`0=0?oo
+o`030000003oool0oooo03T0oooo00<0o`000?ooo`3oool0G@3oool00`000000oooo0?ooo`0B0?oo
+o`004`3oool00`000000oooo0?ooo`0E0?ooo`030000o`3oool0oooo0840oooo00<000000?ooo`3o
+ool03@3oool00`000000oooo0?ooo`0P0?ooo`030?l0003oool0oooo07L0oooo00<000000?ooo`3o
+ool0303oool00`000000oooo0?ooo`0b0?ooo`030?l0003oool0oooo06D0oooo00<000000?ooo`3o
+ool03@3oool00`000000oooo0?ooo`0j0?ooo`030?l0003oool0oooo05`0oooo00<000000?ooo`3o
+ool04P3oool001<0oooo00<000000?ooo`3oool05P3oool00`000?l0oooo0?ooo`200?ooo`030000
+003oool0oooo00d0oooo00<000000?ooo`3oool08@3oool00`3o0000oooo0?ooo`1f0?ooo`030000
+003oool0oooo00`0oooo00<000000?ooo`3oool0<`3oool00`3o0000oooo0?ooo`1T0?ooo`030000
+003oool0oooo00d0oooo00<000000?ooo`3oool0>`3oool00`3o0000oooo0?ooo`1K0?ooo`030000
+003oool0oooo0180oooo000C0?ooo`030000003oool0oooo09T0oooo00<000000?ooo`3oool03@3o
+ool00`000000oooo0?ooo`0R0?ooo`030?l0003oool0oooo07D0oooo00<000000?ooo`3oool0303o
+ool00`000000oooo0?ooo`0c0?ooo`030?l0003oool0oooo06@0oooo00<000000?ooo`3oool03@3o
+ool00`000000oooo0?ooo`0l0?ooo`030?l0003oool0oooo05X0oooo00<000000?ooo`3oool04P3o
+ool001<0oooo00<000000?ooo`3oool0V@3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0
+oooo0280oooo00<0o`000?ooo`3oool0M@3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0
+oooo03@0oooo00<0o`000?ooo`3oool0H`3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0
+oooo03`0oooo00<0o`000?ooo`3oool0FP3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`00
+0000oooo0?ooo`0H0?ooo`030000o`3oool0oooo07h0oooo00<000000?ooo`3oool03@3oool00`00
+0000oooo0?ooo`0S0?ooo`030?l0003oool0oooo07@0oooo00<000000?ooo`3oool0303oool00`00
+0000oooo0?ooo`0e0?ooo`030?l0003oool0oooo0680oooo00<000000?ooo`3oool03@3oool00`00
+0000oooo0?ooo`0m0?ooo`030?l0003oool0oooo05T0oooo00<000000?ooo`3oool04P3oool001<0
+oooo00<000000?ooo`3oool06@3oool00`000?l0oooo0?ooo`1m0?ooo`030000003oool0oooo00d0
+oooo00<000000?ooo`3oool0903oool00`3o0000oooo0?ooo`1c0?ooo`030000003oool0oooo00`0
+oooo00<000000?ooo`3oool0=@3oool00`3o0000oooo0?ooo`1R0?ooo`030000003oool0oooo00d0
+oooo00<000000?ooo`3oool0?P3oool00`3o0000oooo0?ooo`1H0?ooo`030000003oool0oooo0180
+oooo000C0?ooo`030000003oool0oooo01X0oooo00<0003o0?ooo`3oool0O03oool00`000000oooo
+0?ooo`0=0?ooo`030000003oool0oooo02D0oooo00<0o`000?ooo`3oool0LP3oool00`000000oooo
+0?ooo`0<0?ooo`030000003oool0oooo03H0oooo00<0o`000?ooo`3oool0H@3oool00`000000oooo
+0?ooo`0=0?ooo`030000003oool0oooo03l0oooo00<0o`000?ooo`3oool0E`3oool00`000000oooo
+0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`0K0?ooo`030000o`3oool0oooo07/0oooo00<0
+00000?ooo`3oool03@3oool00`000000oooo0?ooo`0V0?ooo`030?l0003oool0oooo0740oooo00<0
+00000?ooo`3oool0303oool00`000000oooo0?ooo`0f0?ooo`030?l0003oool0oooo0640oooo00<0
+00000?ooo`3oool03@3oool00`000000oooo0?ooo`100?ooo`030?l0003oool0oooo05H0oooo00<0
+00000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0V@3oool00`000000oooo0?ooo`0=
+0?ooo`030000003oool0oooo02L0oooo00<0o`000?ooo`3oool0L03oool00`000000oooo0?ooo`0<
+0?ooo`030000003oool0oooo03L0oooo00<0o`000?ooo`3oool0H03oool00`000000oooo0?ooo`0=
+0?ooo`030000003oool0oooo0400oooo00<0o`000?ooo`3oool0EP3oool00`000000oooo0?ooo`0B
+0?ooo`004`3oool00`000000oooo0?ooo`0N0?ooo`030000o`3oool0oooo07P0oooo00<000000?oo
+o`3oool03@3oool00`000000oooo0?ooo`0W0?ooo`030?l0003oool0oooo0700oooo00<000000?oo
+o`3oool0303oool00`000000oooo0?ooo`0h0?ooo`030?l0003oool0oooo05l0oooo00<000000?oo
+o`3oool03@3oool00`000000oooo0?ooo`110?ooo`030?l0003oool0oooo05D0oooo00<000000?oo
+o`3oool04P3oool001<0oooo00<000000?ooo`3oool07`3oool00`000?l0oooo0?ooo`1g0?ooo`03
+0000003oool0oooo00d0oooo00<000000?ooo`3oool0:03oool00`3o0000oooo0?ooo`1_0?ooo`03
+0000003oool0oooo00`0oooo00<000000?ooo`3oool0>03oool00`3o0000oooo0?ooo`1O0?ooo`03
+0000003oool0oooo00d0oooo00<000000?ooo`3oool0@P3oool00`3o0000oooo0?ooo`1D0?ooo`03
+0000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo0200oooo00<0003o0?ooo`3oool0
+MP3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo02T0oooo00<0o`000?ooo`3oool0
+KP3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo03T0oooo00<0o`000?ooo`3oool0
+GP3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo0480oooo00<0o`000?ooo`3oool0
+E03oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`0Q0?ooo`030000o`3o
+ool0oooo07D0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0Z0?ooo`030?l0003o
+ool0oooo06d0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`0j0?ooo`030?l0003o
+ool0oooo05d0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`130?ooo`030?l0003o
+ool0oooo05<0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0V@3oool0
+0`000000oooo0?ooo`0=0?ooo`030000003oool0oooo02X0oooo00<0o`000?ooo`3oool0K@3oool0
+0`000000oooo0?ooo`0<0?ooo`030000003oool0oooo03X0oooo00<0o`000?ooo`3oool0G@3oool0
+0`000000oooo0?ooo`0=0?ooo`030000003oool0oooo04@0oooo00<0o`000?ooo`3oool0DP3oool0
+0`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`2I0?ooo`030000003oool0oooo
+00d0oooo00<000000?ooo`3oool0:`3oool00`3o0000oooo0?ooo`1/0?ooo`030000003oool0oooo
+00`0oooo00<000000?ooo`3oool0>`3oool00`3o0000oooo0?ooo`1L0?ooo`030000003oool0oooo
+00d0oooo00<000000?ooo`3oool0A03oool00`3o0000oooo0?ooo`1B0?ooo`030000003oool0oooo
+0180oooo000C0?ooo`030000003oool0oooo02<0oooo0P000?md0?ooo`030000003oool0oooo00d0
+oooo00<000000?ooo`3oool0;03oool00`3o0000oooo0?ooo`1[0?ooo`030000003oool0oooo00`0
+oooo00<000000?ooo`3oool0>`3oool00`3o0000oooo0?ooo`1L0?ooo`030000003oool0oooo00d0
+oooo00<000000?ooo`3oool0A@3oool00`3o0000oooo0?ooo`1A0?ooo`030000003oool0oooo0180
+oooo000C0?ooo`030000003oool0oooo02D0oooo00<0003o0?ooo`3oool0L@3oool00`000000oooo
+0?ooo`0=0?ooo`030000003oool0oooo02d0oooo00<0o`000?ooo`3oool0JP3oool00`000000oooo
+0?ooo`0<0?ooo`030000003oool0oooo03`0oooo00<0o`000?ooo`3oool0F`3oool00`000000oooo
+0?ooo`0=0?ooo`030000003oool0oooo04H0oooo00<0o`000?ooo`3oool0D03oool00`000000oooo
+0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`0V0?ooo`030000o`3oool0oooo0700oooo00<0
+00000?ooo`3oool03@3oool00`000000oooo0?ooo`0]0?ooo`030?l0003oool0oooo06X0oooo00<0
+00000?ooo`3oool0303oool00`000000oooo0?ooo`0l0?ooo`030?l0003oool0oooo05/0oooo00<0
+00000?ooo`3oool03@3oool00`000000oooo0?ooo`160?ooo`030?l0003oool0oooo0500oooo00<0
+00000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool09`3oool00`000?l0oooo0?ooo`1_
+0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0;P3oool00`3o0000oooo0?ooo`1Y
+0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0?@3oool00`3o0000oooo0?ooo`1J
+0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0A`3oool00`3o0000oooo0?ooo`1?
+0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo09T0oooo00<000000?oo
+o`3oool03@3oool00`000000oooo0?ooo`0_0?ooo`030?l0003oool0oooo06P0oooo00<000000?oo
+o`3oool0303oool00`000000oooo0?ooo`0m0?ooo`030?l0003oool0oooo05X0oooo00<000000?oo
+o`3oool03@3oool00`000000oooo0?ooo`170?ooo`030?l0003oool0oooo04l0oooo00<000000?oo
+o`3oool04P3oool001<0oooo00<000000?ooo`3oool0:@3oool00`000?l0oooo0?ooo`1]0?ooo`03
+0000003oool0oooo00d0oooo00<000000?ooo`3oool0<03oool00`3o0000oooo0?ooo`1W0?ooo`03
+0000003oool0oooo00`0oooo00<000000?ooo`3oool0?P3oool00`3o0000oooo0?ooo`1I0?ooo`03
+0000003oool0oooo00d0oooo00<000000?ooo`3oool0B03oool00`3o0000oooo0?ooo`1>0?ooo`03
+0000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo02X0oooo00<0003o0?ooo`3oool0
+K03oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo0300oooo00<0o`000?ooo`3oool0
+I`3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo03h0oooo00<0o`000?ooo`3oool0
+F@3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo04P0oooo00<0o`000?ooo`3oool0
+CP3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`0Z0?ooo`030000o`3o
+ool0oooo06`0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0a0?ooo`030?l0003o
+ool0oooo06H0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`0o0?ooo`030?l0003o
+ool0oooo05P0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`190?ooo`030?l0003o
+ool0oooo04d0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0:`3oool0
+0`000?l0oooo0?ooo`1[0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0<P3oool0
+0`3o0000oooo0?ooo`1U0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0?`3oool0
+0`3o0000oooo0?ooo`1H0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0B@3oool0
+0`3o0000oooo0?ooo`1=0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo
+02`0oooo00<0003o0?ooo`3oool0JP3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+03<0oooo00<0o`000?ooo`3oool0I03oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo
+03l0oooo00<0o`000?ooo`3oool0F03oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+04X0oooo00<0o`000?ooo`3oool0C03oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000
+oooo0?ooo`2I0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0=03oool00`3o0000
+oooo0?ooo`1S0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0@03oool00`3o0000
+oooo0?ooo`1G0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0BP3oool00`3o0000
+oooo0?ooo`1<0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo02h0oooo
+00<0003o0?ooo`3oool0J03oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo03D0oooo
+00<0o`000?ooo`3oool0HP3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo0400oooo
+00<0o`000?ooo`3oool0E`3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo04/0oooo
+00<0o`000?ooo`3oool0B`3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?oo
+o`0_0?ooo`80003oJ03oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo03D0oooo00<0
+o`000?ooo`3oool0HP3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo0440oooo00<0
+o`000?ooo`3oool0EP3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo04`0oooo00<0
+o`000?ooo`3oool0BP3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`0a
+0?ooo`030000o`3oool0oooo06D0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0f
+0?ooo`030?l0003oool0oooo0640oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`11
+0?ooo`030?l0003oool0oooo05H0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1<
+0?ooo`030?l0003oool0oooo04X0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?oo
+o`3oool0<P3oool00`000?l0oooo0?ooo`1T0?ooo`030000003oool0oooo00d0oooo00<000000?oo
+o`3oool0=`3oool00`3o0000oooo0?ooo`1P0?ooo`030000003oool0oooo00`0oooo00<000000?oo
+o`3oool0@@3oool00`3o0000oooo0?ooo`1F0?ooo`030000003oool0oooo00d0oooo00<000000?oo
+o`3oool0C@3oool00`3o0000oooo0?ooo`190?ooo`030000003oool0oooo0180oooo000C0?ooo`03
+0000003oool0oooo09T0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`0h0?ooo`03
+0?l0003oool0oooo05l0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`120?ooo`03
+0?l0003oool0oooo05D0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1>0?ooo`03
+0?l0003oool0oooo04P0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0
+=03oool00`000?l0oooo0?ooo`1R0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0
+>@3oool00`3o0000oooo0?ooo`1N0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0
+@P3oool00`3o0000oooo0?ooo`1E0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0
+C`3oool00`3o0000oooo0?ooo`170?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003o
+ool0oooo03D0oooo00<0003o0?ooo`3oool0H@3oool00`000000oooo0?ooo`0=0?ooo`030000003o
+ool0oooo03X0oooo00<0o`000?ooo`3oool0G@3oool00`000000oooo0?ooo`0<0?ooo`030000003o
+ool0oooo04<0oooo00<0o`000?ooo`3oool0E03oool00`000000oooo0?ooo`0=0?ooo`030000003o
+ool0oooo04l0oooo00<0o`000?ooo`3oool0A`3oool00`000000oooo0?ooo`0B0?ooo`004`3oool0
+0`000000oooo0?ooo`0f0?ooo`030000o`3oool0oooo0600oooo00<000000?ooo`3oool03@3oool0
+0`000000oooo0?ooo`0k0?ooo`030?l0003oool0oooo05`0oooo00<000000?ooo`3oool0303oool0
+0`000000oooo0?ooo`130?ooo`030?l0003oool0oooo05@0oooo00<000000?ooo`3oool03@3oool0
+0`000000oooo0?ooo`1@0?ooo`030?l0003oool0oooo04H0oooo00<000000?ooo`3oool04P3oool0
+01<0oooo00<000000?ooo`3oool0=P3oool00`000?l0oooo0?ooo`1P0?ooo`030000003oool0oooo
+00d0oooo00<000000?ooo`3oool0?03oool00`3o0000oooo0?ooo`1K0?ooo`030000003oool0oooo
+00`0oooo00<000000?ooo`3oool0@`3oool00`3o0000oooo0?ooo`1D0?ooo`030000003oool0oooo
+00d0oooo00<000000?ooo`3oool0D@3oool00`3o0000oooo0?ooo`150?ooo`030000003oool0oooo
+0180oooo000C0?ooo`030000003oool0oooo03L0oooo00<0003o0?ooo`3oool0G`3oool00`000000
+oooo0?ooo`0=0?ooo`030000003oool0oooo03`0oooo00<0o`000?ooo`3oool0F`3oool00`000000
+oooo0?ooo`0<0?ooo`030000003oool0oooo04@0oooo00<0o`000?ooo`3oool0D`3oool00`000000
+oooo0?ooo`0=0?ooo`030000003oool0oooo0540oooo00<0o`000?ooo`3oool0A@3oool00`000000
+oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`2I0?ooo`030000003oool0oooo00d0oooo
+00<000000?ooo`3oool0?@3oool00`3o0000oooo0?ooo`1J0?ooo`030000003oool0oooo00`0oooo
+00<000000?ooo`3oool0A03oool00`3o0000oooo0?ooo`1C0?ooo`030000003oool0oooo00d0oooo
+00<000000?ooo`3oool0DP3oool00`3o0000oooo0?ooo`140?ooo`030000003oool0oooo0180oooo
+000C0?ooo`030000003oool0oooo03T0oooo00<0003o0?ooo`3oool0G@3oool00`000000oooo0?oo
+o`0=0?ooo`030000003oool0oooo03h0oooo00<0o`000?ooo`3oool0F@3oool00`000000oooo0?oo
+o`0<0?ooo`030000003oool0oooo04D0oooo00<0o`000?ooo`3oool0DP3oool00`000000oooo0?oo
+o`0=0?ooo`030000003oool0oooo05<0oooo00<0o`000?ooo`3oool0@`3oool00`000000oooo0?oo
+o`0B0?ooo`004`3oool00`000000oooo0?ooo`0j0?ooo`80003oG@3oool00`000000oooo0?ooo`0=
+0?ooo`030000003oool0oooo03l0oooo00<0o`000?ooo`3oool0F03oool00`000000oooo0?ooo`0<
+0?ooo`030000003oool0oooo04D0oooo00<0o`000?ooo`3oool0DP3oool00`000000oooo0?ooo`0=
+0?ooo`030000003oool0oooo05<0oooo00<0o`000?ooo`3oool0@`3oool00`000000oooo0?ooo`0B
+0?ooo`004`3oool00`000000oooo0?ooo`0l0?ooo`030000o`3oool0oooo05X0oooo00<000000?oo
+o`3oool03@3oool00`000000oooo0?ooo`100?ooo`030?l0003oool0oooo05L0oooo00<000000?oo
+o`3oool0303oool00`000000oooo0?ooo`150?ooo`030?l0003oool0oooo0580oooo00<000000?oo
+o`3oool03@3oool00`000000oooo0?ooo`1D0?ooo`030?l0003oool0oooo0480oooo00<000000?oo
+o`3oool04P3oool001<0oooo00<000000?ooo`3oool0?@3oool00`000?l0oooo0?ooo`1I0?ooo`03
+0000003oool0oooo00d0oooo00<000000?ooo`3oool0@@3oool00`3o0000oooo0?ooo`1F0?ooo`03
+0000003oool0oooo00`0oooo00<000000?ooo`3oool0AP3oool00`3o0000oooo0?ooo`1A0?ooo`03
+0000003oool0oooo00d0oooo00<000000?ooo`3oool0E@3oool00`3o0000oooo0?ooo`110?ooo`03
+0000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo09T0oooo00<000000?ooo`3oool0
+3@3oool00`000000oooo0?ooo`110?ooo`030?l0003oool0oooo05H0oooo00<000000?ooo`3oool0
+303oool00`000000oooo0?ooo`160?ooo`030?l0003oool0oooo0540oooo00<000000?ooo`3oool0
+3@3oool00`000000oooo0?ooo`1E0?ooo`030?l0003oool0oooo0440oooo00<000000?ooo`3oool0
+4P3oool001<0oooo00<000000?ooo`3oool0?`3oool00`000?l0oooo0?ooo`1G0?ooo`030000003o
+ool0oooo00d0oooo00<000000?ooo`3oool0@P3oool00`3o0000oooo0?ooo`1E0?ooo`030000003o
+ool0oooo00`0oooo00<000000?ooo`3oool0A`3oool00`3o0000oooo0?ooo`1@0?ooo`030000003o
+ool0oooo00d0oooo00<000000?ooo`3oool0EP3oool00`3o0000oooo0?ooo`100?ooo`030000003o
+ool0oooo0180oooo000C0?ooo`030000003oool0oooo0400oooo00<0003o0?ooo`3oool0EP3oool0
+0`000000oooo0?ooo`0=0?ooo`030000003oool0oooo04<0oooo00<0o`000?ooo`3oool0E03oool0
+0`000000oooo0?ooo`0<0?ooo`030000003oool0oooo04L0oooo00<0o`000?ooo`3oool0D03oool0
+0`000000oooo0?ooo`0=0?ooo`030000003oool0oooo05H0oooo00<0o`000?ooo`3oool0@03oool0
+0`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`110?ooo`030000o`3oool0oooo
+05D0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`140?ooo`030?l0003oool0oooo
+05<0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`170?ooo`030?l0003oool0oooo
+0500oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1G0?ooo`030?l0003oool0oooo
+03l0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0@@3oool00`000?l0
+oooo0?ooo`1E0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0A03oool00`3o0000
+oooo0?ooo`1C0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0B03oool00`3o0000
+oooo0?ooo`1?0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0F03oool00`3o0000
+oooo0?ooo`0n0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo0480oooo
+00<0003o0?ooo`3oool0E03oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo04D0oooo
+00<0o`000?ooo`3oool0DP3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo04P0oooo
+00<0o`000?ooo`3oool0C`3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo05P0oooo
+00<0o`000?ooo`3oool0?P3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?oo
+o`2I0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0AP3oool00`3o0000oooo0?oo
+o`1A0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0B@3oool00`3o0000oooo0?oo
+o`1>0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0F@3oool00`3o0000oooo0?oo
+o`0m0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo04@0oooo00<0003o
+0?ooo`3oool0DP3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo04L0oooo00<0o`00
+0?ooo`3oool0D03oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo04T0oooo00<0o`00
+0?ooo`3oool0CP3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo05X0oooo00<0o`00
+0?ooo`3oool0?03oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`150?oo
+o`80003oDP3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo04L0oooo00<0o`000?oo
+o`3oool0D03oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo04X0oooo00<0o`000?oo
+o`3oool0C@3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo05X0oooo00<0o`000?oo
+o`3oool0?03oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`170?ooo`03
+0000o`3oool0oooo04l0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`180?ooo`03
+0?l0003oool0oooo04l0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`1:0?ooo`03
+0?l0003oool0oooo04d0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1K0?ooo`03
+0?l0003oool0oooo03/0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0
+B03oool00`000?l0oooo0?ooo`1>0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0
+B@3oool00`3o0000oooo0?ooo`1>0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0
+BP3oool00`3o0000oooo0?ooo`1=0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0
+F`3oool00`3o0000oooo0?ooo`0k0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003o
+ool0oooo09T0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1:0?ooo`030?l0003o
+ool0oooo04d0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`1;0?ooo`030?l0003o
+ool0oooo04`0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1L0?ooo`030?l0003o
+ool0oooo03X0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0BP3oool0
+0`000?l0oooo0?ooo`1<0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0BP3oool0
+0`3o0000oooo0?ooo`1=0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0B`3oool0
+0`3o0000oooo0?ooo`1<0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0G@3oool0
+0`3o0000oooo0?ooo`0i0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo
+04/0oooo00<0003o0?ooo`3oool0B`3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+04/0oooo00<0o`000?ooo`3oool0C03oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo
+04`0oooo00<0o`000?ooo`3oool0B`3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+05d0oooo00<0o`000?ooo`3oool0>@3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000
+oooo0?ooo`1<0?ooo`030000o`3oool0oooo04X0oooo00<000000?ooo`3oool03@3oool00`000000
+oooo0?ooo`1<0?ooo`030?l0003oool0oooo04/0oooo00<000000?ooo`3oool0303oool00`000000
+oooo0?ooo`1<0?ooo`030?l0003oool0oooo04/0oooo00<000000?ooo`3oool03@3oool00`000000
+oooo0?ooo`1N0?ooo`030?l0003oool0oooo03P0oooo00<000000?ooo`3oool04P3oool001<0oooo
+00<000000?ooo`3oool0C03oool00`000?l0oooo0?ooo`1:0?ooo`030000003oool0oooo00d0oooo
+00<000000?ooo`3oool0C@3oool00`3o0000oooo0?ooo`1:0?ooo`030000003oool0oooo00`0oooo
+00<000000?ooo`3oool0C03oool00`3o0000oooo0?ooo`1;0?ooo`030000003oool0oooo00d0oooo
+00<000000?ooo`3oool0GP3oool00`3o0000oooo0?ooo`0h0?ooo`030000003oool0oooo0180oooo
+000C0?ooo`030000003oool0oooo04d0oooo00<0003o0?ooo`3oool0B@3oool00`000000oooo0?oo
+o`0=0?ooo`030000003oool0oooo04d0oooo00<0o`000?ooo`3oool0BP3oool00`000000oooo0?oo
+o`0<0?ooo`030000003oool0oooo04d0oooo00<0o`000?ooo`3oool0BP3oool00`000000oooo0?oo
+o`0=0?ooo`030000003oool0oooo05l0oooo00<0o`000?ooo`3oool0=`3oool00`000000oooo0?oo
+o`0B0?ooo`004`3oool00`000000oooo0?ooo`2I0?ooo`030000003oool0oooo00d0oooo00<00000
+0?ooo`3oool0CP3oool00`3o0000oooo0?ooo`190?ooo`030000003oool0oooo00`0oooo00<00000
+0?ooo`3oool0C@3oool00`3o0000oooo0?ooo`1:0?ooo`030000003oool0oooo00d0oooo00<00000
+0?ooo`3oool0H03oool00`3o0000oooo0?ooo`0f0?ooo`030000003oool0oooo0180oooo000C0?oo
+o`030000003oool0oooo04l0oooo00<0003o0?ooo`3oool0A`3oool00`000000oooo0?ooo`0=0?oo
+o`030000003oool0oooo04l0oooo00<0o`000?ooo`3oool0B03oool00`000000oooo0?ooo`0<0?oo
+o`030000003oool0oooo04h0oooo00<0o`000?ooo`3oool0B@3oool00`000000oooo0?ooo`0=0?oo
+o`030000003oool0oooo0600oooo00<0o`000?ooo`3oool0=P3oool00`000000oooo0?ooo`0B0?oo
+o`004`3oool00`000000oooo0?ooo`1@0?ooo`030000o`3oool0oooo04H0oooo00<000000?ooo`3o
+ool03@3oool00`000000oooo0?ooo`1@0?ooo`030?l0003oool0oooo04L0oooo00<000000?ooo`3o
+ool0303oool00`000000oooo0?ooo`1>0?ooo`030?l0003oool0oooo04T0oooo00<000000?ooo`3o
+ool03@3oool00`000000oooo0?ooo`1Q0?ooo`030?l0003oool0oooo03D0oooo00<000000?ooo`3o
+ool04P3oool001<0oooo00<000000?ooo`3oool0D@3oool20000odH0oooo00<000000?ooo`3oool0
+3@3oool00`000000oooo0?ooo`1@0?ooo`030?l0003oool0oooo04L0oooo00<000000?ooo`3oool0
+303oool00`000000oooo0?ooo`1>0?ooo`030?l0003oool0oooo04T0oooo00<000000?ooo`3oool0
+3@3oool00`000000oooo0?ooo`1R0?ooo`030?l0003oool0oooo03@0oooo00<000000?ooo`3oool0
+4P3oool001<0oooo00<000000?ooo`3oool0D`3oool00`000?l0oooo0?ooo`130?ooo`030000003o
+ool0oooo00d0oooo00<000000?ooo`3oool0D@3oool00`3o0000oooo0?ooo`160?ooo`030000003o
+ool0oooo00`0oooo00<000000?ooo`3oool0C`3oool00`3o0000oooo0?ooo`180?ooo`030000003o
+ool0oooo00d0oooo00<000000?ooo`3oool0H`3oool00`3o0000oooo0?ooo`0c0?ooo`030000003o
+ool0oooo0180oooo000C0?ooo`030000003oool0oooo09T0oooo00<000000?ooo`3oool03@3oool0
+0`000000oooo0?ooo`1B0?ooo`030?l0003oool0oooo04D0oooo00<000000?ooo`3oool0303oool0
+0`000000oooo0?ooo`1?0?ooo`030?l0003oool0oooo04P0oooo00<000000?ooo`3oool03@3oool0
+0`000000oooo0?ooo`1S0?ooo`030?l0003oool0oooo03<0oooo00<000000?ooo`3oool04P3oool0
+01<0oooo00<000000?ooo`3oool0V@3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+05<0oooo00<0o`000?ooo`3oool0A03oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo
+04l0oooo00<0o`000?ooo`3oool0B03oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+06@0oooo00<0o`000?ooo`3oool0<P3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000
+oooo0?ooo`1E0?ooo`030000o`3oool0oooo0440oooo00<000000?ooo`3oool03@3oool00`000000
+oooo0?ooo`1D0?ooo`030?l0003oool0oooo04<0oooo00<000000?ooo`3oool0303oool00`000000
+oooo0?ooo`1@0?ooo`030?l0003oool0oooo04L0oooo00<000000?ooo`3oool03@3oool00`000000
+oooo0?ooo`1U0?ooo`030?l0003oool0oooo0340oooo00<000000?ooo`3oool04P3oool001<0oooo
+00<000000?ooo`3oool0EP3oool20000od40oooo00<000000?ooo`3oool03@3oool00`000000oooo
+0?ooo`1D0?ooo`030?l0003oool0oooo04<0oooo00<000000?ooo`3oool0303oool00`000000oooo
+0?ooo`1@0?ooo`030?l0003oool0oooo04L0oooo00<000000?ooo`3oool03@3oool00`000000oooo
+0?ooo`1U0?ooo`030?l0003oool0oooo0340oooo00<000000?ooo`3oool04P3oool001<0oooo00<0
+00000?ooo`3oool0F03oool00`000?l0oooo0?ooo`0n0?ooo`030000003oool0oooo00d0oooo00<0
+00000?ooo`3oool0E@3oool00`3o0000oooo0?ooo`120?ooo`030000003oool0oooo00`0oooo00<0
+00000?ooo`3oool0D@3oool00`3o0000oooo0?ooo`160?ooo`030000003oool0oooo00d0oooo00<0
+00000?ooo`3oool0IP3oool00`3o0000oooo0?ooo`0`0?ooo`030000003oool0oooo0180oooo000C
+0?ooo`030000003oool0oooo05P0oooo00<0003o0?ooo`3oool0?P3oool00`000000oooo0?ooo`0=
+0?ooo`030000003oool0oooo05H0oooo00<0o`000?ooo`3oool0@@3oool00`000000oooo0?ooo`0<
+0?ooo`030000003oool0oooo0540oooo00<0o`000?ooo`3oool0AP3oool00`000000oooo0?ooo`0=
+0?ooo`030000003oool0oooo06L0oooo00<0o`000?ooo`3oool0;`3oool00`000000oooo0?ooo`0B
+0?ooo`004`3oool00`000000oooo0?ooo`2I0?ooo`030000003oool0oooo00d0oooo00<000000?oo
+o`3oool0E`3oool00`3o0000oooo0?ooo`100?ooo`030000003oool0oooo00`0oooo00<000000?oo
+o`3oool0D@3oool00`3o0000oooo0?ooo`160?ooo`030000003oool0oooo00d0oooo00<000000?oo
+o`3oool0I`3oool00`3o0000oooo0?ooo`0_0?ooo`030000003oool0oooo0180oooo000C0?ooo`03
+0000003oool0oooo05/0oooo00<0003o0?ooo`3oool0>`3oool00`000000oooo0?ooo`0=0?ooo`03
+0000003oool0oooo05L0oooo00<0o`000?ooo`3oool0@03oool00`000000oooo0?ooo`0<0?ooo`03
+0000003oool0oooo0580oooo00<0o`000?ooo`3oool0A@3oool00`000000oooo0?ooo`0=0?ooo`03
+0000003oool0oooo06P0oooo00<0o`000?ooo`3oool0;P3oool00`000000oooo0?ooo`0B0?ooo`00
+4`3oool00`000000oooo0?ooo`1L0?ooo`030000o`3oool0oooo03X0oooo00<000000?ooo`3oool0
+3@3oool00`000000oooo0?ooo`1H0?ooo`030?l0003oool0oooo03l0oooo00<000000?ooo`3oool0
+303oool00`000000oooo0?ooo`1B0?ooo`030?l0003oool0oooo04D0oooo00<000000?ooo`3oool0
+3@3oool00`000000oooo0?ooo`1X0?ooo`030?l0003oool0oooo02h0oooo00<000000?ooo`3oool0
+4P3oool001<0oooo00<000000?ooo`3oool0G@3oool00`000?l0oooo0?ooo`0i0?ooo`030000003o
+ool0oooo00d0oooo00<000000?ooo`3oool0F@3oool00`3o0000oooo0?ooo`0n0?ooo`030000003o
+ool0oooo00`0oooo00<000000?ooo`3oool0DP3oool00`3o0000oooo0?ooo`150?ooo`030000003o
+ool0oooo00d0oooo00<000000?ooo`3oool0J@3oool00`3o0000oooo0?ooo`0]0?ooo`030000003o
+ool0oooo0180oooo000C0?ooo`030000003oool0oooo05h0oooo00<0003o0?ooo`3oool0>03oool0
+0`000000oooo0?ooo`0=0?ooo`030000003oool0oooo05X0oooo00<0o`000?ooo`3oool0?@3oool0
+0`000000oooo0?ooo`0<0?ooo`030000003oool0oooo05<0oooo00<0o`000?ooo`3oool0A03oool0
+0`000000oooo0?ooo`0=0?ooo`030000003oool0oooo06T0oooo00<0o`000?ooo`3oool0;@3oool0
+0`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`2I0?ooo`030000003oool0oooo
+00d0oooo00<000000?ooo`3oool0F`3oool00`3o0000oooo0?ooo`0l0?ooo`030000003oool0oooo
+00`0oooo00<000000?ooo`3oool0D`3oool00`3o0000oooo0?ooo`140?ooo`030000003oool0oooo
+00d0oooo00<000000?ooo`3oool0JP3oool00`3o0000oooo0?ooo`0/0?ooo`030000003oool0oooo
+0180oooo000C0?ooo`030000003oool0oooo09T0oooo00<000000?ooo`3oool03@3oool00`000000
+oooo0?ooo`1L0?ooo`030?l0003oool0oooo03/0oooo00<000000?ooo`3oool0303oool00`000000
+oooo0?ooo`1D0?ooo`030?l0003oool0oooo04<0oooo00<000000?ooo`3oool03@3oool00`000000
+oooo0?ooo`1Z0?ooo`030?l0003oool0oooo02`0oooo00<000000?ooo`3oool04P3oool001<0oooo
+00<000000?ooo`3oool0H03oool00`000?l0oooo0?ooo`0f0?ooo`030000003oool0oooo00d0oooo
+00<000000?ooo`3oool0G03oool00`3o0000oooo0?ooo`0k0?ooo`030000003oool0oooo00`0oooo
+00<000000?ooo`3oool0E03oool00`3o0000oooo0?ooo`130?ooo`030000003oool0oooo00d0oooo
+00<000000?ooo`3oool0J`3oool00`3o0000oooo0?ooo`0[0?ooo`030000003oool0oooo0180oooo
+000C0?ooo`030000003oool0oooo0640oooo00<0003o0?ooo`3oool0=@3oool00`000000oooo0?oo
+o`0=0?ooo`030000003oool0oooo05d0oooo00<0o`000?ooo`3oool0>P3oool00`000000oooo0?oo
+o`0<0?ooo`030000003oool0oooo05D0oooo00<0o`000?ooo`3oool0@P3oool00`000000oooo0?oo
+o`0=0?ooo`030000003oool0oooo06/0oooo00<0o`000?ooo`3oool0:`3oool00`000000oooo0?oo
+o`0B0?ooo`004`3oool00`000000oooo0?ooo`1R0?ooo`030000o`3oool0oooo03@0oooo00<00000
+0?ooo`3oool03@3oool00`000000oooo0?ooo`1N0?ooo`030?l0003oool0oooo03T0oooo00<00000
+0?ooo`3oool0303oool00`000000oooo0?ooo`1E0?ooo`030?l0003oool0oooo0480oooo00<00000
+0?ooo`3oool03@3oool00`000000oooo0?ooo`1/0?ooo`030?l0003oool0oooo02X0oooo00<00000
+0?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0H`3oool00`000?l0oooo0?ooo`0c0?oo
+o`030000003oool0oooo00d0oooo00<000000?ooo`3oool0G`3oool00`3o0000oooo0?ooo`0h0?oo
+o`030000003oool0oooo00`0oooo00<000000?ooo`3oool0EP3oool00`3o0000oooo0?ooo`110?oo
+o`030000003oool0oooo00d0oooo00<000000?ooo`3oool0K@3oool00`3o0000oooo0?ooo`0Y0?oo
+o`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo09T0oooo00<000000?ooo`3o
+ool03@3oool00`000000oooo0?ooo`1P0?ooo`030?l0003oool0oooo03L0oooo00<000000?ooo`3o
+ool0303oool00`000000oooo0?ooo`1F0?ooo`030?l0003oool0oooo0440oooo00<000000?ooo`3o
+ool03@3oool00`000000oooo0?ooo`1]0?ooo`030?l0003oool0oooo02T0oooo00<000000?ooo`3o
+ool04P3oool001<0oooo00<000000?ooo`3oool0IP3oool00`000?l0oooo0?ooo`0`0?ooo`030000
+003oool0oooo00d0oooo00<000000?ooo`3oool0H@3oool00`3o0000oooo0?ooo`0f0?ooo`030000
+003oool0oooo00`0oooo00<000000?ooo`3oool0EP3oool00`3o0000oooo0?ooo`110?ooo`030000
+003oool0oooo00d0oooo00<000000?ooo`3oool0KP3oool00`3o0000oooo0?ooo`0X0?ooo`030000
+003oool0oooo0180oooo000C0?ooo`030000003oool0oooo06L0oooo00<0003o0?ooo`3oool0;`3o
+ool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo0680oooo00<0o`000?ooo`3oool0=@3o
+ool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo05L0oooo00<0o`000?ooo`3oool0@03o
+ool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo06l0oooo00<0o`000?ooo`3oool09`3o
+ool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`1X0?ooo`030000o`3oool0
+oooo02h0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1S0?ooo`030?l0003oool0
+oooo03@0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`1G0?ooo`030?l0003oool0
+oooo0400oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1`0?ooo`030?l0003oool0
+oooo02H0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0J@3oool00`00
+0?l0oooo0?ooo`0]0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0H`3oool00`3o
+0000oooo0?ooo`0d0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0F03oool00`3o
+0000oooo0?ooo`0o0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0L03oool00`3o
+0000oooo0?ooo`0V0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo09T0
+oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1T0?ooo`030?l0003oool0oooo03<0
+oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`1H0?ooo`030?l0003oool0oooo03l0
+oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1a0?ooo`030?l0003oool0oooo02D0
+oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0V@3oool00`000000oooo
+0?ooo`0=0?ooo`030000003oool0oooo06D0oooo00<0o`000?ooo`3oool0<P3oool00`000000oooo
+0?ooo`0<0?ooo`030000003oool0oooo05T0oooo00<0o`000?ooo`3oool0?P3oool00`000000oooo
+0?ooo`0=0?ooo`030000003oool0oooo0780oooo00<0o`000?ooo`3oool0903oool00`000000oooo
+0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`1[0?ooo`030000o`3oool0oooo02/0oooo00<0
+00000?ooo`3oool03@3oool00`000000oooo0?ooo`1V0?ooo`030?l0003oool0oooo0340oooo00<0
+00000?ooo`3oool0303oool00`000000oooo0?ooo`1I0?ooo`030?l0003oool0oooo03h0oooo00<0
+00000?ooo`3oool03@3oool00`000000oooo0?ooo`1b0?ooo`030?l0003oool0oooo02@0oooo00<0
+00000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0K03oool00`000?l0oooo0?ooo`0Z
+0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0I`3oool00`3o0000oooo0?ooo`0`
+0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0FP3oool00`3o0000oooo0?ooo`0m
+0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0L`3oool00`3o0000oooo0?ooo`0S
+0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo06d0oooo00<0003o0?oo
+o`3oool0:@3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo06P0oooo00<0o`000?oo
+o`3oool0;`3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo05X0oooo00<0o`000?oo
+o`3oool0?@3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo07@0oooo00<0o`000?oo
+o`3oool08P3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`1^0?ooo`03
+0000o`3oool0oooo02P0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1X0?ooo`03
+0?l0003oool0oooo02l0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`1K0?ooo`03
+0?l0003oool0oooo03`0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1d0?ooo`03
+0?l0003oool0oooo0280oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0
+V@3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo06T0oooo00<0o`000?ooo`3oool0
+;P3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo05/0oooo00<0o`000?ooo`3oool0
+?03oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo07D0oooo00<0o`000?ooo`3oool0
+8@3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`1a0?ooo`030000o`3o
+ool0oooo02D0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1Z0?ooo`030?l0003o
+ool0oooo02d0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`1L0?ooo`030?l0003o
+ool0oooo03/0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1e0?ooo`030?l0003o
+ool0oooo0240oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0LP3oool0
+0`000?l0oooo0?ooo`0T0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0J`3oool0
+0`3o0000oooo0?ooo`0/0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0G@3oool0
+0`3o0000oooo0?ooo`0j0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0MP3oool0
+0`3o0000oooo0?ooo`0P0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo
+07<0oooo00<0003o0?ooo`3oool08`3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+06/0oooo00<0o`000?ooo`3oool0;03oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo
+05d0oooo00<0o`000?ooo`3oool0>P3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+07L0oooo00<0o`000?ooo`3oool07`3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000
+oooo0?ooo`1c0?ooo`030000o`3oool0oooo02<0oooo00<000000?ooo`3oool03@3oool00`000000
+oooo0?ooo`1/0?ooo`030?l0003oool0oooo02/0oooo00<000000?ooo`3oool0303oool00`000000
+oooo0?ooo`1N0?ooo`030?l0003oool0oooo03T0oooo00<000000?ooo`3oool03@3oool00`000000
+oooo0?ooo`1g0?ooo`030?l0003oool0oooo01l0oooo00<000000?ooo`3oool04P3oool001<0oooo
+00<000000?ooo`3oool0M03oool00`000?l0oooo0?ooo`0R0?ooo`030000003oool0oooo00d0oooo
+00<000000?ooo`3oool0K@3oool00`3o0000oooo0?ooo`0Z0?ooo`030000003oool0oooo00`0oooo
+00<000000?ooo`3oool0GP3oool00`3o0000oooo0?ooo`0i0?ooo`030000003oool0oooo00d0oooo
+00<000000?ooo`3oool0N03oool00`3o0000oooo0?ooo`0N0?ooo`030000003oool0oooo0180oooo
+000C0?ooo`030000003oool0oooo09T0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?oo
+o`1^0?ooo`030?l0003oool0oooo02T0oooo00<000000?ooo`3oool0303oool00`000000oooo0?oo
+o`1O0?ooo`030?l0003oool0oooo03P0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?oo
+o`1h0?ooo`030?l0003oool0oooo01h0oooo00<000000?ooo`3oool04P3oool001<0oooo00<00000
+0?ooo`3oool0MP3oool00`000?l0oooo0?ooo`0P0?ooo`030000003oool0oooo00d0oooo00<00000
+0?ooo`3oool0KP3oool00`3o0000oooo0?ooo`0Y0?ooo`030000003oool0oooo00`0oooo00<00000
+0?ooo`3oool0G`3oool00`3o0000oooo0?ooo`0h0?ooo`030000003oool0oooo00d0oooo00<00000
+0?ooo`3oool0N@3oool00`3o0000oooo0?ooo`0M0?ooo`030000003oool0oooo0180oooo000C0?oo
+o`030000003oool0oooo07L0oooo00<0003o0?ooo`3oool07`3oool00`000000oooo0?ooo`0=0?oo
+o`030000003oool0oooo06l0oooo00<0o`000?ooo`3oool0:03oool00`000000oooo0?ooo`0<0?oo
+o`030000003oool0oooo0600oooo00<0o`000?ooo`3oool0=`3oool00`000000oooo0?ooo`0=0?oo
+o`030000003oool0oooo07X0oooo00<0o`000?ooo`3oool0703oool00`000000oooo0?ooo`0B0?oo
+o`004`3oool00`000000oooo0?ooo`1h0?ooo`80003o7`3oool00`000000oooo0?ooo`0=0?ooo`03
+0000003oool0oooo0700oooo00<0o`000?ooo`3oool09`3oool00`000000oooo0?ooo`0<0?ooo`03
+0000003oool0oooo0640oooo00<0o`000?ooo`3oool0=P3oool00`000000oooo0?ooo`0=0?ooo`03
+0000003oool0oooo07X0oooo00<0o`000?ooo`3oool0703oool00`000000oooo0?ooo`0B0?ooo`00
+4`3oool00`000000oooo0?ooo`1j0?ooo`030000o`3oool0oooo01`0oooo00<000000?ooo`3oool0
+3@3oool00`000000oooo0?ooo`1a0?ooo`030?l0003oool0oooo02H0oooo00<000000?ooo`3oool0
+303oool00`000000oooo0?ooo`1Q0?ooo`030?l0003oool0oooo03H0oooo00<000000?ooo`3oool0
+3@3oool00`000000oooo0?ooo`1k0?ooo`030?l0003oool0oooo01/0oooo00<000000?ooo`3oool0
+4P3oool001<0oooo00<000000?ooo`3oool0V@3oool00`000000oooo0?ooo`0=0?ooo`030000003o
+ool0oooo0740oooo00<0o`000?ooo`3oool09P3oool00`000000oooo0?ooo`0<0?ooo`030000003o
+ool0oooo0680oooo00<0o`000?ooo`3oool0=@3oool00`000000oooo0?ooo`0=0?ooo`030000003o
+ool0oooo07`0oooo00<0o`000?ooo`3oool06P3oool00`000000oooo0?ooo`0B0?ooo`004`3oool0
+0`000000oooo0?ooo`1l0?ooo`030000o`3oool0oooo01X0oooo00<000000?ooo`3oool03@3oool0
+0`000000oooo0?ooo`1b0?ooo`030?l0003oool0oooo02D0oooo00<000000?ooo`3oool0303oool0
+0`000000oooo0?ooo`1R0?ooo`030?l0003oool0oooo03D0oooo00<000000?ooo`3oool03@3oool0
+0`000000oooo0?ooo`1m0?ooo`030?l0003oool0oooo01T0oooo00<000000?ooo`3oool04P3oool0
+01<0oooo00<000000?ooo`3oool0O@3oool00`000?l0oooo0?ooo`0I0?ooo`030000003oool0oooo
+00d0oooo00<000000?ooo`3oool0L`3oool00`3o0000oooo0?ooo`0T0?ooo`030000003oool0oooo
+00`0oooo00<000000?ooo`3oool0H`3oool00`3o0000oooo0?ooo`0d0?ooo`030000003oool0oooo
+00d0oooo00<000000?ooo`3oool0O@3oool00`3o0000oooo0?ooo`0I0?ooo`030000003oool0oooo
+0180oooo000C0?ooo`030000003oool0oooo07h0oooo00<0003o0?ooo`3oool0603oool00`000000
+oooo0?ooo`0=0?ooo`030000003oool0oooo07@0oooo00<0o`000?ooo`3oool08`3oool00`000000
+oooo0?ooo`0<0?ooo`030000003oool0oooo06@0oooo00<0o`000?ooo`3oool0<`3oool00`000000
+oooo0?ooo`0=0?ooo`030000003oool0oooo07h0oooo00<0o`000?ooo`3oool0603oool00`000000
+oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`1n0?ooo`030000o`3oool0oooo01P0oooo
+00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1e0?ooo`030?l0003oool0oooo0280oooo
+00<000000?ooo`3oool0303oool00`000000oooo0?ooo`1T0?ooo`030?l0003oool0oooo03<0oooo
+00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1o0?ooo`030?l0003oool0oooo01L0oooo
+00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0O`3oool00`000?l0oooo0?oo
+o`0G0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0M@3oool00`3o0000oooo0?oo
+o`0R0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0I@3oool00`3o0000oooo0?oo
+o`0b0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0O`3oool00`3o0000oooo0?oo
+o`0G0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo09T0oooo00<00000
+0?ooo`3oool03@3oool00`000000oooo0?ooo`1f0?ooo`030?l0003oool0oooo0240oooo00<00000
+0?ooo`3oool0303oool00`000000oooo0?ooo`1U0?ooo`030?l0003oool0oooo0380oooo00<00000
+0?ooo`3oool03@3oool00`000000oooo0?ooo`200?ooo`030?l0003oool0oooo01H0oooo00<00000
+0?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0P@3oool00`000?l0oooo0?ooo`0E0?oo
+o`030000003oool0oooo00d0oooo00<000000?ooo`3oool0M`3oool00`3o0000oooo0?ooo`0P0?oo
+o`030000003oool0oooo00`0oooo00<000000?ooo`3oool0IP3oool00`3o0000oooo0?ooo`0a0?oo
+o`030000003oool0oooo00d0oooo00<000000?ooo`3oool0P@3oool00`3o0000oooo0?ooo`0E0?oo
+o`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo0880oooo0P000?lE0?ooo`03
+0000003oool0oooo00d0oooo00<000000?ooo`3oool0N03oool00`3o0000oooo0?ooo`0O0?ooo`03
+0000003oool0oooo00`0oooo00<000000?ooo`3oool0I`3oool00`3o0000oooo0?ooo`0`0?ooo`03
+0000003oool0oooo00d0oooo00<000000?ooo`3oool0P@3oool00`3o0000oooo0?ooo`0E0?ooo`03
+0000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo08@0oooo00<0003o0?ooo`3oool0
+4P3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo07P0oooo00<0o`000?ooo`3oool0
+7`3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo06P0oooo00<0o`000?ooo`3oool0
+;`3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo0880oooo00<0o`000?ooo`3oool0
+503oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`250?ooo`030000o`3o
+ool0oooo0140oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1i0?ooo`030?l0003o
+ool0oooo01h0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`1Y0?ooo`030?l0003o
+ool0oooo02h0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`220?ooo`030?l0003o
+ool0oooo01@0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0V@3oool0
+0`000000oooo0?ooo`0=0?ooo`030000003oool0oooo07X0oooo00<0o`000?ooo`3oool07@3oool0
+0`000000oooo0?ooo`0<0?ooo`030000003oool0oooo06X0oooo00<0o`000?ooo`3oool0;@3oool0
+0`000000oooo0?ooo`0=0?ooo`030000003oool0oooo08<0oooo00<0o`000?ooo`3oool04`3oool0
+0`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`270?ooo`030000o`3oool0oooo
+00l0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1k0?ooo`030?l0003oool0oooo
+01`0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`1Z0?ooo`030?l0003oool0oooo
+02d0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`240?ooo`030?l0003oool0oooo
+0180oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0R03oool00`000?l0
+oooo0?ooo`0>0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0O03oool00`3o0000
+oooo0?ooo`0K0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0J`3oool00`3o0000
+oooo0?ooo`0/0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0Q03oool00`3o0000
+oooo0?ooo`0B0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo08T0oooo
+00<0003o0?ooo`3oool03@3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo07d0oooo
+00<0o`000?ooo`3oool06P3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo06`0oooo
+00<0o`000?ooo`3oool0:`3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo08D0oooo
+00<0o`000?ooo`3oool04@3oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?oo
+o`290?ooo`030000o`3oool0oooo00d0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?oo
+o`1m0?ooo`030?l0003oool0oooo01X0oooo00<000000?ooo`3oool0303oool00`000000oooo0?oo
+o`1]0?ooo`030?l0003oool0oooo02X0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?oo
+o`250?ooo`030?l0003oool0oooo0140oooo00<000000?ooo`3oool04P3oool001<0oooo00<00000
+0?ooo`3oool0RP3oool00`000?l0oooo0?ooo`0<0?ooo`030000003oool0oooo00d0oooo00<00000
+0?ooo`3oool0OP3oool00`3o0000oooo0?ooo`0I0?ooo`030000003oool0oooo00`0oooo00<00000
+0?ooo`3oool0KP3oool00`3o0000oooo0?ooo`0Y0?ooo`030000003oool0oooo00d0oooo00<00000
+0?ooo`3oool0QP3oool00`3o0000oooo0?ooo`0@0?ooo`030000003oool0oooo0180oooo000C0?oo
+o`030000003oool0oooo09T0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`1o0?oo
+o`030?l0003oool0oooo01P0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`1_0?oo
+o`030?l0003oool0oooo02P0oooo00<000000?ooo`3oool03@3oool00`000000oooo0?ooo`270?oo
+o`030?l0003oool0oooo00l0oooo00<000000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3o
+ool0S03oool00`000?l0oooo0?ooo`0:0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3o
+ool0P03oool00`3o0000oooo0?ooo`0G0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3o
+ool0L03oool00`3o0000oooo0?ooo`0W0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3o
+ool0Q`3oool00`3o0000oooo0?ooo`0?0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000
+003oool0oooo08d0oooo0P000?l:0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0
+P@3oool00`3o0000oooo0?ooo`0F0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0
+L@3oool00`3o0000oooo0?ooo`0V0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0
+R03oool00`3o0000oooo0?ooo`0>0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003o
+ool0oooo08l0oooo00<0003o0?ooo`3oool01`3oool00`000000oooo0?ooo`0=0?ooo`030000003o
+ool0oooo0880oooo00<0o`000?ooo`3oool05@3oool00`000000oooo0?ooo`0<0?ooo`030000003o
+ool0oooo0780oooo00<0o`000?ooo`3oool09@3oool00`000000oooo0?ooo`0=0?ooo`030000003o
+ool0oooo08P0oooo00<0o`000?ooo`3oool03P3oool00`000000oooo0?ooo`0B0?ooo`004`3oool0
+0`000000oooo0?ooo`2@0?ooo`030000o`3oool0oooo00H0oooo00<000000?ooo`3oool03@3oool0
+0`000000oooo0?ooo`220?ooo`030?l0003oool0oooo01D0oooo00<000000?ooo`3oool0303oool0
+0`000000oooo0?ooo`1c0?ooo`030?l0003oool0oooo02@0oooo00<000000?ooo`3oool03@3oool0
+0`000000oooo0?ooo`290?ooo`030?l0003oool0oooo00d0oooo00<000000?ooo`3oool04P3oool0
+01<0oooo00<000000?ooo`3oool0V@3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo
+08<0oooo00<0o`000?ooo`3oool0503oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo
+07@0oooo0P3o000T0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0RP3oool00`3o
+0000oooo0?ooo`0<0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo0980
+oooo00<0003o0?ooo`3oool0103oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo08@0
+oooo00<0o`000?ooo`3oool04`3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo07H0
+oooo0P3o000R0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0RP3oool00`3o0000
+oooo0?ooo`0<0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo09<0oooo
+00<0003o0?ooo`3oool00`3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo08D0oooo
+00<0o`000?ooo`3oool04P3oool00`000000oooo0?ooo`0<0?ooo`030000003oool0oooo07P0oooo
+0P3o000P0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0R`3oool00`3o0000oooo
+0?ooo`0;0?ooo`030000003oool0oooo0180oooo000C0?ooo`030000003oool0oooo09@0oooo00<0
+003o0?ooo`3oool00P3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0oooo08H0oooo0P3o
+000B0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0NP3oool20?l001h0oooo00<0
+00000?ooo`3oool03@3oool00`000000oooo0?ooo`2<0?ooo`030?l0003oool0oooo00X0oooo00<0
+00000?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0U03oool00`000?l0oooo0?ooo`02
+0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0R03oool00`3o0000oooo0?ooo`0?
+0?ooo`030000003oool0oooo00`0oooo00<000000?ooo`3oool0O03oool20?l001`0oooo00<00000
+0?ooo`3oool03@3oool00`000000oooo0?ooo`2=0?ooo`030?l0003oool0oooo00T0oooo00<00000
+0?ooo`3oool04P3oool001<0oooo00<000000?ooo`3oool0U@3oool01@000?l0oooo0?ooo`3oool0
+000000l0oooo00<000000?ooo`3oool0R@3oool20?l000l0oooo00<000000?ooo`3oool0303oool0
+0`000000oooo0?ooo`1n0?ooo`80o`006P3oool00`000000oooo0?ooo`0=0?ooo`030000003oool0
+oooo08h0oooo00<0o`000?ooo`3oool0203oool00`000000oooo0?ooo`0B0?ooo`004`3oool00`00
+0000oooo0?ooo`2I0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3oool0R`3oool20?l0
+00d0oooo00<000000?ooo`3oool0303oool00`000000oooo0?ooo`200?ooo`<0o`005`3oool00`00
+0000oooo0?ooo`0=0?ooo`030000003oool0oooo08l0oooo00<0o`000?ooo`3oool01`3oool00`00
+0000oooo0?ooo`0B0?ooo`004`3oool00`000000oooo0?ooo`2G0?ooo`80003o00<000000?ooo`3o
+ool03@3oool00`000000oooo0?ooo`2=0?ooo`<0o`002P3oool00`000000oooo0?ooo`0<0?ooo`03
+0000003oool0oooo08<0oooo1P3o000A0?ooo`030000003oool0oooo00d0oooo00<000000?ooo`3o
+ool0T03oool20?l000L0oooo00<000000?ooo`3oool04P3oool001<0ooooW00000000`000?l0oooo
+0?ooo`0=0?oooi<000002`3o000>0?oooh`000004P3o000?0?oooiD00000203o000D0?ooo`00o`3o
+oooo0?oool/0oooo003o0?ooool0oooob`3oool00?l0ooooo`3oooo;0?ooo`00o`3ooooo0?oool/0
+oooo0000\
+\>"],
+  ImageRangeCache->{{{0, 712}, {164.625, 0}} -> {-0.112238, -0.0232607, 
+  0.00593326, 0.00593326}, {{18.875, 175.688}, {160.688, 3.875}} ->
+   {-0.121363, -0.0259534, 0.00638729, 0.00638729}, {{191.375, 348.125}, {
+  160.688, 3.875}} -> {-1.22366, -0.0261634, 0.00638984, 0.00638984}, {{
+  363.813, 520.563}, {160.688, 3.875}} -> {-2.32551, -0.0261634, 0.00638984, 
+  0.00638984}, {{536.25, 693.063}, {160.688, 3.875}} -> {-3.42599, -0.0259534,
+   0.00638729, 0.00638729}}]
+}, Open  ]]
+},
+FrontEndVersion->"Microsoft Windows 3.0",
+ScreenRectangle->{{0, 1152}, {0, 808}},
+ShowPageBreaks->True,
+WindowSize->{869, 789},
+WindowMargins->{{40, Automatic}, {Automatic, 7}},
+PrivateFontOptions->{"FontType"->"Outline"}
+]
+
+
+(***********************************************************************
+Cached data follows.  If you edit this Notebook file directly, not using
+Mathematica, you must remove the line containing CacheID at the top of 
+the file.  The cache data will then be recreated when you save this file 
+from within Mathematica.
+***********************************************************************)
+
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+
+(*NotebookFileOutline
+Notebook[{
+Cell[1709, 49, 82, 1, 24, "Input"],
+Cell[1794, 52, 84, 1, 24, "Input"],
+Cell[1881, 55, 2319, 40, 819, "Input",
+  PageBreakAbove->True],
+Cell[4203, 97, 1071, 19, 384, "Input",
+  PageBreakAbove->True],
+Cell[5277, 118, 526, 11, 129, "Input",
+  PageBreakAbove->True],
+Cell[5806, 131, 568, 11, 129, "Input",
+  PageBreakAbove->Automatic],
+Cell[6377, 144, 520, 10, 129, "Input",
+  PageBreakAbove->False],
+Cell[6900, 156, 524, 10, 129, "Input",
+  PageBreakAbove->Automatic],
+Cell[7427, 168, 520, 10, 129, "Input",
+  PageBreakAbove->False],
+
+Cell[CellGroupData[{
+Cell[7972, 182, 149, 5, 23, "Input",
+  PageBreakAbove->True],
+Cell[8124, 189, 34382, 698, 296, 4597, 326, "GraphicsData", 
+"PostScript", "Graphics"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[42543, 892, 156, 2, 39, "Input"],
+Cell[42702, 896, 57581, 1117, 173, 6407, 480, "GraphicsData", 
+"PostScript", "Graphics"]
+}, Open  ]]
+}
+]
+*)
+
+
+
+
+(***********************************************************************
+End of Mathematica Notebook file.
+***********************************************************************)
+

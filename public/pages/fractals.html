@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fractals.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Fractals.nb</p>
+
+<pre class="in"><code>MaxRand = Power[2., 31.] - 1.;</code></pre>
+<pre class="in"><code>InitGauss[seed_] :=
+Block[ {crap},
+	Nrand = 4.;
+	Arand = MaxRand;
+	GaussAdd = Sqrt[3. * Nrand];
+	GaussFac = 2. * GaussAdd/(Nrand*Arand);
+	crap = SeedRandom[seed]
+]</code></pre>
+<pre class="in"><code>Gauss[] :=
+Block[{sum}, 
+	sum=0.0; 
+	For[i=1, i &lt;= Nrand, i++, sum += Random[Real, MaxRand]];
+	Return[GaussFac * sum - GaussAdd] 
+]</code></pre>
+<pre class="in"><code>InitGauss[0]</code></pre>
+<pre class="in"><code>tbl = Table[Gauss[], {x, 0, 200}];ListPlot[tbl, PlotJoined-&gt;True];</code></pre>
+<h2>Here is the definition of MidPointRecursion[].</h2>
+<pre class="in"><code>MidPointRecursion[index0_Integer, index2_Integer, level_Integer, maxlevel_Integer] :=
+Block[{index1},
+
+	index1 = (index0+index2)/2;
+	grid[[index1]]= 0.5*(grid[[index0]]+grid[[index2]]) + delta[[level]]*GaussianTable[[ index1 ]];	
+	If[level &lt; maxlevel,
+		MidPointRecursion[index0,index1,level+1, maxlevel];
+		MidPointRecursion[index1,index2,level+1, maxlevel];
+	];
+	
+];</code></pre>
+<h2>Here is an example of Brownian motion via midpoint displacement.</h2>
+<pre class="in"><code>MidPointBM[SeedSeed_Integer, SigmaSigma_Real, MaxLevelMaxLevel_Integer] :=
+
+Block[{j},
+InitGauss[SeedSeed];
+delta = Table[SigmaSigma*Power[.5, (j+1)/2.], {j,1,MaxLevelMaxLevel}];
+grid = Table[-1000., {j, 1, Power[2, MaxLevelMaxLevel]+1}];
+grid[[ 1 ]]=0.; 
+grid[[ Length[grid] ]] = SigmaSigma*Gauss[];
+MidPointRecursion[1, Length[grid], 1, MaxLevelMaxLevel];
+]</code></pre>
+<pre class="in"><code>MidPointBM[878342, .25, 8];ListPlot[grid, PlotJoined-&gt;True]</code></pre>
+<pre class="message">Part::partd: &quot;Part specification GaussianTable ⟦ 129 ⟧ is longer than depth of object. »&quot;</pre>
+<pre class="message">Part::partd: &quot;Part specification GaussianTable ⟦ 65 ⟧ is longer than depth of object. »&quot;</pre>
+<pre class="message">Part::partd: &quot;Part specification GaussianTable ⟦ 33 ⟧ is longer than depth of object. »&quot;</pre>
+<pre class="message">General::stop: &quot;Further output of \*Part :: partd will be suppressed during this calculation. »&quot;</pre>
+<p class="lost">Figure not recovered: the saved plot is empty</p>
+<h2>Here is an example of fractional Brownian motion (fBm) via midpoint displacement.</h2>
+<pre class="in"><code>MidPointFM1D[SeedSeed_Integer, HH_Real, SigmaSigma_Real, MaxLevelMaxLevel_Integer] :=
+
+Block[{c},
+InitGauss[SeedSeed];
+delta = Table[SigmaSigma*Power[.5, c*HH]*Sqrt[1.- Power[2.,2.*HH-2.]], {c,1,MaxLevelMaxLevel}];
+grid = Table[-1000., {c, 1, Power[2, MaxLevelMaxLevel]+1}];
+grid[[ 1 ]]=0.; 
+grid[[ Length[grid] ]] = SigmaSigma*Gauss[];
+MidPointRecursion[1, Length[grid], 1, MaxLevelMaxLevel];
+]</code></pre>
+<pre class="in"><code>MidPointFM1D[878342, .75, .25, 8];ListPlot[grid, PlotJoined-&gt;True]</code></pre>
+<pre class="message">Part::partd: &quot;Part specification GaussianTable ⟦ 129 ⟧ is longer than depth of object. »&quot;</pre>
+<pre class="message">Part::partd: &quot;Part specification GaussianTable ⟦ 65 ⟧ is longer than depth of object. »&quot;</pre>
+<pre class="message">Part::partd: &quot;Part specification GaussianTable ⟦ 33 ⟧ is longer than depth of object. »&quot;</pre>
+<pre class="message">General::stop: &quot;Further output of \*Part :: partd will be suppressed during this calculation. »&quot;</pre>
+<p class="lost">Figure not recovered: the saved plot is empty</p>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

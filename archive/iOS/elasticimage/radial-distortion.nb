@@ -1,0 +1,1160 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[     52582,       1151]
+NotebookOptionsPosition[     20612,        457]
+NotebookOutlinePosition[     52210,       1139]
+CellTagsIndexPosition[     52167,       1136]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[TextData[{
+ "PosBias",
+ "[p_, b_",
+ StyleBox["]",
+  FontWeight->"Plain"],
+ " := p/((1./b - 2.)*(1. - p) + 1.)"
+}], "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[TextData[{
+ "PosGain[p_, g_",
+ StyleBox["]",
+  FontWeight->"Plain"],
+ " := \nIf[p < .5, \nReturn[p/((1./g - 2.)*(1. - 2.*p) + 1.)], \n\
+Return[((1./g - 2.)*(1. - 2.*p) - p)/((1./g - 2.)*(1. - 2.*p) - 1.)]\n]"
+}], "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Bias", "[", 
+   RowBox[{"t_", ",", "b_"}], "]"}], ":=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", "in", "}"}], ",", 
+    RowBox[{
+     RowBox[{"in", "=", 
+      FractionBox[
+       RowBox[{"1.", "+", "t"}], "2."]}], ";", 
+     RowBox[{"Return", "[", 
+      RowBox[{
+       RowBox[{"2.", " ", 
+        RowBox[{"PosBias", "[", 
+         RowBox[{"in", ",", "b"}], "]"}]}], "-", "1."}], "]"}]}]}], 
+   "]"}]}]], "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Gain", "[", 
+   RowBox[{"t_", ",", "g_"}], "]"}], ":=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", "in", "}"}], ",", 
+    RowBox[{
+     RowBox[{"in", "=", 
+      FractionBox[
+       RowBox[{"1.", "+", "t"}], "2."]}], ";", 
+     RowBox[{"Return", "[", 
+      RowBox[{
+       RowBox[{"2.", " ", 
+        RowBox[{"PosGain", "[", 
+         RowBox[{"in", ",", "g"}], "]"}]}], "-", "1."}], "]"}]}]}], 
+   "]"}]}]], "Input",
+ PageBreakAbove->True,
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"low", " ", "=", " ", "0"}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"high", " ", "=", "1"}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"yHigh", " ", "=", " ", "1"}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"yLow", " ", "=", " ", 
+   RowBox[{"-", "yHigh"}]}], ";"}]], "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"sinusoid", "=", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"Sin", "[", 
+      RowBox[{"2", "Pi", "*", "x"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "low", ",", "high"}], "}"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Thickness", "[", ".004", "]"}], ",", 
+         RowBox[{"RGBColor", "[", 
+          RowBox[{".5", ",", ".5", ",", ".5"}], "]"}]}], "}"}], "}"}]}], ",", 
+     
+     RowBox[{"PlotRange", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "high"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"yLow", ",", "yHigh"}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"Axes", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"True", ",", "False"}], "}"}]}], ",", 
+     RowBox[{"AxesOrigin", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"0.", ",", "0."}], "}"}]}], ",", 
+     RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+     RowBox[{"FrameLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+       "\"\<\>\"", ",", "\"\<\>\"", ",", "\"\<Sin[x]\>\"", ",", "\"\<\>\""}], 
+       "}"}]}], ",", 
+     RowBox[{"DisplayFunction", "\[Rule]", "Identity"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellChangeTimes->{3.50627119493048*^9},
+ AspectRatioFixed->True,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"biasedUp", "=", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"Bias", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Sin", "[", 
+         RowBox[{"2", "Pi", "*", "x"}], "]"}], " ", "*", " ", 
+        RowBox[{"Sin", "[", 
+         RowBox[{"2", "Pi", "*", "x"}], "]"}]}], ",", ".5"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "low", ",", "high"}], "}"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Thickness", "[", ".004", "]"}], ",", 
+         RowBox[{"RGBColor", "[", 
+          RowBox[{".85", ",", ".85", ",", ".85"}], "]"}]}], "}"}], "}"}]}], 
+     ",", 
+     RowBox[{"PlotRange", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "high"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"yLow", ",", "yHigh"}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"Axes", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"True", ",", "False"}], "}"}]}], ",", 
+     RowBox[{"AxesOrigin", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"0.", ",", "0."}], "}"}]}], ",", 
+     RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+     RowBox[{"FrameLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+       "\"\<\>\"", ",", "\"\<\>\"", ",", "\"\<Bias[Sin[2Pi*x]\>\"", ",", 
+        "\"\<\>\""}], "}"}]}], ",", 
+     RowBox[{"DisplayFunction", "\[Rule]", "Identity"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellChangeTimes->{
+  3.50627119493048*^9, {3.506272263858652*^9, 3.50627232045418*^9}, {
+   3.50627235199471*^9, 3.5062724729533567`*^9}, {3.506272504401312*^9, 
+   3.5062725082622643`*^9}, {3.506272693331427*^9, 3.506272695250928*^9}, {
+   3.506272762974016*^9, 3.506272770078723*^9}, {3.506272803909446*^9, 
+   3.5062728341942253`*^9}},
+ AspectRatioFixed->True,
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Show", "[", 
+  RowBox[{"biasedUp", ",", " ", 
+   RowBox[{"DisplayFunction", "\[RuleDelayed]", "$DisplayFunction"}]}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.506271794236384*^9, 3.506271796072486*^9}, {
+   3.506271897003944*^9, 3.506271900154422*^9}, {3.5062722113295794`*^9, 
+   3.506272234313212*^9}, 3.5062723379382467`*^9, {3.506272376775158*^9, 
+   3.506272415026856*^9}, {3.5062727418964643`*^9, 3.506272747054393*^9}},
+ AspectRatioFixed->True,
+ FontSize->18],
+
+Cell[BoxData[
+ GraphicsBox[{{}, {}, 
+   {RGBColor[0.85, 0.85, 0.85], Thickness[0.004], LineBox[CompressedData["
+1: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
+
+     "]]}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, False},
+  AxesOrigin->{0., 0.},
+  DisplayFunction:>$DisplayFunction,
+  Frame->True,
+  FrameLabel->{
+    FormBox["\"\"", TraditionalForm], 
+    FormBox["\"\"", TraditionalForm], 
+    FormBox["\"Bias[Sin[2Pi*x]\"", TraditionalForm], 
+    FormBox["\"\"", TraditionalForm]},
+  ImageSize->{922., Automatic},
+  PlotRange->{{0, 1}, {-1, 1}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{{3.50627221592206*^9, 3.506272235853858*^9}, {
+   3.506272339200942*^9, 3.50627235756413*^9}, {3.506272496102879*^9, 
+   3.506272521407279*^9}, 3.506272705006913*^9, 3.506272748453329*^9, {
+   3.506272789953869*^9, 3.506272842385524*^9}}]
+}, Open  ]]
+},
+WindowToolbars->{},
+CellGrouping->Automatic,
+WindowSize->{1440, 852},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+PrintingCopies->1,
+PrintingPageRange->{Automatic, Automatic},
+PrivateNotebookOptions->{"ColorPalette"->{RGBColor, 128}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+CharacterEncoding->"MacintoshAutomaticEncoding",
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->Notebook[{
+   Cell[
+    CellGroupData[{
+      Cell["Style Definitions", "Subtitle"], 
+      Cell[
+      "Modify the definitions below to change the default appearance of all \
+cells in a given style.  Make modifications to any definition using commands \
+in the Format menu.", "Text"], 
+      Cell[
+       CellGroupData[{
+         Cell["Style Environment Names", "Section"], 
+         Cell[
+          StyleData[All, "Working"], PageWidth -> WindowWidth, ScriptMinSize -> 
+          9], 
+         Cell[
+          StyleData[All, "Presentation"], PageWidth -> WindowWidth, 
+          ScriptMinSize -> 12, FontSize -> 16], 
+         Cell[
+          StyleData[All, "Condensed"], PageWidth -> WindowWidth, 
+          CellBracketOptions -> {"Margins" -> {1, 1}, "Widths" -> {0, 5}}, 
+          ScriptMinSize -> 8, FontSize -> 11], 
+         Cell[
+          StyleData[All, "Printout"], PageWidth -> PaperWidth, ScriptMinSize -> 
+          5, FontSize -> 10, 
+          PrivateFontOptions -> {"FontType" -> "Outline"}]}, Closed]], 
+      Cell[
+       CellGroupData[{
+         Cell["Notebook Options", "Section"], 
+         Cell[
+         "The options defined for the style below will be used at the \
+Notebook level.", "Text"], 
+         Cell[
+          StyleData["Notebook"], PageHeaders -> {{
+             Cell[
+              TextData[{
+                CounterBox["Page"]}], "PageNumber"], None, 
+             Cell[
+              TextData[{
+                ValueBox["FileName"]}], "Header"]}, {
+             Cell[
+              TextData[{
+                ValueBox["FileName"]}], "Header"], None, 
+             Cell[
+              TextData[{
+                CounterBox["Page"]}], "PageNumber"]}}, CellFrameLabelMargins -> 
+          6, StyleMenuListing -> None]}, Closed]], 
+      Cell[
+       CellGroupData[{
+         Cell["Styles for Headings", "Section"], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Title"], CellMargins -> {{7, Inherited}, {8, 40}}, 
+             Evaluatable -> False, CellGroupingRules -> {"TitleGrouping", 0}, 
+             CellHorizontalScrolling -> False, PageBreakBelow -> False, 
+             TextAlignment -> Center, CounterIncrements -> "Title", 
+             CounterAssignments -> {{"Section", 0}, {"Equation", 0}, {
+               "Figure", 0}, {"Subtitle", 0}, {"Subsubtitle", 0}}, 
+             AspectRatioFixed -> True, FontFamily -> "Times", FontSize -> 24, 
+             FontWeight -> "Bold"], 
+            Cell[
+             StyleData["Title", "Presentation"], 
+             CellMargins -> {{24, 10}, {20, 40}}, LineSpacing -> {1, 0}, 
+             FontSize -> 44], 
+            Cell[
+             StyleData["Title", "Condensed"], 
+             CellMargins -> {{8, 10}, {4, 8}}, FontSize -> 20], 
+            Cell[
+             StyleData["Title", "Printout"], 
+             CellMargins -> {{2, 10}, {15, 30}}, FontSize -> 24]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Subtitle"], CellMargins -> {{7, Inherited}, {6, 15}}, 
+             Evaluatable -> False, CellGroupingRules -> {"TitleGrouping", 10},
+              CellHorizontalScrolling -> False, PageBreakBelow -> False, 
+             TextAlignment -> Center, CounterIncrements -> "Subtitle", 
+             CounterAssignments -> {{"Section", 0}, {"Equation", 0}, {
+               "Figure", 0}, {"Subsubtitle", 0}}, AspectRatioFixed -> True, 
+             FontFamily -> "Times", FontSize -> 18, FontWeight -> "Bold"], 
+            Cell[
+             StyleData["Subtitle", "Presentation"], 
+             CellMargins -> {{24, 10}, {15, 20}}, LineSpacing -> {1, 0}, 
+             FontSize -> 36], 
+            Cell[
+             StyleData["Subtitle", "Condensed"], 
+             CellMargins -> {{8, 10}, {4, 4}}, FontSize -> 14], 
+            Cell[
+             StyleData["Subtitle", "Printout"], 
+             CellMargins -> {{2, 10}, {10, 15}}, FontSize -> 18]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Subsubtitle"], 
+             CellMargins -> {{7, Inherited}, {6, 20}}, Evaluatable -> False, 
+             CellGroupingRules -> {"TitleGrouping", 20}, 
+             CellHorizontalScrolling -> False, PageBreakBelow -> False, 
+             TextAlignment -> Center, CounterIncrements -> "Subsubtitle", 
+             CounterAssignments -> {{"Section", 0}, {"Equation", 0}, {
+               "Figure", 0}}, AspectRatioFixed -> True, FontFamily -> "Times",
+              FontSize -> 14, FontSlant -> "Italic"], 
+            Cell[
+             StyleData["Subsubtitle", "Presentation"], 
+             CellMargins -> {{24, 10}, {10, 20}}, LineSpacing -> {1, 0}, 
+             FontSize -> 24], 
+            Cell[
+             StyleData["Subsubtitle", "Condensed"], 
+             CellMargins -> {{8, 10}, {8, 12}}, FontSize -> 12], 
+            Cell[
+             StyleData["Subsubtitle", "Printout"], 
+             CellMargins -> {{2, 10}, {8, 10}}, FontSize -> 14]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Section"], CellDingbat -> "\[GraySquare]", 
+             CellMargins -> {{22, Inherited}, {8, 20}}, Evaluatable -> False, 
+             CellGroupingRules -> {"SectionGrouping", 30}, 
+             CellHorizontalScrolling -> False, PageBreakBelow -> False, 
+             CounterIncrements -> "Section", 
+             CounterAssignments -> {{"Subsection", 0}, {"Subsubsection", 0}}, 
+             AspectRatioFixed -> True, FontFamily -> "Times", FontSize -> 18, 
+             FontWeight -> "Bold"], 
+            Cell[
+             StyleData["Section", "Presentation"], 
+             CellMargins -> {{40, 10}, {11, 32}}, LineSpacing -> {1, 0}, 
+             FontSize -> 24], 
+            Cell[
+             StyleData["Section", "Condensed"], 
+             CellMargins -> {{18, Inherited}, {6, 12}}, FontSize -> 12], 
+            Cell[
+             StyleData["Section", "Printout"], 
+             CellMargins -> {{13, 0}, {7, 22}}, FontSize -> 14]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Subsection"], CellDingbat -> "\[FilledSquare]", 
+             CellMargins -> {{19, Inherited}, {8, 15}}, Evaluatable -> False, 
+             CellGroupingRules -> {"SectionGrouping", 40}, 
+             CellHorizontalScrolling -> False, PageBreakBelow -> False, 
+             CounterIncrements -> "Subsection", 
+             CounterAssignments -> {{"Subsubsection", 0}}, AspectRatioFixed -> 
+             True, FontFamily -> "Times", FontSize -> 14, FontWeight -> 
+             "Bold"], 
+            Cell[
+             StyleData["Subsection", "Presentation"], 
+             CellMargins -> {{36, 10}, {11, 32}}, LineSpacing -> {1, 0}, 
+             FontSize -> 22], 
+            Cell[
+             StyleData["Subsection", "Condensed"], 
+             CellMargins -> {{16, Inherited}, {6, 12}}, FontSize -> 12], 
+            Cell[
+             StyleData["Subsection", "Printout"], 
+             CellMargins -> {{9, 0}, {7, 22}}, FontSize -> 12]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Subsubsection"], CellDingbat -> "\[EmptySquare]", 
+             CellMargins -> {{18, Inherited}, {8, 12}}, Evaluatable -> False, 
+             CellGroupingRules -> {"SectionGrouping", 50}, 
+             CellHorizontalScrolling -> False, PageBreakBelow -> False, 
+             CounterIncrements -> "Subsubsection", AspectRatioFixed -> True, 
+             FontFamily -> "Times", FontSize -> 12, FontWeight -> "Bold"], 
+            Cell[
+             StyleData["Subsubsection", "Presentation"], 
+             CellMargins -> {{34, 10}, {11, 26}}, LineSpacing -> {1, 0}, 
+             FontSize -> 18], 
+            Cell[
+             StyleData["Subsubsection", "Condensed"], 
+             CellMargins -> {{17, Inherited}, {6, 12}}, FontSize -> 10], 
+            Cell[
+             StyleData["Subsubsection", "Printout"], 
+             CellMargins -> {{9, 0}, {7, 14}}, FontSize -> 11]}, Closed]]}, 
+        Closed]], 
+      Cell[
+       CellGroupData[{
+         Cell["Styles for Body Text", "Section"], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Text"], CellMargins -> {{7, 10}, {7, 7}}, Evaluatable -> 
+             False, CellHorizontalScrolling -> False, PageBreakWithin -> 
+             Automatic, LineSpacing -> {1, 3}, CounterIncrements -> "Text", 
+             AspectRatioFixed -> True, FontFamily -> "Times", FontSize -> 12], 
+            Cell[
+             StyleData["Text", "Presentation"], 
+             CellMargins -> {{24, 10}, {10, 10}}, LineSpacing -> {1, 5}], 
+            Cell[
+             StyleData["Text", "Condensed"], CellMargins -> {{8, 10}, {6, 6}},
+              LineSpacing -> {1, 1}], 
+            Cell[
+             StyleData["Text", "Printout"], CellMargins -> {{2, 2}, {6, 6}}]},
+            Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["SmallText"], CellMargins -> {{7, 10}, {6, 6}}, 
+             Evaluatable -> False, CellHorizontalScrolling -> False, 
+             PageBreakWithin -> Automatic, LineSpacing -> {1, 3}, 
+             CounterIncrements -> "SmallText", AspectRatioFixed -> True, 
+             FontFamily -> "Times", FontSize -> 10], 
+            Cell[
+             StyleData["SmallText", "Presentation"], 
+             CellMargins -> {{24, 10}, {8, 8}}, LineSpacing -> {1, 5}, 
+             FontSize -> 12], 
+            Cell[
+             StyleData["SmallText", "Condensed"], 
+             CellMargins -> {{8, 10}, {5, 5}}, LineSpacing -> {1, 2}, 
+             FontSize -> 9], 
+            Cell[
+             StyleData["SmallText", "Printout"], 
+             CellMargins -> {{2, 2}, {5, 5}}, FontSize -> 7]}, Closed]]}, 
+        Closed]], 
+      Cell[
+       CellGroupData[{
+         Cell["Styles for Input/Output", "Section"], 
+         Cell[
+         "The cells in this section define styles used for input and output \
+to the kernel.  Be careful when modifying, renaming, or removing these \
+styles, because the front end associates special meanings with these style \
+names.", "Text"], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Input"], CellMargins -> {{42, 10}, {5, 7}}, 
+             Evaluatable -> True, CellGroupingRules -> "InputGrouping", 
+             CellHorizontalScrolling -> True, PageBreakWithin -> False, 
+             GroupPageBreakWithin -> False, 
+             CellLabelMargins -> {{23, Inherited}, {Inherited, Inherited}}, 
+             DefaultFormatType -> DefaultInputFormatType, 
+             LineSpacing -> {1, 0}, AutoItalicWords -> {}, FormatType -> 
+             InputForm, ShowStringCharacters -> True, NumberMarks -> True, 
+             CounterIncrements -> "Input", AspectRatioFixed -> True, 
+             FontFamily -> "Courier", FontSize -> 12, FontWeight -> "Bold"], 
+            Cell[
+             StyleData["Input", "Presentation"], 
+             CellMargins -> {{72, Inherited}, {8, 10}}, 
+             LineSpacing -> {1, 0}], 
+            Cell[
+             StyleData["Input", "Condensed"], 
+             CellMargins -> {{40, 10}, {2, 3}}], 
+            Cell[
+             StyleData["Input", "Printout"], CellMargins -> {{39, 0}, {4, 6}},
+              FontSize -> 9]}, Closed]], 
+         Cell[
+          StyleData["InputOnly"], Evaluatable -> True, CellGroupingRules -> 
+          "InputGrouping", CellHorizontalScrolling -> True, DefaultFormatType -> 
+          DefaultInputFormatType, AutoItalicWords -> {}, FormatType -> 
+          InputForm, ShowStringCharacters -> True, NumberMarks -> True, 
+          CounterIncrements -> "Input", StyleMenuListing -> None, FontWeight -> 
+          "Bold"], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Output"], CellMargins -> {{42, 10}, {7, 5}}, 
+             CellEditDuplicate -> True, Evaluatable -> False, 
+             CellGroupingRules -> "OutputGrouping", CellHorizontalScrolling -> 
+             True, PageBreakWithin -> False, GroupPageBreakWithin -> False, 
+             GeneratedCell -> True, CellAutoOverwrite -> True, 
+             CellLabelMargins -> {{23, Inherited}, {Inherited, Inherited}}, 
+             DefaultFormatType -> DefaultOutputFormatType, 
+             LineSpacing -> {1, 0}, AutoItalicWords -> {}, FormatType -> 
+             InputForm, CounterIncrements -> "Output", AspectRatioFixed -> 
+             True, FontFamily -> "Courier", FontSize -> 12], 
+            Cell[
+             StyleData["Output", "Presentation"], 
+             CellMargins -> {{72, Inherited}, {10, 8}}, 
+             LineSpacing -> {1, 0}], 
+            Cell[
+             StyleData["Output", "Condensed"], 
+             CellMargins -> {{41, Inherited}, {3, 2}}], 
+            Cell[
+             StyleData["Output", "Printout"], 
+             CellMargins -> {{39, 0}, {6, 4}}, FontSize -> 9]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Message"], PageWidth -> Infinity, 
+             CellMargins -> {{42, Inherited}, {Inherited, Inherited}}, 
+             Evaluatable -> False, CellGroupingRules -> "OutputGrouping", 
+             PageBreakWithin -> False, GroupPageBreakWithin -> False, 
+             GeneratedCell -> True, CellAutoOverwrite -> True, ShowCellLabel -> 
+             False, CellLabelMargins -> {{23, Inherited}, {
+               Inherited, Inherited}}, DefaultFormatType -> 
+             DefaultOutputFormatType, LineSpacing -> {1, 0}, 
+             AutoItalicWords -> {}, FormatType -> InputForm, 
+             CounterIncrements -> "Message", AspectRatioFixed -> True, 
+             StyleMenuListing -> None, FontFamily -> "Courier", FontSize -> 
+             12, FontColor -> RGBColor[1, 0, 0]], 
+            Cell[
+             StyleData["Message", "Presentation"], 
+             CellMargins -> {{72, Inherited}, {Inherited, Inherited}}, 
+             LineSpacing -> {1, 0}], 
+            Cell[
+             StyleData["Message", "Condensed"], 
+             CellMargins -> {{41, Inherited}, {Inherited, Inherited}}], 
+            Cell[
+             StyleData["Message", "Printout"], 
+             CellMargins -> {{39, Inherited}, {Inherited, Inherited}}, 
+             FontSize -> 8, FontColor -> GrayLevel[0]]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Print"], PageWidth -> Infinity, 
+             CellMargins -> {{42, Inherited}, {Inherited, Inherited}}, 
+             Evaluatable -> False, CellGroupingRules -> "OutputGrouping", 
+             CellHorizontalScrolling -> True, PageBreakWithin -> False, 
+             GroupPageBreakWithin -> False, GeneratedCell -> True, 
+             CellAutoOverwrite -> True, ShowCellLabel -> False, 
+             CellLabelMargins -> {{23, Inherited}, {Inherited, Inherited}}, 
+             DefaultFormatType -> DefaultOutputFormatType, 
+             LineSpacing -> {1, 0}, AutoItalicWords -> {}, FormatType -> 
+             InputForm, CounterIncrements -> "Print", AspectRatioFixed -> 
+             True, StyleMenuListing -> None, FontFamily -> "Courier", 
+             FontSize -> 12], 
+            Cell[
+             StyleData["Print", "Presentation"], 
+             CellMargins -> {{72, Inherited}, {Inherited, Inherited}}, 
+             LineSpacing -> {1, 0}], 
+            Cell[
+             StyleData["Print", "Condensed"], 
+             CellMargins -> {{41, Inherited}, {Inherited, Inherited}}], 
+            Cell[
+             StyleData["Print", "Printout"], 
+             CellMargins -> {{39, Inherited}, {Inherited, Inherited}}, 
+             FontSize -> 8]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Graphics"], PageWidth -> Infinity, 
+             CellMargins -> {{7, Inherited}, {Inherited, Inherited}}, 
+             Evaluatable -> False, CellGroupingRules -> "GraphicsGrouping", 
+             CellHorizontalScrolling -> True, PageBreakWithin -> False, 
+             GroupPageBreakWithin -> False, GeneratedCell -> True, 
+             CellAutoOverwrite -> True, ShowCellLabel -> False, 
+             DefaultFormatType -> DefaultOutputFormatType, FormatType -> 
+             InputForm, CounterIncrements -> "Graphics", AspectRatioFixed -> 
+             True, ImageSize -> {282, 287}, 
+             ImageMargins -> {{34, Inherited}, {Inherited, 0}}, 
+             StyleMenuListing -> None, FontFamily -> "Courier", FontSize -> 
+             12], 
+            Cell[
+             StyleData["Graphics", "Presentation"], 
+             ImageMargins -> {{62, Inherited}, {Inherited, 0}}], 
+            Cell[
+             StyleData["Graphics", "Condensed"], ImageSize -> {175, 175}, 
+             ImageMargins -> {{38, Inherited}, {Inherited, 0}}], 
+            Cell[
+             StyleData["Graphics", "Printout"], ImageSize -> {250, 250}, 
+             ImageMargins -> {{30, Inherited}, {Inherited, 0}}, FontSize -> 
+             9]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["CellLabel"], StyleMenuListing -> None, FontFamily -> 
+             "Helvetica", FontSize -> 9, FontColor -> RGBColor[0, 0, 1]], 
+            Cell[
+             StyleData["CellLabel", "Presentation"], FontSize -> 12], 
+            Cell[
+             StyleData["CellLabel", "Condensed"], FontSize -> 9], 
+            Cell[
+             StyleData["CellLabel", "Printout"], FontFamily -> "Courier", 
+             FontSize -> 8, FontSlant -> "Italic", FontColor -> 
+             GrayLevel[0]]}, Closed]]}, Closed]], 
+      Cell[
+       CellGroupData[{
+         Cell["Formulas and Programming", "Section"], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["InlineFormula"], CellMargins -> {{10, 4}, {0, 8}}, 
+             CellHorizontalScrolling -> True, ScriptLevel -> 1, 
+             SingleLetterItalics -> True], 
+            Cell[
+             StyleData["InlineFormula", "Presentation"], 
+             CellMargins -> {{24, 10}, {10, 10}}, LineSpacing -> {1, 5}], 
+            Cell[
+             StyleData["InlineFormula", "Condensed"], 
+             CellMargins -> {{8, 10}, {6, 6}}, LineSpacing -> {1, 1}], 
+            Cell[
+             StyleData["InlineFormula", "Printout"], 
+             CellMargins -> {{2, 0}, {6, 6}}]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["DisplayFormula"], 
+             CellMargins -> {{42, Inherited}, {Inherited, Inherited}}, 
+             CellHorizontalScrolling -> True, ScriptLevel -> 0, 
+             SingleLetterItalics -> True, StyleMenuListing -> None, 
+             UnderoverscriptBoxOptions -> {LimitsPositioning -> True}], 
+            Cell[
+             StyleData["DisplayFormula", "Presentation"], 
+             LineSpacing -> {1, 5}], 
+            Cell[
+             StyleData["DisplayFormula", "Condensed"], LineSpacing -> {1, 1}], 
+            Cell[
+             StyleData["DisplayFormula", "Printout"]]}, Closed]]}, Closed]], 
+      Cell[
+       CellGroupData[{
+         Cell["Styles for Headers and Footers", "Section"], 
+         Cell[
+          StyleData["Header"], CellMargins -> {{7, 0}, {4, 1}}, Evaluatable -> 
+          False, PageBreakWithin -> Automatic, AspectRatioFixed -> True, 
+          StyleMenuListing -> None, FontFamily -> "Times", FontSize -> 12, 
+          FontSlant -> "Italic"], 
+         Cell[
+          StyleData["Footer"], CellMargins -> {{7, 0}, {0, 4}}, Evaluatable -> 
+          False, PageBreakWithin -> Automatic, TextAlignment -> Center, 
+          AspectRatioFixed -> True, StyleMenuListing -> None, FontFamily -> 
+          "Times", FontSize -> 12, FontSlant -> "Italic"], 
+         Cell[
+          StyleData["PageNumber"], CellMargins -> {{0, 0}, {4, 1}}, 
+          StyleMenuListing -> None, FontFamily -> "Times", FontSize -> 10]}, 
+        Closed]], 
+      Cell[
+       CellGroupData[{
+         Cell["Palette Styles", "Section"], 
+         Cell[
+         "The cells below define styles that define standard ButtonFunctions, \
+for use in palette buttons.", "Text"], 
+         Cell[
+          StyleData["Paste"], StyleMenuListing -> None, 
+          ButtonStyleMenuListing -> Automatic, 
+          ButtonBoxOptions -> {ButtonFunction :> (FrontEndExecute[{
+               FrontEnd`NotebookApply[
+                FrontEnd`InputNotebook[], #, After]}]& )}], 
+         Cell[
+          StyleData["Evaluate"], StyleMenuListing -> None, 
+          ButtonStyleMenuListing -> Automatic, 
+          ButtonBoxOptions -> {ButtonFunction :> (FrontEndExecute[{
+               FrontEnd`NotebookApply[
+                FrontEnd`InputNotebook[], #, All], 
+               SelectionEvaluate[
+                FrontEnd`InputNotebook[], All]}]& )}], 
+         Cell[
+          StyleData["EvaluateCell"], StyleMenuListing -> None, 
+          ButtonStyleMenuListing -> Automatic, 
+          ButtonBoxOptions -> {ButtonFunction :> (FrontEndExecute[{
+               FrontEnd`NotebookApply[
+                FrontEnd`InputNotebook[], #, All], 
+               FrontEnd`SelectionMove[
+                FrontEnd`InputNotebook[], All, Cell, 1], 
+               FrontEnd`SelectionEvaluateCreateCell[
+                FrontEnd`InputNotebook[], All]}]& )}], 
+         Cell[
+          StyleData["CopyEvaluate"], StyleMenuListing -> None, 
+          ButtonStyleMenuListing -> Automatic, 
+          ButtonBoxOptions -> {ButtonFunction :> (FrontEndExecute[{
+               FrontEnd`SelectionCreateCell[
+                FrontEnd`InputNotebook[], All], 
+               FrontEnd`NotebookApply[
+                FrontEnd`InputNotebook[], #, All], 
+               FrontEnd`SelectionEvaluate[
+                FrontEnd`InputNotebook[], All]}]& )}], 
+         Cell[
+          StyleData["CopyEvaluateCell"], StyleMenuListing -> None, 
+          ButtonStyleMenuListing -> Automatic, 
+          ButtonBoxOptions -> {ButtonFunction :> (FrontEndExecute[{
+               FrontEnd`SelectionCreateCell[
+                FrontEnd`InputNotebook[], All], 
+               FrontEnd`NotebookApply[
+                FrontEnd`InputNotebook[], #, All], 
+               FrontEnd`SelectionEvaluateCreateCell[
+                FrontEnd`InputNotebook[], All]}]& )}]}, Closed]], 
+      Cell[
+       CellGroupData[{
+         Cell["Hyperlink Styles", "Section"], 
+         Cell[
+         "The cells below define styles useful for making hypertext \
+ButtonBoxes.  The \"Hyperlink\" style is for links within the same Notebook, \
+or between Notebooks.", "Text"], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Hyperlink"], StyleMenuListing -> None, 
+             ButtonStyleMenuListing -> Automatic, 
+             FontVariations -> {"Underline" -> True}, FontColor -> 
+             RGBColor[0, 0, 1], 
+             ButtonBoxOptions -> {
+              Active -> True, ButtonFunction :> (FrontEndExecute[{
+                  FrontEnd`NotebookLocate[#2]}]& ), ButtonNote -> 
+               ButtonData}], 
+            Cell[
+             StyleData["Hyperlink", "Presentation"]], 
+            Cell[
+             StyleData["Hyperlink", "Condensed"]], 
+            Cell[
+             StyleData["Hyperlink", "Printout"], 
+             FontVariations -> {"Underline" -> False}, FontColor -> 
+             GrayLevel[0]]}, Closed]], 
+         Cell[
+         "The following styles are for linking automatically to the on-line \
+help system.", "Text"], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["MainBookLink"], StyleMenuListing -> None, 
+             ButtonStyleMenuListing -> Automatic, 
+             FontVariations -> {"Underline" -> True}, FontColor -> 
+             RGBColor[0, 0, 1], 
+             ButtonBoxOptions -> {
+              Active -> True, Appearance -> {Automatic, None}, 
+               ButtonFunction :> (FrontEndExecute[{
+                  FrontEnd`HelpBrowserLookup["MainBook", #]}]& )}], 
+            Cell[
+             StyleData["MainBookLink", "Presentation"]], 
+            Cell[
+             StyleData["MainBookLink", "Condensed"]], 
+            Cell[
+             StyleData["MainBookLink", "Printout"], 
+             FontVariations -> {"Underline" -> False}, FontColor -> 
+             GrayLevel[0]]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["AddOnsLink"], StyleMenuListing -> None, 
+             ButtonStyleMenuListing -> Automatic, FontFamily -> "Courier", 
+             FontVariations -> {"Underline" -> True}, FontColor -> 
+             RGBColor[0, 0, 1], 
+             ButtonBoxOptions -> {
+              Active -> True, Appearance -> {Automatic, None}, 
+               ButtonFunction :> (FrontEndExecute[{
+                  FrontEnd`HelpBrowserLookup["AddOns", #]}]& )}], 
+            Cell[
+             StyleData["AddOnsLink", "Presentation"]], 
+            Cell[
+             StyleData["AddOnsLink", "Condensed"]], 
+            Cell[
+             StyleData["AddOnLink", "Printout"], 
+             FontVariations -> {"Underline" -> False}, FontColor -> 
+             GrayLevel[0]]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["RefGuideLink"], StyleMenuListing -> None, 
+             ButtonStyleMenuListing -> Automatic, FontFamily -> "Courier", 
+             FontVariations -> {"Underline" -> True}, FontColor -> 
+             RGBColor[0, 0, 1], 
+             ButtonBoxOptions -> {
+              Active -> True, Appearance -> {Automatic, None}, 
+               ButtonFunction :> (FrontEndExecute[{
+                  FrontEnd`HelpBrowserLookup["RefGuideLink", #]}]& )}], 
+            Cell[
+             StyleData["RefGuideLink", "Presentation"]], 
+            Cell[
+             StyleData["RefGuideLink", "Condensed"]], 
+            Cell[
+             StyleData["RefGuideLink", "Printout"], 
+             FontVariations -> {"Underline" -> False}, FontColor -> 
+             GrayLevel[0]]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["GettingStartedLink"], StyleMenuListing -> None, 
+             ButtonStyleMenuListing -> Automatic, 
+             FontVariations -> {"Underline" -> True}, FontColor -> 
+             RGBColor[0, 0, 1], 
+             ButtonBoxOptions -> {
+              Active -> True, Appearance -> {Automatic, None}, 
+               ButtonFunction :> (FrontEndExecute[{
+                  FrontEnd`HelpBrowserLookup["GettingStarted", #]}]& )}], 
+            Cell[
+             StyleData["GettingStartedLink", "Presentation"]], 
+            Cell[
+             StyleData["GettingStartedLink", "Condensed"]], 
+            Cell[
+             StyleData["GettingStartedLink", "Printout"], 
+             FontVariations -> {"Underline" -> False}, FontColor -> 
+             GrayLevel[0]]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["OtherInformationLink"], StyleMenuListing -> None, 
+             ButtonStyleMenuListing -> Automatic, 
+             FontVariations -> {"Underline" -> True}, FontColor -> 
+             RGBColor[0, 0, 1], 
+             ButtonBoxOptions -> {
+              Active -> True, Appearance -> {Automatic, None}, 
+               ButtonFunction :> (FrontEndExecute[{
+                  FrontEnd`HelpBrowserLookup["OtherInformation", #]}]& )}], 
+            Cell[
+             StyleData["OtherInformationLink", "Presentation"]], 
+            Cell[
+             StyleData["OtherInformationLink", "Condensed"]], 
+            Cell[
+             StyleData["OtherInformationLink", "Printout"], 
+             FontVariations -> {"Underline" -> False}, FontColor -> 
+             GrayLevel[0]]}, Closed]]}, Closed]], 
+      Cell[
+       CellGroupData[{
+         Cell["Placeholder Styles", "Section"], 
+         Cell[
+         "The cells below define styles useful for making placeholder objects \
+in palette templates.", "Text"], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["Placeholder"], Editable -> False, Selectable -> False,
+              StyleBoxAutoDelete -> True, Placeholder -> True, 
+             StyleMenuListing -> None], 
+            Cell[
+             StyleData["Placeholder", "Presentation"]], 
+            Cell[
+             StyleData["Placeholder", "Condensed"]], 
+            Cell[
+             StyleData["Placeholder", "Printout"]]}, Closed]], 
+         Cell[
+          CellGroupData[{
+            Cell[
+             StyleData["SelectionPlaceholder"], Editable -> False, Selectable -> 
+             False, StyleBoxAutoDelete -> True, Placeholder -> Primary, 
+             StyleMenuListing -> None, DrawHighlighted -> True], 
+            Cell[
+             StyleData["SelectionPlaceholder", "Presentation"]], 
+            Cell[
+             StyleData["SelectionPlaceholder", "Condensed"]], 
+            Cell[
+             StyleData["SelectionPlaceholder", "Printout"]]}, Closed]]}, 
+        Closed]], 
+      Cell[
+       CellGroupData[{
+         Cell["FormatType Styles", "Section"], 
+         Cell[
+         "The cells below define styles that are mixed in with the styles of \
+most cells.  If a cell's FormatType matches the name of one of the styles \
+defined below, then that style is applied between the cell's style and its \
+own options.", "Text"], 
+         Cell[
+          StyleData["CellExpression"], PageWidth -> Infinity, 
+          CellMargins -> {{6, Inherited}, {Inherited, Inherited}}, 
+          ShowCellLabel -> False, ShowSpecialCharacters -> False, 
+          AllowInlineCells -> False, AutoItalicWords -> {}, StyleMenuListing -> 
+          None, FontFamily -> "Courier", Background -> GrayLevel[1]], 
+         Cell[
+          StyleData["InputForm"], AllowInlineCells -> False, StyleMenuListing -> 
+          None, FontFamily -> "Courier"], 
+         Cell[
+          StyleData["OutputForm"], PageWidth -> Infinity, TextAlignment -> 
+          Left, LineSpacing -> {1, -5}, StyleMenuListing -> None, FontFamily -> 
+          "Courier"], 
+         Cell[
+          StyleData["StandardForm"], LineSpacing -> {1.25, 0}, 
+          StyleMenuListing -> None, FontFamily -> "Courier"], 
+         Cell[
+          StyleData["TraditionalForm"], LineSpacing -> {1.25, 0}, 
+          SingleLetterItalics -> True, TraditionalFunctionNotation -> True, 
+          DelimiterMatching -> None, StyleMenuListing -> None], 
+         Cell[
+         "The style defined below is mixed in to any cell that is in an \
+inline cell within another.", "Text"], 
+         Cell[
+          StyleData["InlineCell"], TextAlignment -> Left, ScriptLevel -> 1, 
+          StyleMenuListing -> None], 
+         Cell[
+          StyleData["InlineCellEditing"], StyleMenuListing -> None, 
+          Background -> RGBColor[1, 0.749996, 0.8]]}, Closed]]}, Open]]}, 
+  Visible -> False, FrontEndVersion -> 
+  "8.0 for Mac OS X x86 (32-bit) (November 24, 2010)", StyleDefinitions -> 
+  "Default.nb"]
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[557, 20, 169, 8, 30, "Input"],
+Cell[729, 30, 267, 8, 102, "Input"],
+Cell[999, 40, 506, 18, 55, "Input"],
+Cell[1508, 60, 529, 19, 55, "Input",
+ PageBreakAbove->True],
+Cell[2040, 81, 94, 3, 30, "Input"],
+Cell[2137, 86, 90, 3, 30, "Input"],
+Cell[2230, 91, 96, 3, 30, "Input"],
+Cell[2329, 96, 118, 4, 30, "Input"],
+Cell[2450, 102, 1357, 40, 77, "Input"],
+Cell[3810, 144, 1847, 50, 77, "Input"],
+Cell[CellGroupData[{
+Cell[5682, 198, 491, 10, 30, "Input"],
+Cell[6176, 210, 14420, 244, 591, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

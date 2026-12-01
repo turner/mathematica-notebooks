@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SuperEllipsoid.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">SuperEllipsoid.nb</p>
+<pre class="in"><code>This is a superellipsoid: a1 = x-half-axis, a2 = y-half-axis, a3 = z-half-axis,</code></pre>
+<pre class="in"><code>ox = -32;</code></pre>
+<pre class="in"><code>oy = -32;</code></pre>
+<pre class="in"><code>oz = 0;</code></pre>
+<pre class="in"><code>dx = 1/Sqrt[2];</code></pre>
+<pre class="in"><code>dy = 1/Sqrt[2];</code></pre>
+<pre class="in"><code>dz = 0;</code></pre>
+<pre class="in"><code>x = ox + dx*t;</code></pre>
+<pre class="in"><code>y = oy + dy*t;</code></pre>
+<pre class="in"><code>z = oz + dz*t;</code></pre>
+<pre class="in"><code>e1 = 1;</code></pre>
+<pre class="in"><code>e2 = 1;</code></pre>
+<pre class="in"><code>a1 = 4;</code></pre>
+<pre class="in"><code>a2 = 4;</code></pre>
+<pre class="in"><code>a3 = 8;</code></pre>
+<pre class="in"><code>superellipsoid = Power[Power[x/a1, 2/e2] + Power[y/a2, 2/e2],e2/e1] + Power[z/a3, 2/e1] - 1.0</code></pre>
+<pre class="out">                t    2
+      (-32 + -------)
+             Sqrt[2]
+-1. + ----------------
+             8</pre>
+<pre class="in"><code>Plot[superellipsoid, {t, 20, 60}]</code></pre>
+<figure id="f01"><img src="../figures/superellipsoid-2-01.svg" alt="Figure 1"></figure>
+<pre class="out">-Graphics-</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

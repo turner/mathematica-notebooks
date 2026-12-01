@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>foo.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">foo.nb</p>
+
+<pre class="in"><code>Quantized[x_, buckets_] :=
+Module[{n}, 
+  n = IntegerPart[x * buckets];
+  Return[n / buckets]
+]</code></pre>
+<pre class="in"><code>xLo = 0;</code></pre>
+<pre class="in"><code>xHi = 1;</code></pre>
+<pre class="in"><code>yHi = 1;</code></pre>
+<pre class="in"><code>yLo = 0;</code></pre>
+<pre class="in"><code>quantize = Plot[Quantized[x, 4.0], {x, xLo, xHi}, PlotStyle -&gt; {{Thickness[.005], RGBColor[.9, .0, .0]}}, PlotRange -&gt; {{xLo, xHi}, {yLo, yHi}}, Axes -&gt; {True, False}, AspectRatio -&gt; 1 / (xHi - xLo), AxesOrigin -&gt; {0., 0.}, Frame -&gt; True, FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Blah&quot;</span>, <span class="str">&quot;&quot;</span>}, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="message">Plot::exclul: &quot;{Sin[π\\ Re[rate\\ x]] - 0, Sin[π\\ Im[rate\\ x]] - 0} must be a list of equalities or real-valued functions. »&quot;</pre>
+<pre class="in"><code>Show[quantize, DisplayFunction :&gt; $DisplayFunction]</code></pre>
+<p class="lost">Figure not recovered: the saved plot is empty</p>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SuperToroid</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">SuperToroid</p>
+<pre class="in"><code>ox = -50;</code></pre>
+<pre class="in"><code>oy = -50;</code></pre>
+<pre class="in"><code>oz = 0;</code></pre>
+<pre class="in"><code>dx = 1/Sqrt[2];</code></pre>
+<pre class="in"><code>dy = 1/Sqrt[2];</code></pre>
+<pre class="in"><code>dz = 0;</code></pre>
+<pre class="in"><code>x = ox + dx*t;</code></pre>
+<pre class="in"><code>y = oy + dy*t;</code></pre>
+<pre class="in"><code>z = oz + dz*t;</code></pre>
+<pre class="in"><code>e1 = 1;</code></pre>
+<pre class="in"><code>e2 = 1;</code></pre>
+<pre class="in"><code>R = 16;</code></pre>
+<pre class="in"><code>a1 = 4;</code></pre>
+<pre class="in"><code>a2 = 4;</code></pre>
+<pre class="in"><code>a3 = 2;</code></pre>
+<pre class="in"><code>a4 = R/Sqrt[a1*a1 + a2*a2];</code></pre>
+<pre class="in"><code>supertoroid = Power[Power[Power[x/a1, 2/e2] + Power[y/a2, 2/e2],e2/2] - a4, 2/e1] + Power[z/a3, 2/e1] - 1</code></pre>
+<pre class="out">                         t
+                -50 + -------
+        -4            Sqrt[2] 2
+-1 + (------- + -------------)
+      Sqrt[2]     2 Sqrt[2]</pre>
+<pre class="in"><code>Plot[supertoroid, {t, 0,100}]</code></pre>
+<figure id="f01"><img src="../figures/supertoroid-01.svg" alt="Figure 1"></figure>
+<pre class="out">-Graphics-</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loop2D.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Loop2D.nb</p>
+<pre class="in"><code>&lt;&lt;Statistics`DescriptiveStatistics`</code></pre>
+<pre class="in"><code>&lt;&lt;DiscreteMath`Permutations`</code></pre>
+<pre class="in"><code>BasisZero[t_] := ((1.-t)*(1.-t))/2.</code></pre>
+<pre class="in"><code>BasisOne[t_] := (0.5) + t - t*t</code></pre>
+<pre class="in"><code>BasisTwo[t_] := (t*t)/2.</code></pre>
+<pre class="in"><code>theSize = 64;</code></pre>
+<pre class="in"><code>SeedRandom[12345]</code></pre>
+<pre class="in"><code>PermutedIndexArray = RandomPermutation[theSize];</code></pre>
+<pre class="in"><code>xGradient = Table[Sqrt[i], {theSize}];</code></pre>
+<pre class="in"><code>yGradient = Table[Sqrt[i], {theSize}];</code></pre>
+<pre class="in"><code>InitGradientTable[] := 
+Module[{theta},
+	For[i=1, i &lt;= theSize, i++, 
+		theta = 2. * Pi * Random[Real, {-1., 1.}];
+		Part[xGradient, i] = Cos[theta];
+		Part[yGradient, i] = Sin[theta];
+	];
+]</code></pre>
+<pre class="in"><code>MyModulo[m_Integer] := Mod[m, theSize] + 1</code></pre>
+<pre class="in"><code>PermutedIndex[p_Integer] := PermutedIndexArray[[ MyModulo[p] ]]</code></pre>
+<pre class="in"><code>Grad[g_Integer] := GradientArray[[ PermutedIndex[g] ]]</code></pre>
+<pre class="in"><code>Noise2D[x_Real, y_Real] := 
+Module[{ basisX, basisY },
+
+	basisX = { 0., 0., 0. };
+	Part[basisX, 1] = BasisZero[ (x + .5) - Round[x] ];
+	Part[basisX, 2] =  BasisOne[ (x + .5) - Round[x] ];
+	Part[basisX, 3] =  BasisTwo[ (x + .5) - Round[x] ];
+	
+	basisY = { 0., 0., 0. };
+	Part[basisY, 1] = BasisZero[ (y + .5) - Round[y] ];
+	Part[basisY, 2] =  BasisOne[ (y + .5) - Round[y] ];
+	Part[basisY, 3] =  BasisTwo[ (y + .5) - Round[y] ];
+	
+	Return[ 
+		Sum[
+			Part[basisx, i+2]*Part[basisy, j+2]*Grad[ Round[x] + i,  Round[y] + j], 
+			{i, -1, 1}, {j, -1, 1}
+		] 
+	]
+]</code></pre>
+<pre class="in"><code>low = 0.; high = 25.;</code></pre>
+<pre class="in"><code>units[xmin_, xmax_] := Range[Floor[xmin], Floor[xmax], 1]</code></pre>
+<pre class="in"><code>noiseArray = Table[{i, (Grad[ Round[i] ] + 1.)/2.}, {i, low, high}];</code></pre>
+<pre class="in"><code>theGradient = ListPlot[noiseArray,
+PlotStyle-&gt;{ RGBColor[0.2824, 0.2392, 0.5451] },
+PlotRange-&gt;{{low, high}, {0., 1.}},
+GridLines-&gt;{units, None},
+Axes-&gt;{True, True},
+AxesOrigin-&gt;{0., .5},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Gradient[x]&quot;</span>, <span class="str">&quot;&quot;</span> }
+];</code></pre>
+<figure id="f01"><img src="../figures/loop2d-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>theNoise = Plot[(Noise[x]+1.)/2.,
+{x, low, high},
+PlotStyle-&gt;{ RGBColor[0.0400, 0.7900, 0.1700] },
+PlotRange-&gt;{{low, high}, {0., 1.}},
+GridLines-&gt;{units, None},
+Axes-&gt;{True, True},
+AxesOrigin-&gt;{0., .5},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Noise[x]&quot;</span>, <span class="str">&quot;&quot;</span> }
+];</code></pre>
+<figure id="f02"><img src="../figures/loop2d-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>lowBias = Plot[Bias[(Noise[x]+1.)/2., .25],
+{x, low, high},
+PlotStyle-&gt;{ RGBColor[0.8900, 0.1800, 0.1900] },
+PlotRange-&gt;{{low, high}, {0., 1.}},
+GridLines-&gt;{units, None},
+Axes-&gt;{True, True},
+AxesOrigin-&gt;{0., .5},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;low bias&quot;</span>, <span class="str">&quot;&quot;</span> }
+];</code></pre>
+<figure id="f03"><img src="../figures/loop2d-03.svg" alt="Figure 3"></figure>
+<pre class="in"><code>highBias = Plot[Bias[(Noise[x]+1.)/2., .75],
+{x, low, high},
+PlotStyle-&gt;{ RGBColor[0.0980, 0.0980, 0.4392] },
+PlotRange-&gt;{{low, high}, {0., 1.}},
+GridLines-&gt;{units, None},
+Axes-&gt;{True, True},
+AxesOrigin-&gt;{0., .5},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;high bias&quot;</span>, <span class="str">&quot;&quot;</span> }
+];</code></pre>
+<figure id="f04"><img src="../figures/loop2d-04.svg" alt="Figure 4"></figure>
+<pre class="in"><code>lowGain = Plot[Gain[(Noise[x]+1.)/2., .25],
+{x, low, high},
+PlotStyle-&gt;{ RGBColor[0.8900, 0.1800, 0.1900] },
+PlotRange-&gt;{{low, high}, {0., 1.}},
+GridLines-&gt;{units, None},
+Axes-&gt;{True, True},
+AxesOrigin-&gt;{0., .5},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;low gain&quot;</span>, <span class="str">&quot;&quot;</span> }
+];</code></pre>
+<figure id="f05"><img src="../figures/loop2d-05.svg" alt="Figure 5"></figure>
+<pre class="in"><code>highGain = Plot[Gain[(Noise[x]+1.)/2., .75],
+{x, low, high},
+PlotStyle-&gt;{ RGBColor[0.0980, 0.0980, 0.4392] },
+PlotRange-&gt;{{low, high}, {0., 1.}},
+GridLines-&gt;{units, None},
+Axes-&gt;{True, True},
+AxesOrigin-&gt;{0., .5},
+Frame-&gt;True,
+FrameLabel-&gt;{<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;high gain&quot;</span>, <span class="str">&quot;&quot;</span> }
+];</code></pre>
+<figure id="f06"><img src="../figures/loop2d-06.svg" alt="Figure 6"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

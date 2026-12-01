@@ -1,0 +1,108 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='%s' *)
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       131,          6]
+NotebookDataLength[      2339,        101]
+NotebookOptionsPosition[      1547,         68]
+NotebookOutlinePosition[      2042,         89]
+CellTagsIndexPosition[      1999,         86]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["Off[General::spell]", "Input",
+ FontSize->18],
+
+Cell["projecting one vector onto another.", "Text",
+ PageBreakAbove->True,
+ TextAlignment->Center,
+ FontFamily->"2Stone Sans",
+ FontSize->18,
+ FontSlant->"Italic"],
+
+Cell["XAxis = {1., 0., 0.};", "Input",
+ FontSize->18],
+
+Cell["U = { 0., 0., 8. };", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell["A = { 1., 1., 1. };", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell["PofA = ((A.U)/(U.U))*U", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0.`", ",", "0.`", ",", "1.`"}], "}"}]], "Output",
+ CellChangeTimes->{3.5057459704494343`*^9},
+ AspectRatioFixed->False,
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["QofA = A - PofA", "Input",
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"1.`", ",", "1.`", ",", "0.`"}], "}"}]], "Output",
+ CellChangeTimes->{3.505745970475346*^9},
+ AspectRatioFixed->False,
+ FontSize->18]
+}, Open  ]]
+},
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{740, 752},
+WindowMargins->{{68, Automatic}, {Automatic, 44}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[531, 19, 51, 1, 33, "Input"],
+Cell[585, 22, 163, 5, 35, "Text",
+ PageBreakAbove->True],
+Cell[751, 29, 53, 1, 33, "Input"],
+Cell[807, 32, 77, 2, 33, "Input"],
+Cell[887, 36, 77, 2, 33, "Input"],
+Cell[CellGroupData[{
+Cell[989, 42, 80, 2, 33, "Input"],
+Cell[1072, 46, 174, 5, 33, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1283, 56, 73, 2, 33, "Input"],
+Cell[1359, 60, 172, 5, 33, "Output"]
+}, Open  ]]
+}
+]
+*)
+

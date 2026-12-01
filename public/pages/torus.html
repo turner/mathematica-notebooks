@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Torus</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Torus</p>
+<h2>The uv parameterization for a torus.</h2>
+<pre class="in"><code>theta = u * thetamax
+(*
+;[o]
+theta = u thetamax</code></pre>
+<pre class="out">thetamax u</pre>
+<pre class="in"><code>phi = phimin + v * (phimax - phimin)
+(*
+;[o]
+phi = phimin + v (phimax - phimin)</code></pre>
+<pre class="out">phimin + (phimax - phimin) v</pre>
+<pre class="in"><code>r = minorradius * Cos[phi]
+(*
+;[o]
+r = minorradius Cos[phi]</code></pre>
+<pre class="out">minorradius Cos[phimin + (phimax - phimin) v]</pre>
+<pre class="in"><code>x = (majorradius+r) * Cos[theta]
+(*
+;[o]
+x = (majorradius + r) Cos[theta]</code></pre>
+<pre class="out">Cos[thetamax u] (majorradius + minorradius Cos[phimin + (phimax - phimin) v])</pre>
+<pre class="in"><code>y = (majorradius+r) * Sin[theta]
+(*
+;[o]
+y = (majorradius + r) Sin[theta]</code></pre>
+<pre class="out">(majorradius + minorradius Cos[phimin + (phimax - phimin) v]) Sin[thetamax u]</pre>
+<pre class="in"><code>z = minorradius * Sin[phi]
+(*
+;[o]
+z = minorradius Sin[phi]</code></pre>
+<pre class="out">minorradius Sin[phimin + (phimax - phimin) v]</pre>
+<pre class="in"><code>P = { x, y, z }
+(*
+;[o]
+P = {x, y, z}</code></pre>
+<pre class="out">{Cos[thetamax u] (majorradius + minorradius Cos[phimin + (phimax - phimin) v]), 
+ 
+  (majorradius + minorradius Cos[phimin + (phimax - phimin) v]) Sin[thetamax u], minorradius Sin[phimin + (phimax - phimin) v]}</pre>
+<h2>The partial derivatives.</h2>
+<h2>Partial P wrt u.</h2>
+<pre class="in"><code>dPdu = D[P, u]</code></pre>
+<pre class="out">{-(thetamax (majorradius + minorradius Cos[phimin + (phimax - phimin) v]) Sin[thetamax u]), 
+ 
+  thetamax Cos[thetamax u] (majorradius + minorradius Cos[phimin + (phimax - phimin) v]), 0}</pre>
+<h2>Partial P wrt v.</h2>
+<pre class="in"><code>dPdv = D[P, v]</code></pre>
+<pre class="message">General::spell1: Possible spelling error: new symbol name &quot;dPdv&quot; is similar to existing symbol &quot;dPdu&quot;.</pre>
+<pre class="out">{-(minorradius (phimax - phimin) Cos[thetamax u] Sin[phimin + (phimax - phimin) v]), 
+ 
+  -(minorradius (phimax - phimin) Sin[thetamax u] Sin[phimin + (phimax - phimin) v]), 
+ 
+  minorradius (phimax - phimin) Cos[phimin + (phimax - phimin) v]}</pre>
+<h2>SurfaceNormal</h2>
+<pre class="in"><code>SurfaceNormal = Cross[dPdu, dPdv]</code></pre>
+<pre class="out">Cross[{-(thetamax (majorradius + minorradius Cos[phimin + (phimax - phimin) v]) Sin[thetamax u]), 
+ 
+   thetamax Cos[thetamax u] (majorradius + minorradius Cos[phimin + (phimax - phimin) v]), 0}, 
+ 
+  {-(minorradius (phimax - phimin) Cos[thetamax u] Sin[phimin + (phimax - phimin) v]), 
+ 
+   -(minorradius (phimax - phimin) Sin[thetamax u] Sin[phimin + (phimax - phimin) v]), 
+ 
+   minorradius (phimax - phimin) Cos[phimin + (phimax - phimin) v]}]</pre>
+<h2>Generate C code.</h2>
+<pre class="in"><code>CForm[dPdv]
+(*
+;[o]
+dPdv</code></pre>
+<pre class="out">List(-(minorradius*(phimax - phimin)*Cos(thetamax*u)*Sin(phimin + (phimax - phimin)*v)),
+   -(minorradius*(phimax - phimin)*Sin(thetamax*u)*Sin(phimin + (phimax - phimin)*v)),
+   minorradius*(phimax - phimin)*Cos(phimin + (phimax - phimin)*v))</pre>
+<pre class="in"><code>CForm[dPdu]
+(*
+;[o]
+dPdu</code></pre>
+<pre class="out">List(-(thetamax*(majorradius + minorradius*Cos(phimin + (phimax - phimin)*v))*Sin(thetamax*u)),
+   thetamax*Cos(thetamax*u)*(majorradius + minorradius*Cos(phimin + (phimax - phimin)*v)),0)</pre>
+<pre class="in"><code>CForm[SurfaceNormal]
+(*
+;[o]
+SurfaceNormal</code></pre>
+<pre class="out">Cross(List(-(thetamax*(majorradius + minorradius*Cos(phimin + (phimax - phimin)*v))*Sin(thetamax*u)),
+    thetamax*Cos(thetamax*u)*(majorradius + minorradius*Cos(phimin + (phimax - phimin)*v)),0),
+   List(-(minorradius*(phimax - phimin)*Cos(thetamax*u)*Sin(phimin + (phimax - phimin)*v)),
+    -(minorradius*(phimax - phimin)*Sin(thetamax*u)*Sin(phimin + (phimax - phimin)*v)),
+    minorradius*(phimax - phimin)*Cos(phimin + (phimax - phimin)*v)))</pre>
+<h2>Various renderings</h2>
+<h3>Set variables.</h3>
+<pre class="in"><code>majorradius=25
+(*
+;[o]
+majorradius = 25</code></pre>
+<pre class="out">25</pre>
+<pre class="in"><code>minorradius=15</code></pre>
+<pre class="out">15</pre>
+<pre class="in"><code>phimin=0
+(*
+;[o]
+phimin = 0</code></pre>
+<pre class="out">0</pre>
+<pre class="in"><code>phimax=2Pi
+(*
+;[o]
+phimax = 2 Pi</code></pre>
+<pre class="out">2 Pi</pre>
+<pre class="in"><code>thetamax=2Pi
+(*
+;[o]
+thetamax = 2 Pi</code></pre>
+<pre class="out">2 Pi</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f01"><img src="../figures/torus-01.svg" alt="Figure 1"></figure>
+<h3>Set variables.</h3>
+<pre class="in"><code>phimin=0</code></pre>
+<pre class="out">0</pre>
+<pre class="in"><code>phimax=Pi</code></pre>
+<pre class="out">Pi</pre>
+<pre class="in"><code>thetamax=1.75Pi</code></pre>
+<pre class="out">1.75 Pi</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f02"><img src="../figures/torus-02.svg" alt="Figure 2"></figure>
+<h3>Set variables.</h3>
+<pre class="in"><code>phimin=Pi/2</code></pre>
+<pre class="out">Pi
+--
+2</pre>
+<pre class="in"><code>phimax=3*Pi/2</code></pre>
+<pre class="out">3 Pi
+----
+ 2</pre>
+<pre class="in"><code>thetamax=1.75Pi</code></pre>
+<pre class="out">1.75 Pi</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f03"><img src="../figures/torus-03.svg" alt="Figure 3"></figure>
+<h3>Set variables.</h3>
+<pre class="in"><code>phimin=-Pi/2</code></pre>
+<pre class="out">-Pi
+---
+ 2</pre>
+<pre class="in"><code>phimax=Pi/2</code></pre>
+<pre class="out">Pi
+--
+2</pre>
+<pre class="in"><code>thetamax=1.75Pi</code></pre>
+<pre class="out">1.75 Pi</pre>
+<pre class="in"><code>ParametricPlot3D[{x, y, z}, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{20, 10}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f04"><img src="../figures/torus-04.svg" alt="Figure 4"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

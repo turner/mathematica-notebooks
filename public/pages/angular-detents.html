@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Angular Detents.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Angular Detents.nb</p>
+<pre class="in"><code>dmin = 2.5;</code></pre>
+<pre class="in"><code>dmax = 5.;</code></pre>
+<pre class="in"><code>TransferFunction[d_] := 0. /; d &lt;= dmin</code></pre>
+<pre class="in"><code>TransferFunction[d_] := (d - dmin)/(dmax - dmin) /; dmin &lt; d &amp;&amp; d &lt;= dmax</code></pre>
+<pre class="in"><code>TransferFunction[d_] := 1. /; dmax &lt; d</code></pre>
+<pre class="in"><code>Weight[w_] := TransferFunction[w]</code></pre>
+<pre class="in"><code>a = 45.;</code></pre>
+<pre class="in"><code>Plot[Weight[Abs[a - b]] b, {b, 0., 60.}, Frame -&gt; True, PlotRange -&gt; All]</code></pre>
+<figure id="f01"><img src="../figures/angular-detents-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>Plot[(1.-Weight[Abs[a - b]]) a, {b, 0., 60.}, Frame -&gt; True, PlotRange -&gt; All]</code></pre>
+<figure id="f02"><img src="../figures/angular-detents-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>Plot[Weight[Abs[a - b]] (b - a) + a, {b, 0., 60.}, Frame -&gt; True, PlotRange -&gt; All]</code></pre>
+<figure id="f03"><img src="../figures/angular-detents-03.svg" alt="Figure 3"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

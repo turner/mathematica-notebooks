@@ -1,0 +1,78 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='%s' *)
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       131,          6]
+NotebookDataLength[      1601,         71]
+NotebookOptionsPosition[      1044,         47]
+NotebookOutlinePosition[      1538,         68]
+CellTagsIndexPosition[      1495,         65]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["\<\
+x = Power[Cos[t], Ns]Cos[p]Sin[t];
+\
+\>", "Input",
+ FontSize->18],
+
+Cell["\<\
+y = Power[Cos[t], Ns]Sin[p]Sin[t];
+\
+\>", "Input",
+ FontSize->18],
+
+Cell["z = Power[Cos[t], Ns]Cos[t];", "Input",
+ FontSize->18],
+
+Cell["Ns = 1;", "Input",
+ FontSize->18],
+
+Cell["\<\
+ParametricPlot3D[ { x, y, z}, {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel->{ \"x axis\", \"y axis\", \"z axis\" },
+AspectRatio->Automatic,
+Boxed->False,
+FaceGrids->{{0, 0, -1}},
+ViewPoint->{-2.696, -2.038, 0.177}];\
+\>", "Input",
+ FontSize->18]
+},
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{1440, 852},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[531, 19, 75, 4, 52, "Input"],
+Cell[609, 25, 75, 4, 52, "Input"],
+Cell[687, 31, 60, 1, 33, "Input"],
+Cell[750, 34, 39, 1, 33, "Input"],
+Cell[792, 37, 248, 8, 128, "Input"]
+}
+]
+*)
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>quadratic equation notes.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">quadratic equation notes.nb</p>
+<pre class="in"><code>ox + t*dx == x</code></pre>
+<pre class="out">ox + dx t == x</pre>
+<pre class="in"><code>oy + t*dy == y</code></pre>
+<pre class="out">oy + dy t == y</pre>
+<pre class="in"><code>oz + t*dz == z</code></pre>
+<pre class="out">oz + dz t == z</pre>
+<pre class="in"><code>(x - cx)^2 + (y - cy)^2 + (z - cz)^2 == radius</code></pre>
+<pre class="out">         2            2            2
+(-cx + x)  + (-cy + y)  + (-cz + z)  == radius</pre>
+<pre class="in"><code>(ox + t*dx - cx)^2 + (oy + t*0 - cy)^2 + (oz + t*0 - cz)^2 == radius</code></pre>
+<pre class="out">          2             2                    2
+(-cy + oy)  + (-cz + oz)  + (-cx + ox + dx t)  == radius</pre>
+<pre class="in"><code>Solve[%, t]</code></pre>
+<pre class="out">                                             2
+          -2 cx + 2 ox         (-2 cx + 2 ox)
+{{t -&gt; (-(------------) + Sqrt[--------------- - 
+               dx                      2
+                                     dx
+ 
+              2     2     2               2               2               2
+         4 (cx  + cy  + cz  - 2 cx ox + ox  - 2 cy oy + oy  - 2 cz oz + oz  - radius)
+         ----------------------------------------------------------------------------]) / 
+                                               2
+                                             dx
+ 
+                                                     2
+                  -2 cx + 2 ox         (-2 cx + 2 ox)
+     2}, {t -&gt; (-(------------) - Sqrt[--------------- - 
+                       dx                      2
+                                             dx
+ 
+              2     2     2               2               2               2
+         4 (cx  + cy  + cz  - 2 cx ox + ox  - 2 cy oy + oy  - 2 cz oz + oz  - radius)
+         ----------------------------------------------------------------------------]) / 
+                                               2
+                                             dx
+ 
+     2}}</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

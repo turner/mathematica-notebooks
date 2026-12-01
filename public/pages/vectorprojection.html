@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VectorProjection.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">VectorProjection.nb</p>
+<pre class="in"><code>Off[General::spell]</code></pre>
+<p class="text">projecting one vector onto another.</p>
+<pre class="in"><code>XAxis = {1., 0., 0.};</code></pre>
+<pre class="in"><code>U = { 0., 0., 8. };</code></pre>
+<pre class="in"><code>A = { 1., 1., 1. };</code></pre>
+<pre class="in"><code>PofA = ((A.U)/(U.U))*U</code></pre>
+<div class="out">{0., 0., 1.}</div>
+<pre class="in"><code>QofA = A - PofA</code></pre>
+<div class="out">{1., 1., 0.}</div>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

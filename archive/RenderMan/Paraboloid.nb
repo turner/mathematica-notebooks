@@ -1,0 +1,337 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='%s' *)
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       131,          6]
+NotebookDataLength[     11293,        330]
+NotebookOptionsPosition[      9643,        269]
+NotebookOutlinePosition[     10188,        292]
+CellTagsIndexPosition[     10145,        289]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"theta", " ", "=", " ", 
+   RowBox[{"u", " ", "*", " ", "thetaMax"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.56011653306548*^9, 3.5601165431297626`*^9}, 
+   3.560156142212317*^9, 3.560187814722638*^9, {3.560187863885538*^9, 
+   3.560187864445469*^9}, 3.560188005232821*^9, 3.560188079195409*^9},
+ FontSize->24],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"z", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"v", " ", "*", " ", 
+     RowBox[{"(", 
+      RowBox[{"zMax", " ", "-", " ", "zMin"}], ")"}]}], " ", "+", " ", 
+    "zMin"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.560116610746087*^9, 3.5601166280373774`*^9}, 
+   3.560156141469266*^9, {3.560162892266735*^9, 3.560162894945424*^9}, {
+   3.5601878201287537`*^9, 3.560187827086952*^9}, {3.56018786908174*^9, 
+   3.560187871533599*^9}, 3.560188007214077*^9, {3.560188080579178*^9, 
+   3.5601880829931993`*^9}},
+ FontSize->24],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"r", " ", "=", " ", 
+   RowBox[{"rMax", " ", "*", " ", 
+    RowBox[{"Sqrt", "[", 
+     RowBox[{"z", "/", "zMax"}], "]"}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.560116659356265*^9, 3.560116676434454*^9}, {
+   3.560117392008708*^9, 3.56011739747392*^9}, 3.560156140260715*^9, {
+   3.5601878321037617`*^9, 3.560187835407605*^9}, {3.560188083929964*^9, 
+   3.5601880857138033`*^9}},
+ FontSize->24],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"x", " ", "=", " ", 
+   RowBox[{"r", " ", "*", " ", 
+    RowBox[{"Cos", "[", "theta", "]"}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.56011670596439*^9, 3.560116722351376*^9}, 
+   3.560156136503509*^9},
+ FontSize->24],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"y", " ", "=", " ", 
+   RowBox[{"r", " ", "*", " ", 
+    RowBox[{"Sin", "[", "theta", "]"}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.56011670596439*^9, 3.560116742405876*^9}, 
+   3.560156137724757*^9},
+ FontSize->24],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"xyz", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", " ", "y", ",", " ", "z"}], "}"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.5601169558742933`*^9, 3.5601169636966887`*^9}, {
+   3.560117127106819*^9, 3.560117138726864*^9}, {3.560157350898281*^9, 
+   3.560157352488502*^9}, {3.5601616472857313`*^9, 3.560161648121954*^9}, 
+   3.5601879312546463`*^9},
+ FontSize->18],
+
+Cell["dPdu = D[xyz, u];", "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.560116984440987*^9, 3.5601169849176607`*^9}, 
+   3.560157435169037*^9, 3.560161285275579*^9, {3.560187883547007*^9, 
+   3.560187885666349*^9}, 3.560187932367675*^9, 3.560188010587761*^9},
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell["dPdv = D[xyz, v];", "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.560116984440987*^9, 3.5601169849176607`*^9}, 
+   3.560157435169037*^9, {3.560161288899268*^9, 3.560161296426865*^9}, {
+   3.5601878895143213`*^9, 3.560187890210113*^9}, 3.560187933607552*^9, 
+   3.5601880126267443`*^9},
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"CForm", "[", "xyz", "]"}]], "Input",
+ CellChangeTimes->{{3.5601613277836637`*^9, 3.5601613321314287`*^9}},
+ FontSize->18],
+
+Cell["\<\
+List(rMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Cos(thetaMax*u),rMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Sin(thetaMax*u),v*(zMax - zMin) + zMin)\
+\>", "Output",
+ CellChangeTimes->{
+  3.5601613595971537`*^9, 3.560161774139526*^9, 3.560162919963002*^9, 
+   3.560163809099182*^9, 3.560187533789867*^9, 3.560187981623673*^9, 
+   3.56018802461017*^9, {3.560188070789069*^9, 3.560188090742805*^9}},
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"CForm", "[", "dPdu", "]"}]], "Input",
+ CellChangeTimes->{{3.5601613277836637`*^9, 3.560161349746385*^9}},
+ FontSize->18],
+
+Cell["\<\
+List(-(rMax*thetaMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Sin(thetaMax*u)),rMax*thetaMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Cos(thetaMax*u),0)\
+\>", "Output",
+ CellChangeTimes->{
+  3.5601613597233467`*^9, 3.560161774221232*^9, 3.560162920033564*^9, 
+   3.560163809180894*^9, 3.5601875338823757`*^9, 3.560187981696598*^9, 
+   3.5601880247031307`*^9, {3.560188070877832*^9, 3.560188090836643*^9}},
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"CForm", "[", "dPdv", "]"}]], "Input",
+ CellChangeTimes->{{3.5601613277836637`*^9, 3.5601613553861723`*^9}},
+ FontSize->18],
+
+Cell["\<\
+List((rMax*(zMax - zMin)*Cos(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)),(rMax*(zMax - zMin)*Sin(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - \
+zMin) + zMin)/zMax)),zMax - zMin)\
+\>", "Output",
+ CellChangeTimes->{
+  3.560161359823145*^9, 3.560161774304687*^9, 3.56016292008445*^9, 
+   3.5601638093235407`*^9, 3.560187533963483*^9, 3.5601879817968187`*^9, 
+   3.560188024795842*^9, {3.560188070965556*^9, 3.560188090922668*^9}},
+ FontSize->18]
+}, Open  ]],
+
+Cell["\<\
+mat = { { m00, m01, m02, m03 }, { m10, m11, m12, m13 }, { m20, m21, m22, m23 \
+} };\
+\>", "Input",
+ CellChangeTimes->{
+  3.560157288464717*^9, {3.5601876818181868`*^9, 3.560187691838121*^9}, 
+   3.5601879400150423`*^9},
+ FontSize->18],
+
+Cell["xyz' = mat . {x, y, z, 1};", "Input",
+ CellChangeTimes->{{3.560157364571834*^9, 3.560157375389677*^9}, {
+   3.560157408461316*^9, 3.560157410789309*^9}, {3.5601617402865334`*^9, 
+   3.5601617470024843`*^9}, 3.560187937871318*^9},
+ FontSize->18],
+
+Cell["dPdu = D[xyz', u];", "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.560116984440987*^9, 3.5601169849176607`*^9}, 
+   3.560157435169037*^9, {3.560187900409772*^9, 3.5601879018255587`*^9}, 
+   3.56018793645499*^9, 3.5601880155947*^9},
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell["dPdv = D[xyz', v];", "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.560116995966943*^9, 3.560116996413*^9}, 
+   3.560157437288941*^9, {3.560187905465434*^9, 3.560187906369252*^9}, 
+   3.560187942670774*^9, 3.5601880171306953`*^9},
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"CForm", "[", 
+  RowBox[{"xyz", "'"}], "]"}]], "Input",
+ CellChangeTimes->{{3.560156016338187*^9, 3.560156042521738*^9}, 
+   3.560157443533012*^9},
+ FontSize->18],
+
+Cell["\<\
+List(m03 + m02*(v*(zMax - zMin) + zMin) + m00*rMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Cos(thetaMax*u) + m01*rMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Sin(thetaMax*u),m13 + m12*(v*(zMax - zMin) + zMin) + \
+m10*rMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u) + \
+m11*rMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Sin(thetaMax*u),
+   m23 + m22*(v*(zMax - zMin) + zMin) + m20*rMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Cos(thetaMax*u) + m21*rMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Sin(thetaMax*u))\
+\>", "Output",
+ CellChangeTimes->{{3.56015602559864*^9, 3.560156043893507*^9}, 
+   3.5601561616847353`*^9, 3.560157284693643*^9, 3.560157486871763*^9, 
+   3.5601613081545763`*^9, 3.560161360439937*^9, 3.560163810517037*^9, 
+   3.5601875346004753`*^9, 3.5601879822811327`*^9, 3.560188025108881*^9, {
+   3.560188071260846*^9, 3.56018809126222*^9}},
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"CForm", "[", "dPdu", "]"}]], "Input",
+ CellChangeTimes->{{3.560156061139879*^9, 3.560156066480918*^9}},
+ FontSize->18],
+
+Cell["\<\
+List(m01*rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u) - \
+m00*rMax*thetaMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Sin(thetaMax*u),m11*rMax*thetaMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Cos(thetaMax*u) - m10*rMax*thetaMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)*Sin(thetaMax*u),
+   m21*rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Cos(thetaMax*u) - \
+m20*rMax*thetaMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)*Sin(thetaMax*u))\
+\>", "Output",
+ CellChangeTimes->{
+  3.560156067970378*^9, 3.5601561617391987`*^9, 3.5601572847442093`*^9, 
+   3.5601574869220743`*^9, 3.560161308241763*^9, 3.56016136055732*^9, 
+   3.5601638109261436`*^9, 3.5601875346792183`*^9, 3.5601879823814793`*^9, 
+   3.5601880253618183`*^9, {3.560188071479903*^9, 3.5601880913415213`*^9}},
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"CForm", "[", "dPdv", "]"}]], "Input",
+ CellChangeTimes->{{3.560156072908498*^9, 3.560156077352467*^9}},
+ FontSize->18],
+
+Cell["\<\
+List(m02*(zMax - zMin) + (m00*rMax*(zMax - \
+zMin)*Cos(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)) + \
+(m01*rMax*(zMax - zMin)*Sin(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)),
+   m12*(zMax - zMin) + (m10*rMax*(zMax - \
+zMin)*Cos(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)) + \
+(m11*rMax*(zMax - zMin)*Sin(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)),
+   m22*(zMax - zMin) + (m20*rMax*(zMax - \
+zMin)*Cos(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + zMin)/zMax)) + \
+(m21*rMax*(zMax - zMin)*Sin(thetaMax*u))/(2.*zMax*Sqrt((v*(zMax - zMin) + \
+zMin)/zMax)))\
+\>", "Output",
+ CellChangeTimes->{
+  3.560156078414732*^9, 3.5601561617845707`*^9, 3.560157284791836*^9, 
+   3.5601574869716377`*^9, 3.5601613083575363`*^9, 3.560161360671316*^9, 
+   3.560163811017528*^9, 3.560187534763083*^9, 3.5601879824613113`*^9, 
+   3.560188025436763*^9, {3.5601880715586843`*^9, 3.5601880914298363`*^9}},
+ FontSize->18]
+}, Open  ]]
+},
+AutoGeneratedPackage->Automatic,
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{2526, 1376},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit, 64-bit Kernel) (February 23, \
+2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[531, 19, 346, 7, 39, "Input"],
+Cell[880, 28, 553, 13, 39, "Input"],
+Cell[1436, 43, 432, 10, 39, "Input"],
+Cell[1871, 55, 253, 7, 39, "Input"],
+Cell[2127, 64, 253, 7, 39, "Input"],
+Cell[2383, 73, 409, 9, 33, "Input"],
+Cell[2795, 84, 312, 6, 33, "Input",
+ InitializationCell->True],
+Cell[3110, 92, 344, 7, 33, "Input",
+ InitializationCell->True],
+Cell[CellGroupData[{
+Cell[3479, 103, 145, 3, 33, "Input"],
+Cell[3627, 108, 419, 9, 45, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4083, 122, 144, 3, 33, "Input"],
+Cell[4230, 127, 424, 9, 45, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4691, 141, 146, 3, 33, "Input"],
+Cell[4840, 146, 462, 9, 45, "Output"]
+}, Open  ]],
+Cell[5317, 158, 244, 7, 33, "Input"],
+Cell[5564, 167, 250, 4, 33, "Input"],
+Cell[5817, 173, 290, 6, 33, "Input",
+ InitializationCell->True],
+Cell[6110, 181, 288, 6, 33, "Input",
+ InitializationCell->True],
+Cell[CellGroupData[{
+Cell[6423, 191, 185, 5, 33, "Input"],
+Cell[6611, 198, 877, 15, 64, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7525, 218, 142, 3, 33, "Input"],
+Cell[7670, 223, 802, 14, 64, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8509, 242, 142, 3, 33, "Input"],
+Cell[8654, 247, 973, 19, 83, "Output"]
+}, Open  ]]
+}
+]
+*)
+

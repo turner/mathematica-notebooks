@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>orientation.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">orientation.nb</p>
+<pre class="in"><code>Off[General::<span class="str">&quot;spell&quot;</span>]</code></pre>
+<pre class="in"><code>maL = -xa/La; naL = -ya/La; kaL = fov/La;</code></pre>
+<pre class="in"><code>mbL = -xb/Lb; nbL = -yb/Lb; kbL = fov/Lb;</code></pre>
+<pre class="in"><code>mcL = -xc/Lc; ncL = -yc/Lc; kcL = fov/Lc;</code></pre>
+<pre class="in"><code>LA = 
+  Sqrt[(X - XA) (X - XA) + (Y - YA) (Y - YA) + 
+      (Z - ZA) (Z - ZA)];</code></pre>
+<pre class="in"><code>LB = 
+  Sqrt[(X - XB) (X - XB) + (Y - YB) (Y - YB) + 
+      (Z - ZB) (Z - ZB)];</code></pre>
+<pre class="in"><code>LC = 
+  Sqrt[(X - XC) (X - XC) + (Y - YC) (Y - YC) + 
+      (Z - ZC) (Z - ZC)];</code></pre>
+<pre class="in"><code>MAL = (X - XA)/LA; NAL = (Y - YA)/LA; KAL = (Z - ZA)/LA;</code></pre>
+<pre class="in"><code>MBL = (X - XB)/LB; NBL = (Y - YB)/LB; KBL = (Z - ZB)/LB;</code></pre>
+<pre class="in"><code>MCL = (X - XC)/LC; NCL = (Y - YC)/LC; KCL = (Z - ZC)/LC;</code></pre>
+<pre class="in"><code>eq0 = MAL == maL mX + naL nX + kaL kX;</code></pre>
+<pre class="in"><code>eq1 = MBL == mbL mX + nbL nX + kbL kX;</code></pre>
+<pre class="in"><code>eq2 = MCL == mcL mX + ncL nX + kcL kX;</code></pre>
+<pre class="in"><code>eq3 = NAL == maL mY + naL nY + kaL kY;</code></pre>
+<pre class="in"><code>eq4 = NBL == mbL mY + nbL nY + kbL kY;</code></pre>
+<pre class="in"><code>eq5 = NCL == mcL mY + ncL nY + kcL kY;</code></pre>
+<pre class="in"><code>eq6 = KAL == maL mZ + naL nZ + kaL kZ;</code></pre>
+<pre class="in"><code>eq7 = KBL == mbL mZ + nbL nZ + kbL kZ;</code></pre>
+<pre class="in"><code>eq8 = KCL == mcL mZ + ncL nZ + kcL kZ;</code></pre>
+<pre class="in"><code>Solve[{eq0, eq1, eq2, eq3, eq4, eq5, eq6, eq7, eq8}, {mX, mY, mZ, nX, 
+    nY, nZ, kX, kY, kZ}]</code></pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

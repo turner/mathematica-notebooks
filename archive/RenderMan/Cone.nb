@@ -1,0 +1,437 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='%s' *)
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       131,          6]
+NotebookDataLength[     13450,        430]
+NotebookOptionsPosition[     12092,        376]
+NotebookOutlinePosition[     12636,        399]
+CellTagsIndexPosition[     12593,        396]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"theta", " ", "=", " ", 
+  RowBox[{"u", " ", "*", " ", "thetaMax"}]}]], "Input",
+ CellChangeTimes->{{3.56011653306548*^9, 3.5601165431297626`*^9}},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{"thetaMax", " ", "u"}]], "Output",
+ CellChangeTimes->{3.560116544573134*^9, 3.560116593600889*^9, 
+  3.560116844574607*^9, 3.560117406072352*^9, 3.560118045238405*^9, 
+  3.560118372316106*^9, 3.5601184255675497`*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"z", " ", "=", " ", 
+  RowBox[{"v", " ", "*", " ", "height"}]}]], "Input",
+ CellChangeTimes->{{3.560116610746087*^9, 3.5601166280373774`*^9}, {
+  3.5601183069102993`*^9, 3.56011830764922*^9}},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{"height", " ", "v"}]], "Output",
+ CellChangeTimes->{3.560116629124695*^9, 3.560116844747414*^9, 
+  3.560117406194227*^9, 3.560118045305521*^9, 3.56011837802602*^9, 
+  3.56011842569199*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"x", " ", "=", " ", 
+  RowBox[{"r", " ", "*", " ", 
+   RowBox[{"(", 
+    RowBox[{"1.0", " ", "-", " ", "v"}], ")"}], " ", "*", " ", 
+   RowBox[{"Cos", "[", "theta", "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.56011670596439*^9, 3.560116722351376*^9}, {
+  3.560118348249654*^9, 3.5601183561265373`*^9}},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{"rMax", " ", 
+  RowBox[{"(", 
+   RowBox[{"1.`", "\[VeryThinSpace]", "-", "v"}], ")"}], " ", 
+  SqrtBox[
+   FractionBox[
+    RowBox[{"v", " ", 
+     RowBox[{"(", 
+      RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+  RowBox[{"Cos", "[", 
+   RowBox[{"thetaMax", " ", "u"}], "]"}]}]], "Output",
+ CellChangeTimes->{3.560116723879726*^9, 3.560116844881567*^9, 
+  3.560117406350748*^9, 3.560118045405876*^9, 3.5601183844246187`*^9, 
+  3.5601184257474003`*^9}]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"y", " ", "=", " ", 
+  RowBox[{"r", " ", "*", " ", 
+   RowBox[{"(", 
+    RowBox[{"1.0", " ", "-", " ", "v"}], ")"}], " ", "*", " ", 
+   RowBox[{"Sin", "[", "theta", "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.56011670596439*^9, 3.560116722351376*^9}, {
+  3.560118348249654*^9, 3.5601183561265373`*^9}, {3.560118402309621*^9, 
+  3.560118408379347*^9}},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{"rMax", " ", 
+  RowBox[{"(", 
+   RowBox[{"1.`", "\[VeryThinSpace]", "-", "v"}], ")"}], " ", 
+  SqrtBox[
+   FractionBox[
+    RowBox[{"v", " ", 
+     RowBox[{"(", 
+      RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+  RowBox[{"Sin", "[", 
+   RowBox[{"thetaMax", " ", "u"}], "]"}]}]], "Output",
+ CellChangeTimes->{{3.560116723879726*^9, 3.560116743672092*^9}, 
+   3.560116844956053*^9, 3.560117406434305*^9, 3.5601180454532843`*^9, {
+   3.56011840975996*^9, 3.560118425830379*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"xyz", " ", "=", " ", 
+  RowBox[{"{", 
+   RowBox[{"x", ",", " ", "y", ",", " ", "z"}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.5601169558742933`*^9, 3.5601169636966887`*^9}, {
+  3.560117127106819*^9, 3.560117138726864*^9}},
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"rMax", " ", 
+    RowBox[{"(", 
+     RowBox[{"1.`", "\[VeryThinSpace]", "-", "v"}], ")"}], " ", 
+    SqrtBox[
+     FractionBox[
+      RowBox[{"v", " ", 
+       RowBox[{"(", 
+        RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+    RowBox[{"Cos", "[", 
+     RowBox[{"thetaMax", " ", "u"}], "]"}]}], ",", 
+   RowBox[{"rMax", " ", 
+    RowBox[{"(", 
+     RowBox[{"1.`", "\[VeryThinSpace]", "-", "v"}], ")"}], " ", 
+    SqrtBox[
+     FractionBox[
+      RowBox[{"v", " ", 
+       RowBox[{"(", 
+        RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+    RowBox[{"Sin", "[", 
+     RowBox[{"thetaMax", " ", "u"}], "]"}]}], ",", 
+   RowBox[{"height", " ", "v"}]}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.560116967579266*^9, {3.560117131247972*^9, 3.560117139564869*^9}, 
+   3.5601174065303183`*^9, 3.560118045504766*^9, 3.560118425913046*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["dPdu = D[xyz, u]", "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.560116984440987*^9, 3.5601169849176607`*^9}},
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"-", "rMax"}], " ", "thetaMax", " ", 
+    RowBox[{"(", 
+     RowBox[{"1.`", "\[VeryThinSpace]", "-", "v"}], ")"}], " ", 
+    SqrtBox[
+     FractionBox[
+      RowBox[{"v", " ", 
+       RowBox[{"(", 
+        RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+    RowBox[{"Sin", "[", 
+     RowBox[{"thetaMax", " ", "u"}], "]"}]}], ",", 
+   RowBox[{"rMax", " ", "thetaMax", " ", 
+    RowBox[{"(", 
+     RowBox[{"1.`", "\[VeryThinSpace]", "-", "v"}], ")"}], " ", 
+    SqrtBox[
+     FractionBox[
+      RowBox[{"v", " ", 
+       RowBox[{"(", 
+        RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+    RowBox[{"Cos", "[", 
+     RowBox[{"thetaMax", " ", "u"}], "]"}]}], ",", "0"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.5601161995343237`*^9, 3.560116989506713*^9, 3.560117406582685*^9, {
+   3.560118044834927*^9, 3.560118045556486*^9}, 3.560118425998786*^9},
+ AspectRatioFixed->False,
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["dPdv = D[xyz, v]", "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.560116995966943*^9, 3.560116996413*^9}},
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    FractionBox[
+     RowBox[{"rMax", " ", 
+      RowBox[{"(", 
+       RowBox[{"1.`", "\[VeryThinSpace]", "-", "v"}], ")"}], " ", 
+      RowBox[{"(", 
+       RowBox[{"zMax", "-", "zMin"}], ")"}], " ", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"thetaMax", " ", "u"}], "]"}]}], 
+     RowBox[{"2", " ", "zMax", " ", 
+      SqrtBox[
+       FractionBox[
+        RowBox[{"v", " ", 
+         RowBox[{"(", 
+          RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]]}]], "-", 
+    RowBox[{"rMax", " ", 
+     SqrtBox[
+      FractionBox[
+       RowBox[{"v", " ", 
+        RowBox[{"(", 
+         RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+     RowBox[{"Cos", "[", 
+      RowBox[{"thetaMax", " ", "u"}], "]"}]}]}], ",", 
+   RowBox[{
+    FractionBox[
+     RowBox[{"rMax", " ", 
+      RowBox[{"(", 
+       RowBox[{"1.`", "\[VeryThinSpace]", "-", "v"}], ")"}], " ", 
+      RowBox[{"(", 
+       RowBox[{"zMax", "-", "zMin"}], ")"}], " ", 
+      RowBox[{"Sin", "[", 
+       RowBox[{"thetaMax", " ", "u"}], "]"}]}], 
+     RowBox[{"2", " ", "zMax", " ", 
+      SqrtBox[
+       FractionBox[
+        RowBox[{"v", " ", 
+         RowBox[{"(", 
+          RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]]}]], "-", 
+    RowBox[{"rMax", " ", 
+     SqrtBox[
+      FractionBox[
+       RowBox[{"v", " ", 
+        RowBox[{"(", 
+         RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+     RowBox[{"Sin", "[", 
+      RowBox[{"thetaMax", " ", "u"}], "]"}]}]}], ",", "height"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.560116199583125*^9, 3.56011700115117*^9, 3.560117406692404*^9, {
+   3.5601180450018597`*^9, 3.560118045612816*^9}, 3.5601184260830812`*^9},
+ AspectRatioFixed->False,
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["SurfaceNormal = Cross[dPdu, dPdv]", "Input",
+ InitializationCell->True,
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"1.`", " ", "height", " ", "rMax", " ", "thetaMax", " ", 
+     SqrtBox[
+      FractionBox[
+       RowBox[{"v", " ", 
+        RowBox[{"(", 
+         RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+     RowBox[{"Cos", "[", 
+      RowBox[{"thetaMax", " ", "u"}], "]"}]}], "-", 
+    RowBox[{"height", " ", "rMax", " ", "thetaMax", " ", "v", " ", 
+     SqrtBox[
+      FractionBox[
+       RowBox[{"v", " ", 
+        RowBox[{"(", 
+         RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+     RowBox[{"Cos", "[", 
+      RowBox[{"thetaMax", " ", "u"}], "]"}]}]}], ",", 
+   RowBox[{
+    RowBox[{"1.`", " ", "height", " ", "rMax", " ", "thetaMax", " ", 
+     SqrtBox[
+      FractionBox[
+       RowBox[{"v", " ", 
+        RowBox[{"(", 
+         RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+     RowBox[{"Sin", "[", 
+      RowBox[{"thetaMax", " ", "u"}], "]"}]}], "-", 
+    RowBox[{"height", " ", "rMax", " ", "thetaMax", " ", "v", " ", 
+     SqrtBox[
+      FractionBox[
+       RowBox[{"v", " ", 
+        RowBox[{"(", 
+         RowBox[{"zMax", "-", "zMin"}], ")"}]}], "zMax"]], " ", 
+     RowBox[{"Sin", "[", 
+      RowBox[{"thetaMax", " ", "u"}], "]"}]}]}], ",", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "0.5`"}], " ", 
+     SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", 
+     SuperscriptBox[
+      RowBox[{"Cos", "[", 
+       RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], "+", 
+    RowBox[{"2.`", " ", 
+     SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", "v", " ", 
+     SuperscriptBox[
+      RowBox[{"Cos", "[", 
+       RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], "-", 
+    RowBox[{
+     FractionBox["3", "2"], " ", 
+     SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", 
+     SuperscriptBox["v", "2"], " ", 
+     SuperscriptBox[
+      RowBox[{"Cos", "[", 
+       RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], "+", 
+    FractionBox[
+     RowBox[{"0.5`", " ", 
+      SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", "zMin", " ", 
+      SuperscriptBox[
+       RowBox[{"Cos", "[", 
+        RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], "zMax"], "-", 
+    FractionBox[
+     RowBox[{"2.`", " ", 
+      SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", "v", " ", "zMin", 
+      " ", 
+      SuperscriptBox[
+       RowBox[{"Cos", "[", 
+        RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], "zMax"], "+", 
+    FractionBox[
+     RowBox[{"3", " ", 
+      SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", 
+      SuperscriptBox["v", "2"], " ", "zMin", " ", 
+      SuperscriptBox[
+       RowBox[{"Cos", "[", 
+        RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], 
+     RowBox[{"2", " ", "zMax"}]], "-", 
+    RowBox[{"0.5`", " ", 
+     SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", 
+     SuperscriptBox[
+      RowBox[{"Sin", "[", 
+       RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], "+", 
+    RowBox[{"2.`", " ", 
+     SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", "v", " ", 
+     SuperscriptBox[
+      RowBox[{"Sin", "[", 
+       RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], "-", 
+    RowBox[{
+     FractionBox["3", "2"], " ", 
+     SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", 
+     SuperscriptBox["v", "2"], " ", 
+     SuperscriptBox[
+      RowBox[{"Sin", "[", 
+       RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], "+", 
+    FractionBox[
+     RowBox[{"0.5`", " ", 
+      SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", "zMin", " ", 
+      SuperscriptBox[
+       RowBox[{"Sin", "[", 
+        RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], "zMax"], "-", 
+    FractionBox[
+     RowBox[{"2.`", " ", 
+      SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", "v", " ", "zMin", 
+      " ", 
+      SuperscriptBox[
+       RowBox[{"Sin", "[", 
+        RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], "zMax"], "+", 
+    FractionBox[
+     RowBox[{"3", " ", 
+      SuperscriptBox["rMax", "2"], " ", "thetaMax", " ", 
+      SuperscriptBox["v", "2"], " ", "zMin", " ", 
+      SuperscriptBox[
+       RowBox[{"Sin", "[", 
+        RowBox[{"thetaMax", " ", "u"}], "]"}], "2"]}], 
+     RowBox[{"2", " ", "zMax"}]]}]}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.5601161996144943`*^9, 3.560117158128583*^9, 3.5601174068006287`*^9, {
+   3.5601180450730886`*^9, 3.5601180456534843`*^9}, 3.5601184261639767`*^9},
+ AspectRatioFixed->False,
+ FontSize->18]
+}, Open  ]]
+},
+AutoGeneratedPackage->Automatic,
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{1440, 852},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit, 64-bit Kernel) (February 23, \
+2011)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[553, 21, 185, 4, 33, "Input"],
+Cell[741, 27, 239, 4, 27, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1017, 36, 230, 5, 33, "Input"],
+Cell[1250, 43, 211, 4, 27, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1498, 52, 339, 8, 33, "Input"],
+Cell[1840, 62, 486, 13, 54, "Output"]
+}, Open  ]],
+Cell[2341, 78, 388, 9, 33, "Input"],
+Cell[2732, 89, 511, 13, 54, "Output"],
+Cell[CellGroupData[{
+Cell[3268, 106, 262, 6, 33, "Input"],
+Cell[3533, 114, 907, 26, 54, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4477, 145, 169, 4, 33, "Input",
+ InitializationCell->True],
+Cell[4649, 151, 973, 28, 70, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5659, 184, 164, 4, 33, "Input",
+ InitializationCell->True],
+Cell[5826, 190, 1744, 54, 103, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7607, 249, 118, 3, 33, "Input",
+ InitializationCell->True],
+Cell[7728, 254, 4348, 119, 70, "Output"]
+}, Open  ]]
+}
+]
+*)
+

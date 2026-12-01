@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alias Camera Settings.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Alias Camera Settings.nb</p>
+<p class="text">From Camera Transformation Matrix to Alias Camera Setting</p>
+<pre class="in"><code>Off[General::<span class="str">&quot;spell&quot;</span>]</code></pre>
+<pre class="in"><code>Norm[v_] := 
+  Sqrt[v[[1]] 
+        v[[1]] + 
+      v[[2]] 
+        v[[2]] + 
+      v[[3]] 
+        v[[3]]]</code></pre>
+<p class="text">Inputs are the camera coordinate frame axes and location</p>
+<pre class="in"><code>XAxis = {0.728319, 0.00212412, 0.685235};</code></pre>
+<pre class="in"><code>YAxis = {0.180977, 0.963892, -0.195343};</code></pre>
+<pre class="in"><code>ZAxis = {-0.660908, 0.266284, 0.701636};</code></pre>
+<pre class="in"><code>CameraLocation = {76.345, 29.0697, 150.296};</code></pre>
+<p class="text">Invert the vector implied by the camera location and the z-axis</p>
+<pre class="in"><code>a = {0., 0., 0.};</code></pre>
+<pre class="in"><code>a[[1]] = 
+  -ZAxis[[1]];</code></pre>
+<pre class="in"><code>a[[2]] = 
+  -ZAxis[[2]];</code></pre>
+<pre class="in"><code>a[[3]] = 
+  -ZAxis[[3]];</code></pre>
+<pre class="in"><code>b = {0., 0., 0.};</code></pre>
+<pre class="in"><code>b[[1]] = 
+  -CameraLocation[[1]];</code></pre>
+<pre class="in"><code>b[[2]] = 
+  -CameraLocation[[2]];</code></pre>
+<pre class="in"><code>b[[3]] = 
+  -CameraLocation[[3]];</code></pre>
+<p class="text">Project vector &quot;b&quot; onto vector &quot;a&quot;. <br>(Refer to &quot;Linear Algebra Through Geometry&quot;<br>by Banchoff and Wermer<br>pp.18-19</p>
+<pre class="in"><code>Pab = (b.a a)/a.a</code></pre>
+<div class="out">{41.46330735923728, -16.70582794707756, -44.01845509860041}</div>
+<p class="text">Convert Pab to Alias &quot;view&quot; location.</p>
+<pre class="in"><code>view = {0., 0., 0.};</code></pre>
+<pre class="in"><code>view[[1]] = 
+  Pab[[1]] + 
+    CameraLocation[[1]];</code></pre>
+<pre class="in"><code>view[[2]] = 
+  Pab[[2]] + 
+    CameraLocation[[2]];</code></pre>
+<pre class="in"><code>view[[3]] = 
+  Pab[[3]] + 
+    CameraLocation[[3]];</code></pre>
+<p class="text">Convert camera frame up vector to Alias &quot;up&quot; location. The distance from &quot;eye&quot; to &quot;up&quot; is the norm of  Pab above.</p>
+<pre class="in"><code>up = {0., 0., 0.};</code></pre>
+<pre class="in"><code>up[[1]] = 
+  YAxis[[1]] Norm[Pab] + 
+    CameraLocation[[1]];</code></pre>
+<pre class="in"><code>up[[2]] = 
+  YAxis[[2]] Norm[Pab] + 
+    CameraLocation[[2]];</code></pre>
+<pre class="in"><code>up[[3]] = 
+  YAxis[[3]] Norm[Pab] + 
+    CameraLocation[[3]];</code></pre>
+<p class="text">Outputs are the Alias &quot;eye&quot;, &quot;view&quot;, and, &quot;up&quot; parameters</p>
+<pre class="in"><code>eye = {0., 0., 0.};</code></pre>
+<pre class="in"><code>eye[[1]] = 
+  CameraLocation[[1]];</code></pre>
+<pre class="in"><code>eye[[2]] = 
+  CameraLocation[[2]];</code></pre>
+<pre class="in"><code>eye[[3]] = 
+  CameraLocation[[3]];</code></pre>
+<pre class="in"><code>eye</code></pre>
+<div class="out">{76.345, 29.0697, 150.296}</div>
+<pre class="in"><code>view</code></pre>
+<div class="out">{117.8083073592373, 12.36387205292244, 106.2775449013996}</div>
+<pre class="in"><code>up</code></pre>
+<div class="out">{87.6989306322353, 89.5412676852118, 138.0407914845934}</div>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

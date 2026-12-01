@@ -1,0 +1,64 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='%s' *)
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       131,          6]
+NotebookDataLength[      1515,         58]
+NotebookOptionsPosition[      1012,         32]
+NotebookOutlinePosition[      1524,         56]
+CellTagsIndexPosition[      1481,         53]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+
+Cell[CellGroupData[{Cell["Solve[ { b u + c v == a, e u + f v == d } , {u, v} \
+]", "Input"],
+
+Cell[OutputFormData["\<\
+{{u -> -((c*d)/(-(c*e) + b*f)) + (a*f)/(-(c*e) + b*f), v -> (b*d)/(-(c*e) + \
+b*f) - (a*e)/(-(c*e) + b*f)}}\
+\>", "\<\
+             c d             a f                b d            a e
+{{u -> -(------------) + ------------, v -> ------------ - ------------}}
+         -(c e) + b f    -(c e) + b f       -(c e) + b f   -(c e) + b f\
+\>"], "Output"]}, Open]]
+},
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{740, 752},
+WindowMargins->{{4, Automatic}, {Automatic, 4}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit, 64-bit Kernel) (February 23, \
+2011)",
+StyleDefinitions->"Default.nb"
+]
+
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[553, 21, 71, 1, 70, "Input"],
+Cell[627, 24, 373, 7, 70, "Output"]
+}, Open  ]]
+}
+]
+*)

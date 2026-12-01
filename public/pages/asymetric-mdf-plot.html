@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>asymetric MDF plot</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">asymetric MDF plot</p>
+<pre class="in"><code>&lt;&lt;Graphics`Graphics3D`</code></pre>
+<pre class="in"><code>&lt;&lt;Graphics`ParametricPlot3D`</code></pre>
+<pre class="in"><code>B = 20;</code></pre>
+<pre class="in"><code>Ns = -(Log[2]/Log[Cos[B(Pi/180)]]);</code></pre>
+<pre class="in"><code>N[Ns]</code></pre>
+<pre class="out">11.1434</pre>
+<pre class="in"><code>BlinnMDF = Power[Cos[t], Ns];</code></pre>
+<pre class="in"><code>x = (2)*BlinnMDF*Cos[p]Sin[t];</code></pre>
+<pre class="in"><code>y = (1/2)*BlinnMDF*Sin[p]Sin[t];</code></pre>
+<pre class="in"><code>z = BlinnMDF*Cos[t];</code></pre>
+<pre class="in"><code>ParametricPlot3D[
+{ x, y, z},
+{t, 0, Pi/2, Pi/40}, 
+{p, 0, 2Pi, Pi/20},
+PlotRange-&gt;{{-1, 1}, {-1, 1}, {0, 1}}];</code></pre>
+<figure id="f01"><img src="../figures/asymetric-mdf-plot-01.svg" alt="Figure 1"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

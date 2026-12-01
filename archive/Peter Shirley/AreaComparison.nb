@@ -1,0 +1,256 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 8.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       157,          7]
+NotebookDataLength[      6305,        246]
+NotebookOptionsPosition[      4725,        190]
+NotebookOutlinePosition[      5531,        217]
+CellTagsIndexPosition[      5488,        214]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["\<\
+Using Peter Shirley's prob. density warping approach. We can test it out by \
+doing area comparisons for various rectangular regions in (z1,z2)`space \
+mapped into the target warped density space.
+\t
+For a disk we have the following mapping:
+\t
+2 * PI * z1 = theta
+Sqrt[z2] = radius
+
+\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontFamily->"2Stone Sans",
+ FontSize->18,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell["\<\
+Our first area is the region [.25, .50] by [.25, .50] with area .5\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontFamily->"2Stone Sans",
+ FontSize->18,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Integrate[r/Pi, {t, 2*Pi*.25, 2*Pi*.50}, {r, Sqrt[.25], Sqrt[.50]}]\
+\>", "Input",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData["0.06249999987500002`"], "Output",
+ Evaluatable->False,
+ CellChangeTimes->{3.505746351397316*^9},
+ AspectRatioFixed->True,
+ FontSize->18]
+}, Open  ]],
+
+Cell["\<\
+Our second area is the region [.50, .75] by [.50, .75] also with area .5\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontFamily->"2Stone Sans",
+ FontSize->18,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Integrate[r/Pi, {t, 2*Pi*.50, 2*Pi*.75}, {r, Sqrt[.50], Sqrt[.75]}]\
+\>", "Input",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData["0.06249999987499994`"], "Output",
+ Evaluatable->False,
+ CellChangeTimes->{3.505746351541122*^9},
+ AspectRatioFixed->True,
+ FontSize->18]
+}, Open  ]],
+
+Cell["\<\
+Our third area is the region [.25, .50] by [.50, .75] also with area .5\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontFamily->"2Stone Sans",
+ FontSize->18,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Integrate[r/Pi, {t, 2*Pi*.25, 2*Pi*.50}, {r, Sqrt[.50], Sqrt[.75]}]\
+\>", "Input",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData["0.06249999987499994`"], "Output",
+ Evaluatable->False,
+ CellChangeTimes->{3.505746351596727*^9},
+ AspectRatioFixed->True,
+ FontSize->18]
+}, Open  ]],
+
+Cell["\<\
+Our fourth area is the region [.50, .75] by [.25, .50] also with area .5\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontFamily->"2Stone Sans",
+ FontSize->18,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Integrate[r/Pi, {t, 2*Pi*.50, 2*Pi*.75}, {r, Sqrt[.25], Sqrt[.50]}]\
+\>", "Input",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ AspectRatioFixed->False,
+ FontSize->18],
+
+Cell[BoxData["0.06249999987500002`"], "Output",
+ Evaluatable->False,
+ CellChangeTimes->{3.505746351653542*^9},
+ AspectRatioFixed->True,
+ FontSize->18]
+}, Open  ]],
+
+Cell["\<\
+All four regions have identical surface area, confirming the validity of the \
+approach.\
+\>", "Subsubtitle",
+ CellMargins->{{54, 54}, {Inherited, Inherited}},
+ Evaluatable->False,
+ TextAlignment->Left,
+ AspectRatioFixed->True,
+ FontFamily->"2Stone Sans",
+ FontSize->18,
+ FontWeight->"Bold",
+ FontSlant->"Plain",
+ FontTracking->"Plain",
+ FontVariations->{"Outline"->False,
+ "Shadow"->False,
+ "Underline"->False}]
+},
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{1065, 776},
+WindowMargins->{{182, Automatic}, {7, Automatic}},
+PrivateNotebookOptions->{"ColorPalette"->{RGBColor, 128}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+CharacterEncoding->"MacintoshAutomaticEncoding",
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->"Default.nb",
+MacintoshSystemPageSetup -> \
+"00<0001804P000000]P2:?oQon82n@960dL5:0?l0080001804P000000]P2:001\n\
+0000I00000400`<300000BL?00400@0000000000000006P801T1T00000000000\n\
+00000000000000000000000000000000"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[557, 20, 618, 23, 207, "Subsubtitle",
+ Evaluatable->False],
+Cell[1178, 45, 400, 14, 31, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[1603, 63, 183, 5, 33, "Input"],
+Cell[1789, 70, 150, 4, 33, "Output",
+ Evaluatable->False]
+}, Open  ]],
+Cell[1954, 77, 406, 14, 31, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[2385, 95, 183, 5, 33, "Input"],
+Cell[2571, 102, 150, 4, 33, "Output",
+ Evaluatable->False]
+}, Open  ]],
+Cell[2736, 109, 405, 14, 31, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[3166, 127, 183, 5, 33, "Input"],
+Cell[3352, 134, 150, 4, 33, "Output",
+ Evaluatable->False]
+}, Open  ]],
+Cell[3517, 141, 406, 14, 31, "Subsubtitle",
+ Evaluatable->False],
+Cell[CellGroupData[{
+Cell[3948, 159, 183, 5, 33, "Input"],
+Cell[4134, 166, 150, 4, 33, "Output",
+ Evaluatable->False]
+}, Open  ]],
+Cell[4299, 173, 422, 15, 31, "Subsubtitle",
+ Evaluatable->False]
+}
+]
+*)
+
+(* End of internal cache information *)
+

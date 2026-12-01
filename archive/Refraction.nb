@@ -1,0 +1,221 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='%s' *)
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       131,          6]
+NotebookDataLength[      6989,        214]
+NotebookOptionsPosition[      6136,        178]
+NotebookOutlinePosition[      6632,        199]
+CellTagsIndexPosition[      6589,        196]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\<\
+first = Graphics3D[{
+Thickness[.00625], Line[{{-0.148405, -0.228588, 0.419194},{-0.0955327, \
+-1.21596, 0.269848}}],
+Thickness[.01250], Line[{{-0.148405, -0.228588, 0.419194},{-0.445215, \
+-0.685763, 1.25758}}],
+Thickness[.02500], Line[{{-0.148405, -0.228588, 0.419194},{-0.0122836, \
+0.684448, 0.034697}}],
+Thickness[.00625], Line[{{-0.0422062, 0.483741, 0.119218},{-0.178327, \
+-0.429294, 0.503715}}],
+Thickness[.01250], Line[{{-0.0422062, 0.483741, 0.119218},{0.0422062, \
+-0.483741, -0.119218}}],
+Thickness[.02500], Line[{{-0.0422062, 0.483741, 0.119218},{0.238501, 1.02458, \
+-0.673686}}]
+}]\
+\>", "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ Graphics3DBox[{
+   {Thickness[0.00625], 
+    Line3DBox[{{-0.148405, -0.228588, 0.419194}, {-0.0955327, -1.21596, 
+     0.269848}}]}, 
+   {Thickness[0.0125], 
+    Line3DBox[{{-0.148405, -0.228588, 0.419194}, {-0.445215, -0.685763, 
+     1.25758}}]}, 
+   {Thickness[0.025], 
+    Line3DBox[{{-0.148405, -0.228588, 0.419194}, {-0.0122836, 0.684448, 
+     0.034697}}]}, 
+   {Thickness[0.00625], 
+    Line3DBox[{{-0.0422062, 0.483741, 0.119218}, {-0.178327, -0.429294, 
+     0.503715}}]}, 
+   {Thickness[0.0125], 
+    Line3DBox[{{-0.0422062, 0.483741, 0.119218}, {
+     0.0422062, -0.483741, -0.119218}}]}, 
+   {Thickness[0.025], 
+    Line3DBox[{{-0.0422062, 0.483741, 0.119218}, {0.238501, 
+     1.02458, -0.673686}}]}},
+  AutomaticImageSize->True,
+  ImageSize->{360.40593933404443`, 423.9611198457019},
+  ViewPoint->{2.30270701690923, -1.706751120889259, 1.7984829734029322`},
+  ViewVertical->{0.5218961094426258, 0.07993443625004579, 
+   1.1415728148667372`}]], "Output",
+ CellChangeTimes->{3.505745574431011*^9},
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Show[first, ViewPoint->{9.000, 0.000, 0.000}]", "Input",
+ PageBreakAbove->True,
+ FontSize->18],
+
+Cell[BoxData[
+ Graphics3DBox[{
+   {Thickness[0.00625], 
+    Line3DBox[{{-0.148405, -0.228588, 0.419194}, {-0.0955327, -1.21596, 
+     0.269848}}]}, 
+   {Thickness[0.0125], 
+    Line3DBox[{{-0.148405, -0.228588, 0.419194}, {-0.445215, -0.685763, 
+     1.25758}}]}, 
+   {Thickness[0.025], 
+    Line3DBox[{{-0.148405, -0.228588, 0.419194}, {-0.0122836, 0.684448, 
+     0.034697}}]}, 
+   {Thickness[0.00625], 
+    Line3DBox[{{-0.0422062, 0.483741, 0.119218}, {-0.178327, -0.429294, 
+     0.503715}}]}, 
+   {Thickness[0.0125], 
+    Line3DBox[{{-0.0422062, 0.483741, 0.119218}, {
+     0.0422062, -0.483741, -0.119218}}]}, 
+   {Thickness[0.025], 
+    Line3DBox[{{-0.0422062, 0.483741, 0.119218}, {0.238501, 
+     1.02458, -0.673686}}]}},
+  ViewPoint->{9., 0., 0.}]], "Output",
+ CellChangeTimes->{3.505745574808247*^9},
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+second = Graphics3D[{
+RGBColor[1,0,0], Thickness[.01250],Line[{{3.35862, -0.0744734, \
+1.81159},{3.36026, -0.0742837, 1.80952}}],
+RGBColor[0,1,0], Thickness[.01250],Line[{{3.35862, -0.0744734, \
+1.81159},{3.36033, -0.0744579, 1.80957}}],
+RGBColor[0,0,1], Thickness[.01250],Line[{{3.35862, -0.0744734, \
+1.81159},{3.35696, -0.0746036, 1.81364}}],
+RGBColor[1,0,0], Thickness[.00625],Line[{{3.35688, -0.0746104, \
+1.81374},{3.35854, -0.0744802, 1.81169}}],
+RGBColor[0,1,0], Thickness[.00625],Line[{{3.35688, -0.0746104, \
+1.81374},{3.35814, -0.0746065, 1.81143}}],
+RGBColor[0,0,1], Thickness[.00625],Line[{{3.35688, -0.0746104, \
+1.81374},{3.35503, -0.0748061, 1.81562}}]
+}]\
+\>", "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ Graphics3DBox[{
+   {RGBColor[1, 0, 0], Thickness[0.0125], 
+    Line3DBox[{{3.35862, -0.0744734, 1.81159}, {3.36026, -0.0742837, 
+     1.80952}}]}, 
+   {RGBColor[0, 1, 0], Thickness[0.0125], 
+    Line3DBox[{{3.35862, -0.0744734, 1.81159}, {3.36033, -0.0744579, 
+     1.80957}}]}, 
+   {RGBColor[0, 0, 1], Thickness[0.0125], 
+    Line3DBox[{{3.35862, -0.0744734, 1.81159}, {3.35696, -0.0746036, 
+     1.81364}}]}, 
+   {RGBColor[1, 0, 0], Thickness[0.00625], 
+    Line3DBox[{{3.35688, -0.0746104, 1.81374}, {3.35854, -0.0744802, 
+     1.81169}}]}, 
+   {RGBColor[0, 1, 0], Thickness[0.00625], 
+    Line3DBox[{{3.35688, -0.0746104, 1.81374}, {3.35814, -0.0746065, 
+     1.81143}}]}, 
+   {RGBColor[0, 0, 1], Thickness[0.00625], 
+    Line3DBox[{{3.35688, -0.0746104, 1.81374}, {3.35503, -0.0748061, 
+     1.81562}}]}},
+  AutomaticImageSize->True,
+  ImageSize->{354.69093809036343`, 427.28148698836355`},
+  ViewPoint->{1.3000000000000005`, -2.4, 2.0000000000000004`},
+  ViewVertical->{0.026430558637593103`, 0.14196285620407936`, 
+   0.9996623607853622}]], "Output",
+ CellChangeTimes->{3.505745574901713*^9},
+ FontSize->18]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Show[second, ViewPoint->{-0.000, -9.000, 0.000}]", "Input",
+ FontSize->18],
+
+Cell[BoxData[
+ Graphics3DBox[{
+   {RGBColor[1, 0, 0], Thickness[0.0125], 
+    Line3DBox[{{3.35862, -0.0744734, 1.81159}, {3.36026, -0.0742837, 
+     1.80952}}]}, 
+   {RGBColor[0, 1, 0], Thickness[0.0125], 
+    Line3DBox[{{3.35862, -0.0744734, 1.81159}, {3.36033, -0.0744579, 
+     1.80957}}]}, 
+   {RGBColor[0, 0, 1], Thickness[0.0125], 
+    Line3DBox[{{3.35862, -0.0744734, 1.81159}, {3.35696, -0.0746036, 
+     1.81364}}]}, 
+   {RGBColor[1, 0, 0], Thickness[0.00625], 
+    Line3DBox[{{3.35688, -0.0746104, 1.81374}, {3.35854, -0.0744802, 
+     1.81169}}]}, 
+   {RGBColor[0, 1, 0], Thickness[0.00625], 
+    Line3DBox[{{3.35688, -0.0746104, 1.81374}, {3.35814, -0.0746065, 
+     1.81143}}]}, 
+   {RGBColor[0, 0, 1], Thickness[0.00625], 
+    Line3DBox[{{3.35688, -0.0746104, 1.81374}, {3.35503, -0.0748061, 
+     1.81562}}]}},
+  ViewPoint->{0., -9., 0.}]], "Output",
+ CellChangeTimes->{3.505745574986232*^9},
+ FontSize->18]
+}, Open  ]]
+},
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{1136, 766},
+WindowMargins->{{20, Automatic}, {42, Automatic}},
+ShowCellLabel->True,
+ShowCellTags->False,
+RenderingOptions->{"ObjectDithering"->True,
+"RasterDithering"->False},
+FrontEndVersion->"8.0 for Mac OS X x86 (32-bit) (November 24, 2010)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[553, 21, 636, 16, 166, "Input"],
+Cell[1192, 39, 1040, 26, 439, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2269, 70, 100, 2, 33, "Input",
+ PageBreakAbove->True],
+Cell[2372, 74, 826, 22, 325, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3235, 101, 711, 16, 166, "Input"],
+Cell[3949, 119, 1129, 26, 442, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5115, 150, 80, 1, 33, "Input"],
+Cell[5198, 153, 922, 22, 429, "Output"]
+}, Open  ]]
+}
+]
+*)
+

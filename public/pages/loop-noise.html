@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loop Noise.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Loop Noise.nb</p>
+<pre class="in"><code>&lt;&lt; <span class="str">&quot;Statistics`DescriptiveStatistics`&quot;</span></code></pre>
+<pre class="in"><code>&lt;&lt; <span class="str">&quot;DiscreteMath`Permutations`&quot;</span></code></pre>
+<pre class="in"><code>BasisZero[t_] := ((1. - t) (1. - t))/2.</code></pre>
+<pre class="in"><code>BasisOne[t_] := 0.5 + t - t t</code></pre>
+<pre class="in"><code>BasisTwo[t_] := (t t)/2.</code></pre>
+<pre class="in"><code>b0 = 
+  Plot[BasisZero[x], {x, 0., 1.}, 
+    PlotStyle -&gt; {RGBColor[1., 0., 0.]}, 
+    PlotRange -&gt; {{0., 1.}, {0., 1.}}, Frame -&gt; True, 
+    FrameLabel
+      -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;b0 = ((1-t)*(1-t))/2&quot;</span>, <span class="str">&quot;&quot;</span>}, 
+    AspectRatio -&gt; 1, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>b1 = 
+  Plot[BasisOne[x], {x, 0., 1.}, 
+    PlotStyle -&gt; {RGBColor[0., 1., 0.]}, 
+    PlotRange -&gt; {{0., 1.}, {0., 1.}}, Frame -&gt; True, 
+    FrameLabel
+      -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;b1 = (1/2 + t - t*t)&quot;</span>, <span class="str">&quot;&quot;</span>}, 
+    AspectRatio -&gt; 1, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>b2 = 
+  Plot[BasisTwo[x], {x, 0., 1.}, 
+    PlotStyle -&gt; {RGBColor[0., 0., 1.]}, 
+    PlotRange -&gt; {{0., 1.}, {0., 1.}}, Frame -&gt; True, 
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;b2 = (t*t)/2&quot;</span>, <span class="str">&quot;&quot;</span>}, 
+    AspectRatio -&gt; 1, DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>theSize = 64;</code></pre>
+<pre class="in"><code>SeedRandom[12345]</code></pre>
+<pre class="in"><code>PermutedIndexArray = RandomPermutation[theSize];</code></pre>
+<pre class="in"><code>GradientArray = Table[Random[Real, {-1., 1.}], {theSize}];</code></pre>
+<pre class="in"><code>MyModulo[m_Integer] := Mod[m, theSize] + 1</code></pre>
+<pre class="in"><code>PermutedIndex[p_Integer] := 
+  PermutedIndexArray
+    [[MyModulo[p]]]</code></pre>
+<pre class="in"><code>GetGradient[g_Integer] := 
+  GradientArray
+    [[PermutedIndex[g]]]</code></pre>
+<pre class="in"><code>Noise[c_Real] :=
+  Module[{basis}, basis = {0., 0., 0.};  
+    basis[[1]] = 
+      BasisZero[(c + 0.5) - Round[c]];  
+    basis[[2]] = 
+      BasisOne[(c + 0.5) - Round[c]];  
+    basis[[3]] = 
+      BasisTwo[(c + 0.5) - Round[c]];  
+    Return[∑[i = -1 .. 1] 
+           basis[[i + 2]] 
+          GetGradient[Round[c] + i]]
+]</code></pre>
+<pre class="in"><code>low = .125 theSize; high = .875 theSize;</code></pre>
+<pre class="in"><code>theNoise = 
+  Plot[Noise[x], {x, low, high}, 
+    PlotStyle -&gt; {{Thickness[.003], RGBColor[0.0, 0.0, 1.0]}}, 
+    PlotRange -&gt; {{low, high}, {-1.0, 1.0}}, 
+    Axes -&gt; {True, False}, AxesOrigin -&gt; {0.0, 0.0}, 
+    Frame -&gt; True, 
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Noise[x]&quot;</span>, <span class="str">&quot;&quot;</span>}, 
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>PosBias[p_, b_] := p/((1./b - 2.)*(1. - p) + 1.)</code></pre>
+<pre class="in"><code>PosGain[p_, g_] := 
+If[p &lt; .5, 
+Return[p/((1./g - 2.)*(1. - 2.*p) + 1.)], 
+Return[((1./g - 2.)*(1. - 2.*p) - p)/((1./g - 2.)*(1. - 2.*p) - 1.)]
+]</code></pre>
+<pre class="in"><code>Bias[t_, b_] := 
+  Module[{in}, in = (1. + t)/2.; Return[2. PosBias[in, b] - 1.]]</code></pre>
+<pre class="in"><code>Gain[t_, g_] := 
+  Module[{in}, in = (1. + t)/2.; Return[2. PosGain[in, g] - 1.]]</code></pre>
+<pre class="in"><code>noiseArray = Table[{i, GetGradient[Round[i]]}, {i, low, high}];</code></pre>
+<pre class="in"><code>theGradientPoints =
+  ListPlot[
+  noiseArray,  
+    PlotStyle -&gt; {PointSize[.01], 
+    RGBColor[0.0, 1.0, 0.0]},  
+    PlotRange -&gt; {{low, high}, {-1.0, 1.0}},  
+    Axes -&gt; {True, False}, 
+  AxesOrigin -&gt; {0.0, 0.0},  
+    Frame -&gt; True,  
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Gradient[x]&quot;</span>, <span class="str">&quot;&quot;</span>},  
+    DisplayFunction -&gt; Identity
+];</code></pre>
+<pre class="in"><code>theGradientLines =
+  ListPlot[
+  noiseArray,  
+    PlotStyle -&gt; {Thickness[.002], 
+    RGBColor[0.0, 1.0, 0.0]},  
+    PlotJoined -&gt; True,  
+    PlotRange -&gt; {{low, high}, {-1.0, 1.0}},  
+    Axes -&gt; {True, False}, 
+  AxesOrigin -&gt; {0.0, 0.0},  
+    Frame -&gt; True,  
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;Gradient[x]&quot;</span>, <span class="str">&quot;&quot;</span>},  
+    DisplayFunction -&gt; Identity
+];</code></pre>
+<pre class="in"><code>lowBias = 
+  Plot[Bias[Noise[x], .15], {x, low, high}, 
+    PlotStyle -&gt; {{Thickness[.002], RGBColor[1.0, 0.0, 0.0]}}, 
+    PlotRange -&gt; {{low, high}, {-1.0, 1.0}}, 
+    Axes -&gt; {True, False}, AxesOrigin -&gt; {0.0, 0.0}, 
+    Frame -&gt; True, 
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;low bias&quot;</span>, <span class="str">&quot;&quot;</span>}, 
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>highBias = 
+  Plot[Bias[Noise[x], .85], {x, low, high}, 
+    PlotStyle -&gt; {{Thickness[.002], RGBColor[0., 1., 0.]}}, 
+    PlotRange -&gt; {{low, high}, {-1.0, 1.0}}, 
+    Axes -&gt; {True, False}, AxesOrigin -&gt; {0.0, 0.0}, 
+    Frame -&gt; True, 
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;high bias&quot;</span>, <span class="str">&quot;&quot;</span>}, 
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>lowGain = 
+  Plot[Gain[Noise[x], .15], {x, low, high}, 
+    PlotStyle -&gt; {{Thickness[.002], RGBColor[1., 0., 0.]}}, 
+    PlotRange -&gt; {{low, high}, {-1., 1.}}, 
+    Axes -&gt; {True, False}, AxesOrigin -&gt; {0.0, 0.0}, 
+    Frame -&gt; True, 
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;low gain&quot;</span>, <span class="str">&quot;&quot;</span>}, 
+    DisplayFunction -&gt; Identity];</code></pre>
+<pre class="in"><code>highGain = 
+  Plot[Gain[Noise[x], .85], {x, low, high}, 
+    PlotStyle -&gt; {{Thickness[.002], RGBColor[0., 1., 0.]}}, 
+    PlotRange -&gt; {{low, high}, {-1.0, 1.0}}, 
+    Axes -&gt; {True, False}, AxesOrigin -&gt; {0.0, 0.0}, 
+    Frame -&gt; True, 
+    FrameLabel -&gt; {<span class="str">&quot;&quot;</span>, <span class="str">&quot;&quot;</span>, <span class="str">&quot;high gain&quot;</span>, <span class="str">&quot;&quot;</span>}, 
+    DisplayFunction -&gt; Identity];</code></pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

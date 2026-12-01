@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>rotation matrix.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">rotation matrix.nb</p>
+<pre class="in"><code>m11 = Cos[phi] Cos[kappa];</code></pre>
+<pre class="in"><code>m12 = Sin[omega] Sin[phi] Cos[kappa] + Cos[omega] Sin[kappa];</code></pre>
+<pre class="in"><code>m13 = -Cos[omega] Sin[phi] Cos[kappa] + Sin[omega] Sin[kappa];</code></pre>
+<pre class="in"><code>m21 = -Cos[phi] Sin[kappa];</code></pre>
+<pre class="in"><code>m22 = -Sin[omega] Sin[phi] Sin[kappa] + Cos[omega] Cos[kappa];</code></pre>
+<pre class="in"><code>m23 = Cos[omega] Sin[phi] Sin[kappa] + Sin[omega] Cos[kappa];</code></pre>
+<pre class="in"><code>m31 = Sin[phi];</code></pre>
+<pre class="in"><code>m32 = -Sin[omega] Cos[phi];</code></pre>
+<pre class="in"><code>m33 = Cos[omega] Cos[phi];</code></pre>
+<pre class="in"><code>CForm[m11]</code></pre>
+<div class="out">Cos kappa Cos phi</div>
+<pre class="in"><code>CForm[m12]</code></pre>
+<div class="out">Cos omega Sin kappa + Cos kappa Sin omega Sin phi</div>
+<pre class="in"><code>CForm[m13]</code></pre>
+<div class="out">Sin kappa Sin omega - Cos kappa Cos omega Sin phi</div>
+<pre class="in"><code>CForm[m21]</code></pre>
+<div class="out">-(Cos phi Sin kappa)</div>
+<pre class="in"><code>CForm[m22]</code></pre>
+<div class="out">Cos kappa Cos omega - Sin kappa Sin omega Sin phi</div>
+<pre class="in"><code>CForm[m23]</code></pre>
+<div class="out">Cos kappa Sin omega + Cos omega Sin kappa Sin phi</div>
+<pre class="in"><code>CForm[m31]</code></pre>
+<div class="out">Sin phi</div>
+<pre class="in"><code>CForm[m32]</code></pre>
+<div class="out">-(Cos phi Sin omega)</div>
+<pre class="in"><code>CForm[m33]</code></pre>
+<div class="out">Cos omega Cos phi</div>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

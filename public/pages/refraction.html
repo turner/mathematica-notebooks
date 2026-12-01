@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Refraction.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Refraction.nb</p>
+<pre class="in"><code>first = Graphics3D[{
+Thickness[.00625], Line[{{-0.148405, -0.228588, 0.419194},{-0.0955327, -1.21596, 0.269848}}],
+Thickness[.01250], Line[{{-0.148405, -0.228588, 0.419194},{-0.445215, -0.685763, 1.25758}}],
+Thickness[.02500], Line[{{-0.148405, -0.228588, 0.419194},{-0.0122836, 0.684448, 0.034697}}],
+Thickness[.00625], Line[{{-0.0422062, 0.483741, 0.119218},{-0.178327, -0.429294, 0.503715}}],
+Thickness[.01250], Line[{{-0.0422062, 0.483741, 0.119218},{0.0422062, -0.483741, -0.119218}}],
+Thickness[.02500], Line[{{-0.0422062, 0.483741, 0.119218},{0.238501, 1.02458, -0.673686}}]
+}]</code></pre>
+<figure id="f01"><img src="../figures/refraction-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>Show[first, ViewPoint-&gt;{9.000, 0.000, 0.000}]</code></pre>
+<figure id="f02"><img src="../figures/refraction-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>second = Graphics3D[{
+RGBColor[1,0,0], Thickness[.01250],Line[{{3.35862, -0.0744734, 1.81159},{3.36026, -0.0742837, 1.80952}}],
+RGBColor[0,1,0], Thickness[.01250],Line[{{3.35862, -0.0744734, 1.81159},{3.36033, -0.0744579, 1.80957}}],
+RGBColor[0,0,1], Thickness[.01250],Line[{{3.35862, -0.0744734, 1.81159},{3.35696, -0.0746036, 1.81364}}],
+RGBColor[1,0,0], Thickness[.00625],Line[{{3.35688, -0.0746104, 1.81374},{3.35854, -0.0744802, 1.81169}}],
+RGBColor[0,1,0], Thickness[.00625],Line[{{3.35688, -0.0746104, 1.81374},{3.35814, -0.0746065, 1.81143}}],
+RGBColor[0,0,1], Thickness[.00625],Line[{{3.35688, -0.0746104, 1.81374},{3.35503, -0.0748061, 1.81562}}]
+}]</code></pre>
+<figure id="f03"><img src="../figures/refraction-03.svg" alt="Figure 3"></figure>
+<pre class="in"><code>Show[second, ViewPoint-&gt;{-0.000, -9.000, 0.000}]</code></pre>
+<figure id="f04"><img src="../figures/refraction-04.svg" alt="Figure 4"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

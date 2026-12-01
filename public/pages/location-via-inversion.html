@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>location via inversion</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">location via inversion</p>
+<pre class="in"><code>Off[General::spell]</code></pre>
+<pre class="in"><code>xa = 0.5; ya = 0.5;</code></pre>
+<pre class="in"><code>xb =-0.5; yb = 0.5;</code></pre>
+<pre class="in"><code>xc =-0.5; yc =-0.5;</code></pre>
+<pre class="in"><code>f = 1.0;</code></pre>
+<pre class="in"><code>XA = 16.0; YA = 16.0; ZA =-16.0;</code></pre>
+<pre class="in"><code>XB =-16.0; YB = 16.0; ZB =-16.0;</code></pre>
+<pre class="in"><code>XC =-16.0; YC =-16.0; ZC =-16.0;</code></pre>
+<pre class="in"><code>La = Sqrt[xa*xa + ya*ya + f*f];</code></pre>
+<pre class="in"><code>Lb = Sqrt[xb*xb + yb*yb + f*f];</code></pre>
+<pre class="in"><code>Lc = Sqrt[xc*xc + yc*yc + f*f];</code></pre>
+<pre class="in"><code>cosaLb = (xa*xb + ya*yb + f*f)/(La*Lb);</code></pre>
+<pre class="in"><code>cosbLc = (xb*xc + yb*yc + f*f)/(Lb*Lc);</code></pre>
+<pre class="in"><code>coscLa = (xc*xa + yc*ya + f*f)/(Lc*La);</code></pre>
+<pre class="in"><code>dxa = X-XA; dya = Y-YA; dza = Z-ZA;</code></pre>
+<pre class="in"><code>dxb = X-XB; dyb = Y-YB; dzb = Z-ZB;</code></pre>
+<pre class="in"><code>dxc = X-XC; dyc = Y-YC; dzc = Z-ZC;</code></pre>
+<pre class="in"><code>fAB = (dxa*dxb + dya*dyb + dza*dzb)/(Sqrt[dxa*dxa + dya*dya + dza*dza]*Sqrt[dxb*dxb + dyb*dyb + dzb*dzb]);</code></pre>
+<pre class="in"><code>fBC = (dxb*dxc + dyb*dyc + dzb*dzc)/(Sqrt[dxb*dxb + dyb*dyb + dzb*dzb]*Sqrt[dxc*dxc + dyc*dyc + dzc*dzc]);</code></pre>
+<pre class="in"><code>fCA = (dxc*dxa + dyc*dya + dzc*dza)/(Sqrt[dxc*dxc + dyc*dyc + dzc*dzc]*Sqrt[dxa*dxa + dya*dya + dza*dza]);</code></pre>
+<pre class="in"><code>m00 = D[fAB,X]; m01 = D[fAB,Y]; m02 = D[fAB,Z];</code></pre>
+<pre class="in"><code>m10 = D[fBC,X]; m11 = D[fBC,Y]; m12 = D[fBC,Z];</code></pre>
+<pre class="in"><code>m20 = D[fCA,X]; m21 = D[fCA,Y]; m22 = D[fCA,Z];</code></pre>
+<pre class="in"><code>X = 2.0 + (-1.167585910155294505) + (-0.7853489889274876607) + (-0.04709403564436927844) + (0.00002893489077552306213);</code></pre>
+<pre class="in"><code>Y =-2.0 + (1.167585910155294505) + (0.7853489889274876611) + (0.0470940356443692706) + (-0.00002893489077550744953);</code></pre>
+<pre class="in"><code>Z = 10.0 + (5.270774434895686333) + (0.736532206065340657) + (-0.007238781873249346358) + (-0.00006785918153274776412);</code></pre>
+<pre class="in"><code>e0 = cosaLb - fAB</code></pre>
+<pre class="out">          -13
+1.65876 10</pre>
+<pre class="in"><code>e1 = cosbLc - fBC</code></pre>
+<pre class="out">          -13
+1.65876 10</pre>
+<pre class="in"><code>e2 = coscLa - fCA</code></pre>
+<pre class="out">          -12
+2.60431 10</pre>
+<pre class="in"><code>error = {e0, e1, e2};</code></pre>
+<pre class="in"><code>matrix = {{m00, m01, m02}, {m10, m11, m12}, {m20, m21, m22}};</code></pre>
+<pre class="in"><code>inverted = Inverse[matrix];</code></pre>
+<pre class="in"><code>delta = inverted . error</code></pre>
+<pre class="out">            -10            -10            -11
+{-1.63624 10   , 1.63624 10   , 9.37551 10   }</pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

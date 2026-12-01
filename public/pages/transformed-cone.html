@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Transformed Cone</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">Transformed Cone</p>
+<pre class="in"><code>Off[General::spell1]</code></pre>
+<pre class="in"><code>mat = { { m00, m01, m02, m03 }, { m10, m11, m12, m13 }, { m20, m21, m22, m23 } };</code></pre>
+<pre class="in"><code>theta = u * thetamax;</code></pre>
+<pre class="in"><code>x = radius * (1 - v) * Cos[theta];</code></pre>
+<pre class="in"><code>y = radius * (1 - v) * Sin[theta];</code></pre>
+<pre class="in"><code>z = v * height;</code></pre>
+<pre class="in"><code>P = {x, y, z, 1};</code></pre>
+<pre class="in"><code>P&#x27; = mat . P;</code></pre>
+<pre class="in"><code>AA = P&#x27;[[1]];</code></pre>
+<pre class="in"><code>BB = P&#x27;[[2]];</code></pre>
+<pre class="in"><code>CC = P&#x27;[[3]];</code></pre>
+<pre class="in"><code>dPdu = D[P&#x27;, u];</code></pre>
+<pre class="in"><code>dPdv = D[P&#x27;, v];</code></pre>
+<pre class="in"><code>height = 3; radius = 1; thetamax = 2 * Pi;</code></pre>
+<pre class="in"><code>m00 = 4; m01 = 0; m02 = 0; m03 = 0;</code></pre>
+<pre class="in"><code>m10 = 0; m11 = 1; m12 = 0; m13 = 0;</code></pre>
+<pre class="in"><code>m20 = 0; m21 = 0; m22 = 1; m23 = 0;</code></pre>
+<pre class="in"><code>ParametricPlot3D[{ AA, BB, CC }, {u, 0, 1}, {v,0,1}, PlotPoints-&gt;{16, 8}, Axes-&gt;False, Boxed-&gt;False];</code></pre>
+<figure id="f01"><img src="../figures/transformed-cone-01.svg" alt="Figure 1"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

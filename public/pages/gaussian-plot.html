@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>gaussian plot</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">gaussian plot</p>
+<pre class="in"><code>&lt;&lt;Graphics`Graphics3D`</code></pre>
+<pre class="in"><code>x = Power[Cos[t], Ns]Cos[p]Sin[t];</code></pre>
+<pre class="in"><code>y = Power[Cos[t], Ns]Sin[p]Sin[t];</code></pre>
+<pre class="in"><code>z = Power[Cos[t], Ns]Cos[t];</code></pre>
+<pre class="in"><code>Ns = 1;</code></pre>
+<pre class="in"><code>ParametricPlot3D[ { x, y, z}, {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+AspectRatio-&gt;Automatic,
+Boxed-&gt;False,
+FaceGrids-&gt;{{0, 0, -1}},
+ViewPoint-&gt;{-2.696, -2.038, 0.177}];</code></pre>
+<figure id="f01"><img src="../figures/gaussian-plot-01.svg" alt="Figure 1"></figure>
+<pre class="in"><code>Ns = 2;</code></pre>
+<pre class="in"><code>ParametricPlot3D[ { x, y, z}, {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+AspectRatio-&gt;Automatic,
+Boxed-&gt;False,
+FaceGrids-&gt;{{0, 0, -1}},
+ViewPoint-&gt;{-2.696, -2.038, 0.177}];</code></pre>
+<figure id="f02"><img src="../figures/gaussian-plot-02.svg" alt="Figure 2"></figure>
+<pre class="in"><code>Ns = 4;</code></pre>
+<pre class="in"><code>ParametricPlot3D[ { x, y, z}, {t, 0, Pi/2}, {p, 0, 2Pi}, 
+AxesLabel-&gt;{ <span class="str">&quot;x axis&quot;</span>, <span class="str">&quot;y axis&quot;</span>, <span class="str">&quot;z axis&quot;</span> },
+AspectRatio-&gt;Automatic,
+Boxed-&gt;False,
+FaceGrids-&gt;{{0, 0, -1}},
+ViewPoint-&gt;{-2.696, -2.038, 0.177}];</code></pre>
+<figure id="f03"><img src="../figures/gaussian-plot-03.svg" alt="Figure 3"></figure>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

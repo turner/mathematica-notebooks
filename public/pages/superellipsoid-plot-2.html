@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SuperEllipsoid plot.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">SuperEllipsoid plot.nb</p>
+<pre class="in"><code>&lt;&lt; Graphics`ImplicitPlot`</code></pre>
+<pre class="message">Set::write: Tag ImplicitPlot in Options[ImplicitPlot] is Protected.</pre>
+<pre class="message">SetDelayed::write: Tag ImplicitPlot in ImplicitPlot[eqns:{__Equal}, xr:{_, _, _}, yr:{_, _, _}, opts___] is Protected.</pre>
+<pre class="message">SetDelayed::write: Tag ImplicitPlot in ImplicitPlot[eqns:{__Equal}, {x_, a_, m___, b_}, opts___] is Protected.</pre>
+<pre class="message">SetDelayed::write: Tag ImplicitPlot in ImplicitPlot[(lhs_) == (rhs_), xr:{_, _, _}, yr:{_, _, _}, opts___] is Protected.</pre>
+<pre class="message">General::stop: Further output of SetDelayed::write will be suppressed during this calculation.</pre>
+<p class="subtitle">Superellipsoid: <br>a1 = x half axis<br>a2 = y half axis<br>a3 = z half axis</p>
+<pre class="in"><code>e1 = 1;</code></pre>
+<pre class="in"><code>e2 = 1;</code></pre>
+<pre class="in"><code>a1 = 4;</code></pre>
+<pre class="in"><code>a2 = 4;</code></pre>
+<pre class="in"><code>a3 = 8;</code></pre>
+<pre class="in"><code>superellipsoid = Power[Power[x/a1, 2/e2] + Power[y/a2, 2/e2],e2/e1] + Power[z/a3, 2/e1] == 1.0;</code></pre>
+<pre class="in"><code>I</code></pre>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

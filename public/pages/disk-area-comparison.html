@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>disk area comparison.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">disk area comparison.nb</p>
+<p class="subtitle">The final results are:<br>2*PI*z1 = theta<br>Sqrt[z2] = radius</p>
+<pre class="in"><code>z1 = .25; z2 = .75; delta = .125;</code></pre>
+<pre class="in"><code>t0 = 2*Pi*z1; t1 = 2*Pi*(z1 + delta);</code></pre>
+<pre class="in"><code>r0 = Sqrt[z2]; r1 = Sqrt[z2 + delta];</code></pre>
+<pre class="in"><code>Integrate[r/Pi, {t, t0, t1}, {r, r0, r1}]</code></pre>
+<div class="out">0.0156250000000000488</div>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>

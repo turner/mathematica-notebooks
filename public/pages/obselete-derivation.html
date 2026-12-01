@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>obselete derivation.nb</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../page.css"></head><body><main>
+<p class="name">obselete derivation.nb</p>
+<pre class="in"><code>&lt;&lt; <span class="str">&quot;LinearAlgebra`MatrixManipulation`&quot;</span></code></pre>
+<pre class="in"><code>Off[General::<span class="str">&quot;spell&quot;</span>]</code></pre>
+<h2>Three rotations are applied sequentially: omega(x), phi(y), kappa(z)<br>Page 588 of &quot;Elements of Photogrammetry&quot;</h2>
+<pre class="in"><code>omega = Degree 45;</code></pre>
+<pre class="in"><code>phi = Degree (-45);</code></pre>
+<pre class="in"><code>kappa = Degree 45;</code></pre>
+<h2>Intial camera location (L), image locations (a, b, c, d), and corresponding spatial locations (A, B, C, D).</h2>
+<pre class="in"><code>XL = 3;</code></pre>
+<pre class="in"><code>YL = -5;</code></pre>
+<pre class="in"><code>ZL = 7;</code></pre>
+<pre class="in"><code>xa = 0.5; ya = 0.5;</code></pre>
+<pre class="in"><code>xb = -0.5; yb = 0.5;</code></pre>
+<pre class="in"><code>xc = -0.5; yc = -0.5;</code></pre>
+<pre class="in"><code>xd = 0.5; yd = -0.5;</code></pre>
+<pre class="in"><code>f = 1.0;</code></pre>
+<pre class="in"><code>XA = 16.0; YA = 16.0; ZA = -16.0;</code></pre>
+<pre class="in"><code>XB = -16.0; YB = 16.0; ZB = -16.0;</code></pre>
+<pre class="in"><code>XC = -16.0; YC = -16.0; ZC = -16.0;</code></pre>
+<pre class="in"><code>XD = 16.0; YD = -16.0; ZD = -16.0;</code></pre>
+<h2>The nine elements of the 3x3 roation matrix related to omega, phi, kappa<br>Page 591 of &quot;Elements of Photogrammetry&quot;</h2>
+<pre class="in"><code>m11 = Cos[phi] Cos[kappa];</code></pre>
+<pre class="in"><code>m12 = Sin[omega] Sin[phi] Cos[kappa] + Cos[omega] Sin[kappa];</code></pre>
+<pre class="in"><code>m13 = -Cos[omega] Sin[phi] Cos[kappa] + Sin[omega] Sin[kappa];</code></pre>
+<pre class="in"><code>m21 = -Cos[phi] Sin[kappa];</code></pre>
+<pre class="in"><code>m22 = -Sin[omega] Sin[phi] Sin[kappa] + Cos[omega] Cos[kappa];</code></pre>
+<pre class="in"><code>m23 = Cos[omega] Sin[phi] Sin[kappa] + Sin[omega] Cos[kappa];</code></pre>
+<pre class="in"><code>m31 = Sin[phi];</code></pre>
+<pre class="in"><code>m32 = -Sin[omega] Cos[phi];</code></pre>
+<pre class="in"><code>m33 = Cos[omega] Cos[phi];</code></pre>
+<h2>Derivation of q, r, and s.<br>Page 606 of &quot;Elements of Photogrammetry&quot;</h2>
+<pre class="in"><code>qa = m31 (XA - XL) + m32 (YA - YL) + m33 (ZA - ZL);</code></pre>
+<pre class="in"><code>qb = m31 (XB - XL) + m32 (YB - YL) + m33 (ZB - ZL);</code></pre>
+<pre class="in"><code>qc = m31 (XC - XL) + m32 (YC - YL) + m33 (ZC - ZL);</code></pre>
+<pre class="in"><code>qd = m31 (XD - XL) + m32 (YD - YL) + m33 (ZD - ZL);</code></pre>
+<pre class="in"><code>ra = m11 (XA - XL) + m12 (YA - YL) + m13 (ZA - ZL);</code></pre>
+<pre class="in"><code>rb = m11 (XB - XL) + m12 (YB - YL) + m13 (ZB - ZL);</code></pre>
+<pre class="in"><code>rc = m11 (XC - XL) + m12 (YC - YL) + m13 (ZC - ZL);</code></pre>
+<pre class="in"><code>rd = m11 (XD - XL) + m12 (YD - YL) + m13 (ZD - ZL);</code></pre>
+<pre class="in"><code>sa = m21 (XA - XL) + m22 (YA - YL) + m23 (ZA - ZL);</code></pre>
+<pre class="in"><code>sb = m21 (XB - XL) + m22 (YB - YL) + m23 (ZB - ZL);</code></pre>
+<pre class="in"><code>sc = m21 (XC - XL) + m22 (YC - YL) + m23 (ZC - ZL);</code></pre>
+<pre class="in"><code>sd = m21 (XD - XL) + m22 (YD - YL) + m23 (ZD - ZL);</code></pre>
+<h2>Derivation of linearized collinearity equations for four (a, b, c, d) points. <br>Page 607-8 of &quot;Elements of Photogrammetry&quot;</h2>
+<h3><i>The delta between each of the four ground locations and the camera location</i></h3>
+<pre class="in"><code>dXA = XA - XL; dYA = YA - YL; dZA = ZA - ZL;</code></pre>
+<pre class="in"><code>dXB = XB - XL; dYB = YB - YL; dZB = ZB - ZL;</code></pre>
+<pre class="in"><code>dXC = XC - XL; dYC = YC - YL; dZC = ZC - ZL;</code></pre>
+<pre class="in"><code>dXD = XD - XL; dYD = YD - YL; dZD = ZD - ZL;</code></pre>
+<h3><i>Collinearity equation for the x component of point A.</i></h3>
+<pre class="in"><code>ba11 = 
+  (xa (-m33 dYA + m32 dZA))/qa + 
+    (f (-m13 dYA + m12 dZA))/qa;</code></pre>
+<pre class="in"><code>ba12 = 
+  1/qa(
+      xa (dXA Cos[phi] + dYA (Sin[omega] Sin[phi]) + 
+          dZA (-Sin[phi] Cos[omega]))) + 
+    1/qa(
+      f (dXA (-Sin[phi] Cos[kappa]) + 
+          dYA (Sin[omega] Cos[phi] Cos[kappa]) + 
+          dZA (-Cos[omega] Cos[phi] Cos[kappa])));</code></pre>
+<pre class="in"><code>ba13 = (f (m21 dXA + m22 dYA + m23 dZA))/qa;</code></pre>
+<pre class="in"><code>ba14 = (xa m31)/qa + (f m11)/qa;</code></pre>
+<pre class="in"><code>ba15 = (xa m32)/qa + (f m12)/qa;</code></pre>
+<pre class="in"><code>ba16 = (xa m33)/qa + (f m13)/qa;</code></pre>
+<pre class="in"><code>Ja = (qa xa + ra f)/qa;</code></pre>
+<h3><i>Collinearity equation for the y component of point A.</i></h3>
+<pre class="in"><code>ba21 = 
+  (ya (-m33 dYA + m32 dZA))/qa + 
+    (f (-m23 dYA + m22 dZA))/qa;</code></pre>
+<pre class="in"><code>ba22 = 
+  1/qa(
+      ya (dXA Cos[phi] + dYA (Sin[omega] Sin[phi]) + 
+          dZA (-Cos[omega] Sin[phi]))) + 
+    1/qa(
+      f (dXA (Sin[phi] Sin[kappa]) + 
+          dYA (-Sin[omega] Cos[phi] Sin[kappa]) + 
+          dZA (Cos[omega] Cos[phi] Sin[kappa])));</code></pre>
+<pre class="in"><code>ba23 = (f (-m11 dXA - m12 dYA - m13 dZA))/qa;</code></pre>
+<pre class="in"><code>ba24 = (ya m31)/qa + (f m21)/qa;</code></pre>
+<pre class="in"><code>ba25 = (ya m32)/qa + (f m22)/qa;</code></pre>
+<pre class="in"><code>ba26 = (ya m33)/qa + (f m23)/qa;</code></pre>
+<pre class="in"><code>Ka = (qa ya + sa f)/qa;</code></pre>
+<h3><i>Collinearity equation for the x component of point B.</i></h3>
+<pre class="in"><code>bb11 = 
+  (xb (-m33 dYB + m32 dZB))/qb + 
+    (f (-m13 dYB + m12 dZB))/qb;</code></pre>
+<pre class="in"><code>bb12 = 
+  1/qb(
+      xb (dXB Cos[phi] + dYB (Sin[omega] Sin[phi]) + 
+          dZB (-Sin[phi] Cos[omega]))) + 
+    1/qb(
+      f (dXB (-Sin[phi] Cos[kappa]) + 
+          dYB (Sin[omega] Cos[phi] Cos[kappa]) + 
+          dZB (-Cos[omega] Cos[phi] Cos[kappa])));</code></pre>
+<pre class="in"><code>bb13 = (f (m21 dXB + m22 dYB + m23 dZB))/qb;</code></pre>
+<pre class="in"><code>bb14 = (xb m31)/qb + (f m11)/qb;</code></pre>
+<pre class="in"><code>bb15 = (xb m32)/qb + (f m12)/qb;</code></pre>
+<pre class="in"><code>bb16 = (xb m33)/qb + (f m13)/qb;</code></pre>
+<pre class="in"><code>Jb = (qb xb + rb f)/qb;</code></pre>
+<h3><i>Collinearity equation for the y component of point B.</i></h3>
+<pre class="in"><code>bb21 = 
+  (yb (-m33 dYB + m32 dZB))/qb + 
+    (f (-m23 dYB + m22 dZB))/qb;</code></pre>
+<pre class="in"><code>bb22 = 
+  1/qb(
+      yb (dXB Cos[phi] + dYB (Sin[omega] Sin[phi]) + 
+          dZB (-Cos[omega] Sin[phi]))) + 
+    1/qb(
+      f (dXB (Sin[phi] Sin[kappa]) + 
+          dYB (-Sin[omega] Cos[phi] Sin[kappa]) + 
+          dZB (Cos[omega] Cos[phi] Sin[kappa])));</code></pre>
+<pre class="in"><code>bb23 = (f (-m11 dXB - m12 dYB - m13 dZB))/qb;</code></pre>
+<pre class="in"><code>bb24 = (yb m31)/qb + (f m21)/qb;</code></pre>
+<pre class="in"><code>bb25 = (yb m32)/qb + (f m22)/qb;</code></pre>
+<pre class="in"><code>bb26 = (yb m33)/qb + (f m23)/qb;</code></pre>
+<pre class="in"><code>Kb = (qb yb + sb f)/qb;</code></pre>
+<h3><i>Collinearity equation for the x component of point C.</i></h3>
+<pre class="in"><code>bc11 = 
+  (xc (-m33 dYC + m32 dZC))/qc + 
+    (f (-m13 dYC + m12 dZC))/qc;</code></pre>
+<pre class="in"><code>bc12 = 
+  1/qc(
+      xc (dXC Cos[phi] + dYC (Sin[omega] Sin[phi]) + 
+          dZC (-Sin[phi] Cos[omega]))) + 
+    1/qc(
+      f (dXC (-Sin[phi] Cos[kappa]) + 
+          dYC (Sin[omega] Cos[phi] Cos[kappa]) + 
+          dZC (-Cos[omega] Cos[phi] Cos[kappa])));</code></pre>
+<pre class="in"><code>bc13 = (f (m21 dXC + m22 dYC + m23 dZC))/qc;</code></pre>
+<pre class="in"><code>bc14 = (xc m31)/qc + (f m11)/qc;</code></pre>
+<pre class="in"><code>bc15 = (xc m32)/qc + (f m12)/qc;</code></pre>
+<pre class="in"><code>bc16 = (xc m33)/qc + (f m13)/qc;</code></pre>
+<pre class="in"><code>Jc = (qc xc + rc f)/qc;</code></pre>
+<h3><i>Collinearity equation for the y component of point C.</i></h3>
+<pre class="in"><code>bc21 = 
+  (yc (-m33 dYC + m32 dZC))/qc + 
+    (f (-m23 dYC + m22 dZC))/qc;</code></pre>
+<pre class="in"><code>bc22 = 
+  1/qc(
+      yc (dXC Cos[phi] + dYC (Sin[omega] Sin[phi]) + 
+          dZC (-Cos[omega] Sin[phi]))) + 
+    1/qc(
+      f (dXC (Sin[phi] Sin[kappa]) + 
+          dYC (-Sin[omega] Cos[phi] Sin[kappa]) + 
+          dZC (Cos[omega] Cos[phi] Sin[kappa])));</code></pre>
+<pre class="in"><code>bc23 = (f (-m11 dXC - m12 dYC - m13 dZC))/qc;</code></pre>
+<pre class="in"><code>bc24 = (yc m31)/qc + (f m21)/qc;</code></pre>
+<pre class="in"><code>bc25 = (yc m32)/qc + (f m22)/qc;</code></pre>
+<pre class="in"><code>bc26 = (yc m33)/qc + (f m23)/qc;</code></pre>
+<pre class="in"><code>Kc = (qc yc + sc f)/qc;</code></pre>
+<h3><i>Collinearity equation for the x component of point D.</i></h3>
+<pre class="in"><code>bd11 = 
+  (xd (-m33 dYD + m32 dZD))/qd + 
+    (f (-m13 dYD + m12 dZD))/qd;</code></pre>
+<pre class="in"><code>bd12 = 
+  1/qd(
+      xd (dXD Cos[phi] + dYD (Sin[omega] Sin[phi]) + 
+          dZD (-Sin[phi] Cos[omega]))) + 
+    1/qd(
+      f (dXD (-Sin[phi] Cos[kappa]) + 
+          dYD (Sin[omega] Cos[phi] Cos[kappa]) + 
+          dZD (-Cos[omega] Cos[phi] Cos[kappa])));</code></pre>
+<pre class="in"><code>bd13 = (f (m21 dXD + m22 dYD + m23 dZD))/qd;</code></pre>
+<pre class="in"><code>bd14 = (xd m31)/qd + (f m11)/qd;</code></pre>
+<pre class="in"><code>bd15 = (xd m32)/qd + (f m12)/qd;</code></pre>
+<pre class="in"><code>bd16 = (xd m33)/qd + (f m13)/qd;</code></pre>
+<pre class="in"><code>Jd = (qd xd + rd f)/qd;</code></pre>
+<h3><i>Collinearity equation for the y component of point D.</i></h3>
+<pre class="in"><code>bd21 = 
+  (yd (-m33 dYD + m32 dZD))/qd + 
+    (f (-m23 dYD + m22 dZD))/qd;</code></pre>
+<pre class="in"><code>bd22 = 
+  1/qd(
+      yd (dXD Cos[phi] + dYD (Sin[omega] Sin[phi]) + 
+          dZD (-Cos[omega] Sin[phi]))) + 
+    1/qd(
+      f (dXD (Sin[phi] Sin[kappa]) + 
+          dYD (-Sin[omega] Cos[phi] Sin[kappa]) + 
+          dZD (Cos[omega] Cos[phi] Sin[kappa])));</code></pre>
+<pre class="in"><code>bd23 = (f (-m11 dXD - m12 dYD - m13 dZD))/qd;</code></pre>
+<pre class="in"><code>bd24 = (yd m31)/qd + (f m21)/qd;</code></pre>
+<pre class="in"><code>bd25 = (yd m32)/qd + (f m22)/qd;</code></pre>
+<pre class="in"><code>bd26 = (yd m33)/qd + (f m23)/qd;</code></pre>
+<pre class="in"><code>Kd = (qd yd + sd f)/qd;</code></pre>
+<h3><i>Convert to the form needed for applying least squares matrix methods.  Refer to pp. 569-571.</i></h3>
+<pre class="in"><code>row1 = {N[ba11], N[ba12], N[ba13], N[ba14], N[ba15], N[ba16]};</code></pre>
+<pre class="in"><code>row2 = {N[ba21], N[ba22], N[ba23], N[ba24], N[ba25], N[ba26]};</code></pre>
+<pre class="in"><code>row3 = {N[bb11], N[bb12], N[bb13], N[bb14], N[bb15], N[bb16]};</code></pre>
+<pre class="in"><code>row4 = {N[bb21], N[bb22], N[bb23], N[bb24], N[bb25], N[bb26]};</code></pre>
+<pre class="in"><code>row5 = {N[bc11], N[bc12], N[bc13], N[bc14], N[bc15], N[bc16]};</code></pre>
+<pre class="in"><code>row6 = {N[bc21], N[bc22], N[bc23], N[bc24], N[bc25], N[bc26]};</code></pre>
+<pre class="in"><code>row7 = {N[bd11], N[bd12], N[bd13], N[bd14], N[bd15], N[bd16]};</code></pre>
+<pre class="in"><code>row8 = {N[bd21], N[bd22], N[bd23], N[bd24], N[bd25], N[bd26]};</code></pre>
+<pre class="in"><code>Amat = {row1, row2, row3, row4, row5, row6, row7, row8};</code></pre>
+<pre class="in"><code>TransposeAmat = Transpose[Amat];</code></pre>
+<pre class="in"><code>TransposeAmatAmat = TransposeAmat.Amat;</code></pre>
+<pre class="in"><code>TransposeAmatAmatInverted = Inverse[TransposeAmatAmat];</code></pre>
+<pre class="in"><code>Concat = TransposeAmatAmatInverted.TransposeAmat;</code></pre>
+<pre class="in"><code>Lvec = {N[Ja], N[Ka], N[Jb], N[Kb], N[Jc], N[Kc], N[Jd], N[Kd]};</code></pre>
+<pre class="in"><code>Concat.Lvec</code></pre>
+<div class="out">{0.735923721730357, -0.2903273980370605, 1.120587513972352, 
+  -16.57670043187959, -18.23748566129228, -8.80785222003326}
+  </div>
+
+</main><script>addEventListener("keydown",e=>{if(e.key==="Escape")history.length>1?history.back():location.href="../"})</script></body></html>
